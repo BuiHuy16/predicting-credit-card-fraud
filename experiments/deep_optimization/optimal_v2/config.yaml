@@ -1,0 +1,48 @@
+run: optimal_v2_rounds_7_plus
+branch: feature/optimal_v1
+validation:
+  split_id: stratified-holdout-v1-seed42-val20-34abc885ee94
+  screening: StratifiedKFold 3 folds, seed 2026, on protocol training partition
+  final: StratifiedKFold 5 folds, seed 42, on protocol training partition
+  target_encoding: 5 inner StratifiedKFold folds, seed 42, smoothing 30
+  selection: maximum OOF ROC-AUC among fixed candidates; holdout guard versus Round 6
+  external_data: none
+feature_sets:
+  numeric_extended:
+    base_numeric: [amount_usd, hours_since_last_txn, distance_from_home_km, account_balance_usd, velocity_score, merchant_risk_score]
+    additional_numeric: [txn_count_last_24h, cvv_retry_count, customer_age, prior_disputes]
+    digit_keys: [cent, leading2]
+    learned_features: fold-local smoothed target encoding for each digit key
+  combined:
+    base: numeric_extended
+    interactions:
+      - merchant_risk_score leading2 x cvv_retry_count
+      - velocity_score leading2 x is_new_merchant
+      - amount_usd leading2 x merchant_category
+models:
+  numeric_extended_xgb_d3:
+    n_estimators: 1300
+    max_depth: 3
+    learning_rate: 0.044
+    subsample: 0.85
+    colsample_bytree: 0.85
+    scale_pos_weight: 2.3
+    tree_method: hist
+    n_jobs: 4
+    random_state: 42
+  combined_xgb_d2:
+    n_estimators: 1300
+    max_depth: 2
+    learning_rate: 0.044
+    subsample: 0.85
+    colsample_bytree: 0.85
+    scale_pos_weight: 2.3
+    tree_method: hist
+    n_jobs: 4
+    random_state: 42
+blend:
+  numeric_extended_xgb_d3: 0.40
+  combined_xgb_d2: 0.40
+  round6_probability_blend: 0.20
+  effective_mlp_weight: 0.002
+submission: outputs/submissions/final_submission_optimal_v2.csv

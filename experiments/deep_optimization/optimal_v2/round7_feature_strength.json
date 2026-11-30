@@ -1,0 +1,67 @@
+[
+  {
+    "feature": "merchant_risk_score",
+    "single_feature_auc": 0.7499028727374318,
+    "unique_values": 943
+  },
+  {
+    "feature": "velocity_score",
+    "single_feature_auc": 0.7125910286341172,
+    "unique_values": 655
+  },
+  {
+    "feature": "cvv_retry_count",
+    "single_feature_auc": 0.7103278946578009,
+    "unique_values": 4
+  },
+  {
+    "feature": "customer_age",
+    "single_feature_auc": 0.6271586125674774,
+    "unique_values": 64
+  },
+  {
+    "feature": "txn_count_last_24h",
+    "single_feature_auc": 0.6226303425054553,
+    "unique_values": 12
+  },
+  {
+    "feature": "hours_since_last_txn",
+    "single_feature_auc": 0.5692941030186229,
+    "unique_values": 3556
+  },
+  {
+    "feature": "amount_usd",
+    "single_feature_auc": 0.5443770376931525,
+    "unique_values": 12524
+  },
+  {
+    "feature": "prior_disputes",
+    "single_feature_auc": 0.529357066514582,
+    "unique_values": 5
+  },
+  {
+    "feature": "account_balance_usd",
+    "single_feature_auc": 0.5088797333845279,
+    "unique_values": 40129
+  },
+  {
+    "feature": "day_of_week",
+    "single_feature_auc": 0.5072936466332381,
+    "unique_values": 7
+  },
+  {
+    "feature": "card_age_months",
+    "single_feature_auc": 0.5021758767916056,
+    "unique_values": 49
+  },
+  {
+    "feature": "distance_from_home_km",
+    "single_feature_auc": 0.5014586969697166,
+    "unique_values": 4304
+  },
+  {
+    "feature": "time_of_day_hour",
+    "single_feature_auc": 0.5004758470302014,
+    "unique_values": 24
+  }
+]
