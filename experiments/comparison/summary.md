@@ -1,5 +1,7 @@
 # ML vs DL & Ensemble Model Comparison (Seed 42 Validation Split)
 
+> **Historical snapshot:** these ensemble figures were computed using older ML prediction files that are not present in the current workspace. For the verified 30/11/2026 reruns, checked validation IDs/labels and final candidate selection, see [`docs/03_MODEL_COMPARISON.md`](../../docs/03_MODEL_COMPARISON.md) and `int02_model_comparison.csv`. Do not treat this snapshot as a reproducible current result.
+
 - **Validation Split:** `stratified-holdout-v1-seed42-val20-34abc885ee94` (139,992 rows, 2,338 fraud positives)
 - **Primary Metric:** ROC-AUC | **Secondary Metric:** PR-AUC
 - **Ensemble Method:** Percentile Rank Averaging (`[0, 1]`) with non-negative simplex weight optimization (`sum(w) = 1`)

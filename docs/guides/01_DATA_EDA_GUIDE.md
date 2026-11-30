@@ -39,22 +39,14 @@ Ngoài phạm vi:
 
 ## 3. Trạng thái hiện tại
 
-Đã xác nhận trong Initial Data Audit ngày 19/11/2026:
+Đã triển khai trong repository:
 
-- `train.csv`: 699.960 dòng, 26 cột; `test.csv`: 299.984 dòng, 25 cột; sample submission có 299.984 dòng.
-- Sau khi bỏ `id` và target, dữ liệu có 13 numerical, 5 categorical dạng chuỗi và 6 binary dạng boolean.
-- `train.csv` không có missing, duplicate toàn dòng, duplicate ID, giá trị vô hạn hoặc target ngoài `{0, 1}`.
-- Target `is_fraud` có 11.689 mẫu fraud, tương ứng 1,669953%; tỷ lệ majority/minority khoảng 58,8819:1.
-- Train và test có cùng 25 cột đầu vào, cùng thứ tự và dtype. Năm categorical có cùng tập category; kết luận này chưa thay thế kiểm tra drift phân phối.
-- `id` là định danh duy nhất, tuần tự và tách biệt giữa train/test; mặc định loại khỏi feature cho đến khi có bằng chứng hợp lệ.
-- ID của test và sample submission khớp hoàn toàn cả giá trị lẫn thứ tự.
+- Initial audit và notebook EDA có các phần schema, target, feature groups, outlier, correlation, train/test drift và leakage review. Notebook hiện có 10 code cell đã chạy, 97 outputs và không có error output.
+- Validation protocol đã chốt holdout stratified 80/20, seed 42, `split_id` ổn định và artifact validation IDs.
+- `src/data/loading.py`, `src/data/splitting.py` và `src/data/preprocessing.py` cùng các test schema/split/preprocessing đã được thêm.
+- Train/validation được kiểm tra bằng shared split; ID bị loại khỏi feature và preprocessing fit trên training partition.
 
-Chưa hoàn thành:
-
-- EDA phân phối, outlier, fraud rate theo feature, tương quan, drift và leakage.
-- Split/seed chính thức; `docs/02_VALIDATION_PROTOCOL.md` chưa tồn tại.
-- Module dữ liệu, preprocessing, kiểm thử và artifact chỉ số split.
-- Bất kỳ model, metric validation hay kết quả Kaggle nào.
+Giới hạn còn lại: thời điểm khả dụng của `merchant_risk_score` và `is_ai_generated_scam_attempt` chưa được xác minh độc lập. Initial audit là snapshot ngày 19/11/2026; không được hiểu số liệu đó là lần audit mới.
 
 ## 4. Điều kiện đầu vào và dependencies
 

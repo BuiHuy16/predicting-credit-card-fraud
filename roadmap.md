@@ -19,19 +19,36 @@ Xây dựng và so sánh mô hình ML/DL để **dự đoán xác suất một g
 
 ### 1.2. Sản phẩm cần có trước 30/11
 
-| Sản phẩm | Vị trí dự kiến | Tiêu chí đạt |
-|---|---|---|
-| Khảo sát dữ liệu và EDA | `docs/01_DATA_AUDIT.md`, `notebooks/01_eda.ipynb` | Có số liệu thật, biểu đồ và nhận xét |
-| Giao thức validation, tiền xử lý | `docs/02_VALIDATION_PROTOCOL.md`, `src/data/` | Tái lập được; không data leakage |
-| Mô hình ML | `src/models/`, `src/training/`, `experiments/ml/` | Baseline + ít nhất 1 ML mạnh hơn được đánh giá |
-| Mô hình DL | `src/models/`, `src/training/`, `experiments/dl/` | Có MLP/PyTorch và kết quả validation thực |
-| So sánh ML/DL | `docs/03_MODEL_COMPARISON.md`, `experiments/comparison/` | Dùng chung tập validation và ROC-AUC |
-| File dự đoán | `outputs/submissions/submission.csv` | Đúng cột, đúng ID, xác suất trong [0,1] |
-| Minh chứng nộp Kaggle | `docs/04_KAGGLE_SUBMISSION.md` | Ghi lại thời gian, file/model và điểm nếu được chấm |
-| Báo cáo, slide, hướng dẫn chạy | `docs/` và `README.md` | Có thể trình bày, giải thích và chạy lại |
-| Kiểm thử tối thiểu | `tests/` | Kiểm tra schema, split, prediction và submission |
+| Sản phẩm | Vị trí dự kiến | Tiêu chí đạt | Trạng thái 30/11 |
+|---|---|---|---|
+| Khảo sát dữ liệu và EDA | `docs/01_DATA_AUDIT.md`, `notebooks/01_eda.ipynb` | Có số liệu thật, biểu đồ và nhận xét | Hoàn thành; notebook có 10 code cell đã chạy, không có error output |
+| Giao thức validation, tiền xử lý | `docs/02_VALIDATION_PROTOCOL.md`, `src/data/` | Tái lập được; không data leakage | Hoàn thành; split ID/IDs, loader, splitter, preprocessing và tests có |
+| Mô hình ML | `src/models/`, `src/training/`, `experiments/ml/` | Baseline + ít nhất 1 ML mạnh hơn được đánh giá | Hoàn thành; 5 model được chạy lại, artifacts/predictions local |
+| Mô hình DL | `src/models/`, `src/training/`, `experiments/dl/` | Có MLP/PyTorch và kết quả validation thực | Hoàn thành; 5 run validation có; checkpoint/preprocessor local |
+| So sánh ML/DL | `docs/03_MODEL_COMPARISON.md`, `experiments/comparison/` | Dùng chung tập validation và ROC-AUC | Hoàn thành cho INT-02; IDs, labels, split và metric đã kiểm tra |
+| File dự đoán | `outputs/submissions/` | Đúng cột, đúng ID, xác suất trong [0,1] | Candidate cuối đã tạo riêng; chưa upload Kaggle |
+| Minh chứng nộp Kaggle | `docs/04_KAGGLE_SUBMISSION.md` | Ghi lại thời gian, file/model và điểm nếu được chấm | Chưa làm; không upload theo yêu cầu hiện tại |
+| Báo cáo, slide, hướng dẫn chạy | `docs/` và `README.md` | Có thể trình bày, giải thích và chạy lại | Có technical report và Markdown slide draft; rubric/format yêu cầu chưa xác minh |
+| Kiểm thử tối thiểu | `tests/` | Kiểm tra schema, split, prediction và submission | Hoàn thành; 22 passed, DL smoke passed |
 
 **Lưu ý:** Đây là mục tiêu nội bộ đề xuất; nếu giảng viên có rubric cụ thể thì ưu tiên rubric.
+
+### 1.3. Tình trạng thực hiện đã xác minh
+
+Các nhãn **ML-03** và **INT-02** được dùng theo yêu cầu triển khai hiện tại; roadmap ban đầu không định nghĩa các ID này.
+
+| Hạng mục | Trạng thái | Bằng chứng/giới hạn |
+|---|---|---|
+| Data/EDA và validation | Hoàn thành | Initial audit, EDA notebook, validation protocol và shared split có trong repo |
+| ML-03: ML run artifacts | Hoàn thành tại workspace | Logistic Regression, Random Forest, XGBoost, LightGBM, CatBoost đã được chạy từ `configs/ml.yaml`; mỗi run có model, validation/test prediction và manifest mới |
+| DL | Hoàn thành tại workspace | Các DL checkpoint, preprocessors, metrics và validation predictions đã có; không retrain |
+| INT-02: đối chiếu/tích hợp | Hoàn thành | 5 ML và 5 DL run khớp ordered validation IDs, labels và `split_id`; đã kiểm tra metric từ predictions |
+| Ensemble và selection | Hoàn thành | Quét 969 tổ hợp trọng số bước 0,05; chọn XGBoost/CatBoost/LightGBM/MLP với weights 0,40/0,30/0,25/0,05; ROC-AUC cao nhất trong grid |
+| Final candidate | Hoàn thành | `outputs/submissions/final_submission_ml_dl_ensemble.csv` đã được tạo từ weights đã chọn và kiểm tra lại; không ghi đè submission cũ |
+| Kaggle upload/proof | Chưa hoàn thành | Không tự upload theo yêu cầu; không có score/accepted claim |
+| Báo cáo/slide | Hoàn thành dạng draft | Có technical report và Markdown slide draft; format theo rubric của giảng viên chưa xác minh |
+
+Model/checkpoint/prediction files dưới `outputs/` bị `.gitignore` loại khỏi Git; manifests, metrics và comparison artifacts là bằng chứng nhẹ được giữ trong workspace.
 
 ---
 
@@ -61,70 +78,51 @@ Không sử dụng chức danh quản lý trong tài liệu; bảng trên chỉ 
 
 ```text
 predicting-credit-card-fraud/
-├── configs/                       # Cấu hình chạy; hiện có tệp giữ chỗ
-│   └── .gitkeep
+├── configs/                       # Config ML/DL
+│   ├── ml.yaml
+│   └── dl*.yaml
 ├── datasets/
 │   ├── raw/                       # Ba CSV gốc, chỉ đọc
 │   │   ├── train.csv
 │   │   ├── test.csv
 │   │   └── sample_submission.csv
-│   └── processed/                 # Vị trí dữ liệu xử lý sinh ra nếu cần
-│       └── .gitkeep
-├── docs/                          # Tài liệu dự án; hiện có tệp giữ chỗ
-│   └── .gitkeep
+│   └── processed/
+├── docs/                          # Audit, validation protocol, guides, comparison
 ├── experiments/
-│   ├── ml/                        # Kết quả và metadata thực nghiệm ML
-│   │   └── .gitkeep
-│   ├── dl/                        # Kết quả và metadata thực nghiệm DL
-│   │   └── .gitkeep
-│   ├── comparison/                # Kết quả so sánh ML/DL
-│   │   └── .gitkeep
-│   └── .gitkeep
-├── notebooks/                     # Notebook khảo sát và thử nghiệm
-│   └── .gitkeep
+│   ├── ml/                        # Metrics và run manifests
+│   ├── dl/                        # Config, metrics, predictions; preprocessors local
+│   ├── validation/                # Validation IDs chuẩn
+│   └── comparison/                # So sánh và INT-02 selection artifacts
+├── notebooks/
+│   └── 01_eda.ipynb
 ├── outputs/
-│   ├── models/                    # Model và checkpoint sinh tự động
-│   │   └── .gitkeep
-│   ├── figures/                   # Biểu đồ sinh tự động
-│   │   └── .gitkeep
-│   ├── logs/                      # Log chạy sinh tự động
-│   │   └── .gitkeep
-│   └── submissions/               # File dự đoán gửi Kaggle
-│       └── .gitkeep
+│   ├── models/                    # Model/checkpoint local, ignored
+│   ├── predictions/               # Validation predictions ML, ignored
+│   └── submissions/               # Test predictions/candidates, ignored
 ├── src/
-│   ├── __init__.py
-│   ├── data/
-│   │   └── __init__.py
-│   ├── models/
-│   │   └── __init__.py
-│   ├── training/
-│   │   └── __init__.py
-│   ├── evaluation/
-│   │   └── __init__.py
-│   └── prediction/
-│       └── __init__.py
-├── tests/                         # Kiểm thử tự động; hiện có tệp giữ chỗ
-│   └── .gitkeep
+│   ├── data/                      # Loading, split, preprocessing
+│   ├── models/                    # ML pipelines, feature engineering, MLP
+│   ├── training/                  # ML/DL trainers
+│   ├── evaluation/                # Metrics
+│   └── prediction/                # Inference, ensemble, submission validation
+├── tests/                          # Schema, split, preprocessing, ML, prediction
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
 └── roadmap.md                     # Tài liệu này, đặt tại thư mục gốc
 ```
 
-Các tệp `.gitkeep` chỉ giữ cấu trúc thư mục rỗng trong Git. Các package trong `src/` hiện mới có `__init__.py`; chưa có triển khai EDA, preprocessing, mô hình, huấn luyện, đánh giá, dự đoán hay kết quả thực nghiệm. Không di chuyển hoặc chỉnh sửa ba CSV gốc trong `datasets/raw/`.
+Các package, pipelines và tests trong `src/` đã được triển khai. Một số outputs sinh tự động bị `.gitignore` loại khỏi Git, vì vậy clone mới cần tái tạo hoặc nạp artifacts trước inference. Không di chuyển hoặc chỉnh sửa ba CSV gốc trong `datasets/raw/`.
 
-### 3.2. Những file và thành phần sẽ triển khai sau
+### 3.2. Thành phần đã triển khai và artifact policy
 
-- **Cấu hình:** bổ sung `configs/data.yaml`, `configs/ml.yaml` và `configs/dl.yaml` khi pipeline thực tế cần cấu hình tách riêng; không lưu bí mật trong các file này.
-- **Khảo sát dữ liệu:** xây dựng `notebooks/01_eda.ipynb` và ghi kết quả vào `docs/01_DATA_AUDIT.md` dựa trên số liệu thực.
-- **Validation và preprocessing:** triển khai các module cần thiết trong `src/data/` và mô tả giao thức tại `docs/02_VALIDATION_PROTOCOL.md`.
-- **Mô hình và huấn luyện:** bổ sung module ML/DL trong `src/models/` cùng quy trình chạy trong `src/training/`; không tạo file khung rỗng hàng loạt.
-- **Đánh giá và dự đoán:** triển khai metric/so sánh trong `src/evaluation/`, inference và kiểm tra submission trong `src/prediction/`, kèm kiểm thử tương ứng trong `tests/`.
-- **Theo dõi thực nghiệm:** ghi cấu hình, metric và kết quả thực trong `experiments/ml/`, `experiments/dl/` và `experiments/comparison/`; tổng hợp so sánh tại `docs/03_MODEL_COMPARISON.md`.
-- **Artifact sinh tự động:** lưu checkpoint tại `outputs/models/`, biểu đồ tại `outputs/figures/`, log tại `outputs/logs/` và file dự đoán tại `outputs/submissions/`. Các artifact này tuân theo `.gitignore`; minh chứng nộp Kaggle được ghi tại `docs/04_KAGGLE_SUBMISSION.md`.
-- **CLI tùy chọn:** chỉ tạo `scripts/` (ví dụ `run_ml.py`, `run_dl.py`, `make_submission.py`) khi cần lệnh chạy lại rõ ràng và `src/` chưa cung cấp entry point phù hợp.
+- **Cấu hình và pipeline:** `configs/ml.yaml`, các DL configs, `src/data/`, `src/models/`, `src/training/`, `src/evaluation/` và `src/prediction/` đã có implementation.
+- **Validation/EDA:** `notebooks/01_eda.ipynb`, `docs/01_DATA_AUDIT.md`, `docs/02_VALIDATION_PROTOCOL.md` và validation IDs đã có.
+- **Thực nghiệm:** kết quả/manifest được ghi ở `experiments/ml/`, run metrics/predictions ở `experiments/dl/`; INT-02 mới nhất có comparison CSV/JSON và `docs/03_MODEL_COMPARISON.md`.
+- **Inference/submission:** dùng CLI hiện có trong `src/prediction/`; chọn output path mới để bảo toàn baseline và submissions cũ.
+- **Artifact sinh tự động:** model/checkpoint ở `outputs/models/`, ML validation predictions ở `outputs/predictions/` và test CSV ở `outputs/submissions/` bị `.gitignore` loại khỏi Git. Kaggle proof chỉ ghi sau khi nộp thật.
 
-Dữ liệu gốc, checkpoint lớn, cache, log, output sinh tự động và bí mật không được commit lên Git. Hướng dẫn đường dẫn dữ liệu và cách chạy sẽ tiếp tục được cập nhật trong `README.md` khi các thành phần tương ứng được triển khai.
+Dữ liệu gốc, checkpoint lớn, cache, log, output sinh tự động và bí mật không được commit lên Git. README mô tả entry points và quy tắc sử dụng pipeline.
 
 ---
 
@@ -213,15 +211,20 @@ Không cam kết một thuật toán luôn tốt hơn thuật toán khác. Khôn
 - Điểm từ Kaggle ghi ở cột riêng `public_lb_auc`; **không trộn** với validation ROC-AUC.
 - Có thể dùng 1 validation split để chạy nhanh giai đoạn đầu; nếu đủ thời gian kiểm tra tính ổn định bằng nhiều seed/fold cho mô hình tốt nhất.
 
-### 7.2. Mẫu bảng so sánh (điền số đo thực)
+### 7.2. Kết quả đã xác minh ngày 30/11
 
-| Model | Split | Val ROC-AUC | Val PR-AUC | Train time | Public LB | Ghi chú |
-|---|---|---:|---:|---:|---:|---|
-| Logistic Regression | TBD | — | — | — | — | Baseline |
-| XGBoost/Random Forest | TBD | — | — | — | — | ML |
-| MLP | TBD | — | — | — | — | DL |
+| Model/run | Split | Val ROC-AUC | Val PR-AUC | Public LB | Ghi chú |
+|---|---|---:|---:|---:|---|
+| Logistic Regression `20261130_183832` | Seed 42 | 0.939222 | 0.473676 | — | Baseline |
+| Random Forest `20261130_183917` | Seed 42 | 0.924625 | 0.357432 | — | P0 nonlinear |
+| XGBoost `20261130_183951` | Seed 42 | 0.942850 | 0.488621 | — | Individual baseline |
+| LightGBM `20261130_184010` | Seed 42 | 0.942481 | 0.487108 | — | P1 |
+| CatBoost `20261130_184059` | Seed 42 | 0.942661 | **0.492784** | — | Highest individual PR-AUC |
+| DL MLP `dl_mlp_seed42_tune_lr0005_v2` | Seed 42 | 0.940281 | 0.479217 | — | Best DL ROC-AUC |
+| Equal probability blend XGBoost+MLP | Seed 42 | 0.942761 | 0.491238 | — | Not selected |
+| Weighted XGBoost/CatBoost/LightGBM/MLP (40/30/25/5) | Seed 42 | **0.943525** | 0.494312 | — | Selected; 969 positive-weight combinations tested |
 
-**Không điền chỉ số giả** vào báo cáo hoặc trình bày như kết quả thực nghiệm.
+Tất cả dùng split ID `stratified-holdout-v1-seed42-val20-34abc885ee94`; bảng đầy đủ 5 ML + 5 DL, ensemble search và đường dẫn nguồn nằm tại [`docs/03_MODEL_COMPARISON.md`](docs/03_MODEL_COMPARISON.md). Không có Public LB score được ghi nhận.
 
 ---
 
@@ -231,12 +234,12 @@ File phải bám theo `sample_submission.csv`, gồm `id` và xác suất `is_fr
 
 **Checklist tối thiểu:**
 
-- [ ] Đúng tên cột và thứ tự cột theo `sample_submission.csv`.
-- [ ] Số dòng bằng số dòng `test.csv`.
-- [ ] `id` khớp đúng thứ tự/giá trị của `test.csv`.
-- [ ] `is_fraud` là số hữu hạn, không NaN/inf, thuộc `[0,1]`.
-- [ ] Dùng preprocessing/model đã fit trên train; không dùng nhãn test ẩn.
-- [ ] Lưu tên mô hình, commit (nếu có), seed và file config tạo submission.
+- [x] Đúng tên cột và thứ tự cột theo `sample_submission.csv`.
+- [x] Số dòng bằng số dòng `test.csv`.
+- [x] `id` khớp đúng thứ tự/giá trị của `test.csv`.
+- [x] `is_fraud` là số hữu hạn, không NaN/inf, thuộc `[0,1]`.
+- [x] Dùng preprocessing/model đã fit trên train; không dùng nhãn test ẩn.
+- [x] Lưu tên mô hình, run ID, split, seed/config và hash file trong comparison manifest.
 - [ ] Nộp thử trước 29/11, lưu link hoặc hình minh chứng từ Kaggle.
 
 **Mốc an toàn:** submission đầu tiên **26/11**, submission chốt **29/11**, ngày **30/11** chỉ dành cho xử lý sự cố và nộp toàn bộ. Đối chiếu thời điểm đóng Kaggle trên trang Timeline để tránh nhầm múi giờ.
@@ -247,32 +250,32 @@ File phải bám theo `sample_submission.csv`, gồm `id` và xác suất `is_fr
 
 ### Data & EDA — Người 1
 
-- [ ] Dữ liệu gốc được bảo toàn; có kiểm tra schema, missing, duplicate, target balance.
-- [ ] Có EDA và nhận xét dựa trên số liệu thật, không chỉ hình vẽ.
-- [ ] Có giao thức split/validation cố định và kiểm soát leakage.
-- [ ] Tiền xử lý có thể chạy lại bằng code.
+- [x] Dữ liệu gốc được bảo toàn; có kiểm tra schema, missing, duplicate, target balance.
+- [x] Có EDA và nhận xét dựa trên số liệu thật, không chỉ hình vẽ.
+- [x] Có giao thức split/validation cố định và kiểm soát leakage.
+- [x] Tiền xử lý có thể chạy lại bằng code.
 
 ### ML — Người 2
 
-- [ ] Có Logistic Regression baseline.
-- [ ] Có tối thiểu một mô hình ML phi tuyến chạy thật.
-- [ ] Có xác suất validation/test, ROC-AUC và log cấu hình.
-- [ ] Có giải thích kết quả và giới hạn mô hình.
+- [x] Có Logistic Regression baseline.
+- [x] Có tối thiểu một mô hình ML phi tuyến chạy thật.
+- [x] Có xác suất validation/test, ROC-AUC và log cấu hình.
+- [x] Có giải thích kết quả và giới hạn mô hình trong comparison report.
 
 ### DL & Integration — Người 3
 
-- [ ] Có MLP/PyTorch, training loop, validation và checkpoint phù hợp.
-- [ ] Có learning curves, ROC-AUC và nhận xét overfitting/underfitting.
-- [ ] Có bảng so sánh ML/DL trên chung validation.
-- [ ] Có pipeline inference và `submission.csv` hợp lệ.
-- [ ] Có minh chứng Kaggle và hướng dẫn tái lập.
+- [x] Có MLP/PyTorch, training loop, validation và checkpoint phù hợp.
+- [x] Có learning curves/log, ROC-AUC và nhận xét giới hạn qua metrics/comparison.
+- [x] Có bảng so sánh ML/DL trên chung validation.
+- [x] Có pipeline inference và candidate submission hợp lệ ở đường dẫn riêng.
+- [ ] Có minh chứng Kaggle; chưa upload theo yêu cầu.
 
 ### Cả nhóm
 
-- [ ] Chạy lại được baseline và mô hình cuối theo README.
-- [ ] Không còn lỗi blocker trong mã nguồn, dữ liệu hoặc định dạng submission.
-- [ ] Mọi kết quả báo cáo có log/file nguồn đối chiếu được.
-- [ ] Hoàn tất **trước hoặc trong ngày 30/11/2026**.
+- [x] Chạy lại được ML baseline/mô hình cuối theo README; DL inference sử dụng artifact run hiện có.
+- [x] Không còn lỗi blocker trong mã nguồn, dữ liệu hoặc định dạng candidate submission.
+- [x] Kết quả so sánh có prediction/manifest nguồn đối chiếu được.
+- [ ] Hoàn tất toàn bộ deliverables trước hạn: Kaggle proof chưa có; report/slide cần đối chiếu rubric và chuyển đổi format nếu được yêu cầu.
 
 ---
 
@@ -309,6 +312,6 @@ File phải bám theo `sample_submission.csv`, gồm `id` và xác suất `is_fr
 - Đánh giá: https://www.kaggle.com/competitions/playground-series-s6e11/overview/evaluation
 - Leaderboard: https://www.kaggle.com/competitions/playground-series-s6e11/leaderboard
 
-**Chưa được xác minh từ repo ở thời điểm viết:** số dòng/cột, tỷ lệ gian lận, missing/duplicates, chất lượng dữ liệu, điểm mô hình và yêu cầu báo cáo chính thức từ giảng viên. Các con số thực nghiệm sẽ được bổ sung sau khi chạy thật; không được suy đoán.
+Initial Data Audit là snapshot ngày 19/11/2026; không xem là lần kiểm tra raw mới. Model validation metrics được tính lại ngày 30/11/2026 và lưu cùng comparison evidence. **Chưa có bằng chứng nộp Kaggle/điểm Public LB hoặc rubric báo cáo/slide chính thức**; không suy đoán các kết quả này.
 
 **Chốt kế hoạch:** 19–22/11 chốt dữ liệu + baseline; 23–26/11 cải thiện + nộp thử; 27–30/11 viết báo cáo, chốt submission và bàn giao toàn bộ. **Deadline 30/11/2026.**

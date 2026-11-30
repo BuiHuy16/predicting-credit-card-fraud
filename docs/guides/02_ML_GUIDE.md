@@ -38,14 +38,9 @@ Ngoài phạm vi:
 
 ## 3. Trạng thái hiện tại
 
-- Repository hiện chỉ có `src/models/__init__.py`, `src/training/__init__.py` và các thư mục giữ chỗ; chưa có model/pipeline/training script.
-- `requirements.txt` có scikit-learn nhưng chưa có `xgboost` hoặc `lightgbm`. Không giả định XGBoost đã cài.
-- Initial Data Audit xác nhận 699.960 dòng train, 24 feature đầu vào sau khi loại ID/target, không missing, target fraud 1,669953% và schema train/test tương thích.
-- `id` mặc định là định danh, không phải feature.
-- EDA chuyên sâu, split chính thức, preprocessing và `docs/02_VALIDATION_PROTOCOL.md` chưa hoàn thành.
-- Chưa có ROC-AUC, model artifact, hyperparameter tốt nhất hoặc kết quả Kaggle thực.
+Đã có implementation trong repository: ML feature engineering, pipeline cho Logistic Regression/Random Forest/XGBoost/LightGBM/CatBoost, trainer, inference, configs, tests và experiment metadata. `docs/02_VALIDATION_PROTOCOL.md` cùng artifact split chính thức cũng đã có.
 
-Do đó, mọi tên module và artifact trong guide là đường dẫn cần tạo khi triển khai, không phải bằng chứng chúng đã tồn tại.
+Model `.joblib` và ML validation/test predictions không được track bởi Git. Trạng thái từng artifact phải được kiểm tra tại workspace trước khi chọn run; metric trong `experiments/ml/results.csv` là metadata, không chứng minh model/prediction files còn sẵn để load. Các run tái tạo cần lưu bằng run ID mới, không ghi đè artifact cũ.
 
 ## 4. Điều kiện đầu vào và dependencies
 
