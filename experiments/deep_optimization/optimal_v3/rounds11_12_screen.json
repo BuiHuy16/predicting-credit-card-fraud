@@ -1,0 +1,47 @@
+[
+  {
+    "name": "xgb_precision",
+    "oof": {
+      "roc_auc": 0.9482351154411701,
+      "pr_auc": 0.5187916463355033
+    },
+    "seconds": 115.89264340000227,
+    "artifact": "experiments\\deep_optimization\\optimal_v3\\screen_xgb_precision.npz"
+  },
+  {
+    "name": "lgb_combined",
+    "oof": {
+      "roc_auc": 0.9484377445071965,
+      "pr_auc": 0.5157457432087712
+    },
+    "seconds": 0.0,
+    "artifact": "experiments\\deep_optimization\\optimal_v2\\screen_combined_lgb_d3.npz"
+  },
+  {
+    "name": "cat_combined",
+    "oof": {
+      "roc_auc": 0.9470968942578989,
+      "pr_auc": 0.5173492665548352
+    },
+    "seconds": 94.72445450001396,
+    "artifact": "experiments\\deep_optimization\\optimal_v3\\screen_cat_combined.npz"
+  },
+  {
+    "name": "xgb_seed17",
+    "oof": {
+      "roc_auc": 0.949113522315046,
+      "pr_auc": 0.522438138410677
+    },
+    "seconds": 78.385705600027,
+    "artifact": "experiments\\deep_optimization\\optimal_v3\\screen_xgb_seed17.npz"
+  },
+  {
+    "name": "xgb_seed73",
+    "oof": {
+      "roc_auc": 0.9491710556964639,
+      "pr_auc": 0.5216537767715541
+    },
+    "seconds": 91.00667380000232,
+    "artifact": "experiments\\deep_optimization\\optimal_v3\\screen_xgb_seed73.npz"
+  }
+]
