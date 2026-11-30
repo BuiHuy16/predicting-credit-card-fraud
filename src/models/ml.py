@@ -251,8 +251,9 @@ class MLPipeline:
 
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
         """Transform input features and predict class probabilities [P(y=0), P(y=1)]."""
-        if self.feature_engineer is not None:
-            X = self.feature_engineer.transform(X)
+        feature_engineer = getattr(self, "feature_engineer", None)
+        if feature_engineer is not None:
+            X = feature_engineer.transform(X)
         X_trans = self.preprocessor.transform(X)
         return self.estimator.predict_proba(X_trans)
 

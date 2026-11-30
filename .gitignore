@@ -43,6 +43,8 @@ Thumbs.db
 *.h5
 *.joblib
 *.keras
+*.npy
+*.npz
 *.onnx
 *.pkl
 *.pt
