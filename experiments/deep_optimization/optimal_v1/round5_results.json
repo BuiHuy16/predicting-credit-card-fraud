@@ -1,0 +1,40 @@
+{
+  "name": "digit_target_encoding",
+  "params": {
+    "n_estimators": 1300,
+    "max_depth": 3,
+    "learning_rate": 0.044,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "scale_pos_weight": 2.3,
+    "eval_metric": "auc",
+    "n_jobs": 4,
+    "random_state": 42,
+    "tree_method": "hist"
+  },
+  "encoding": "nine numeric digit keys, 5-fold inner OOF, smoothing 30",
+  "oof": {
+    "roc_auc": 0.9477568622283787,
+    "pr_auc": 0.5172683139552848
+  },
+  "folds": [
+    {
+      "roc_auc": 0.9471952579689222,
+      "pr_auc": 0.5183167729586351
+    },
+    {
+      "roc_auc": 0.9463002002882188,
+      "pr_auc": 0.5135677550896545
+    },
+    {
+      "roc_auc": 0.9498648932748666,
+      "pr_auc": 0.5201860695816114
+    }
+  ],
+  "blend_50": {
+    "roc_auc": 0.9479310367140703,
+    "pr_auc": 0.5176367575414456
+  },
+  "seconds": 56.23180060001323,
+  "artifact": "experiments\\deep_optimization\\optimal_v1\\round5_digit_te_oof.npz"
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "name": "xgb_shallow_raw",
+    "params": {
+      "n_estimators": 1300,
+      "max_depth": 3,
+      "learning_rate": 0.044,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "scale_pos_weight": 2.3,
+      "eval_metric": "auc",
+      "n_jobs": 4,
+      "random_state": 42,
+      "tree_method": "hist"
+    },
+    "feature_engineering": false,
+    "oof": {
+      "roc_auc": 0.9471871347477732,
+      "pr_auc": 0.5127798293203223
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9462127710252308,
+        "pr_auc": 0.5145170642676264
+      },
+      {
+        "roc_auc": 0.9463626064370105,
+        "pr_auc": 0.5104818671288477
+      },
+      {
+        "roc_auc": 0.9490488509868575,
+        "pr_auc": 0.5138868636282959
+      }
+    ],
+    "blend_20": {
+      "roc_auc": 0.9473985756393859,
+      "pr_auc": 0.5118922875542694
+    },
+    "blend_40": {
+      "roc_auc": 0.947585064015509,
+      "pr_auc": 0.513700666075269
+    },
+    "seconds": 53.53119110001717,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round3_xgb_shallow_raw_oof.npz"
+  },
+  {
+    "name": "xgb_shallow_engineered",
+    "params": {
+      "n_estimators": 1300,
+      "max_depth": 3,
+      "learning_rate": 0.044,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "scale_pos_weight": 2.3,
+      "eval_metric": "auc",
+      "n_jobs": 4,
+      "random_state": 42,
+      "tree_method": "hist"
+    },
+    "feature_engineering": true,
+    "oof": {
+      "roc_auc": 0.9465285720508527,
+      "pr_auc": 0.5104386659297961
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9457674293366825,
+        "pr_auc": 0.5118101313024365
+      },
+      {
+        "roc_auc": 0.9458137777272009,
+        "pr_auc": 0.5092096686301701
+      },
+      {
+        "roc_auc": 0.9480495336806196,
+        "pr_auc": 0.5109769952779402
+      }
+    ],
+    "blend_20": {
+      "roc_auc": 0.9471753835105793,
+      "pr_auc": 0.5111081706369255
+    },
+    "blend_40": {
+      "roc_auc": 0.9472188200686271,
+      "pr_auc": 0.5124027729369459
+    },
+    "seconds": 63.985476399975596,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round3_xgb_shallow_engineered_oof.npz"
+  },
+  {
+    "name": "xgb_depth4_raw",
+    "params": {
+      "n_estimators": 1300,
+      "max_depth": 4,
+      "learning_rate": 0.044,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "scale_pos_weight": 2.3,
+      "eval_metric": "auc",
+      "n_jobs": 4,
+      "random_state": 42,
+      "tree_method": "hist"
+    },
+    "feature_engineering": false,
+    "oof": {
+      "roc_auc": 0.9459869483905727,
+      "pr_auc": 0.5077530497508373
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9454802285558515,
+        "pr_auc": 0.5102509953213352
+      },
+      {
+        "roc_auc": 0.9449328952373445,
+        "pr_auc": 0.5039953446203939
+      },
+      {
+        "roc_auc": 0.9476002494379117,
+        "pr_auc": 0.5092625076843434
+      }
+    ],
+    "blend_20": {
+      "roc_auc": 0.9473591487382568,
+      "pr_auc": 0.5119724651976264
+    },
+    "blend_40": {
+      "roc_auc": 0.9473372514861715,
+      "pr_auc": 0.5132097847787
+    },
+    "seconds": 44.9089479999966,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round3_xgb_depth4_raw_oof.npz"
+  }
+]
