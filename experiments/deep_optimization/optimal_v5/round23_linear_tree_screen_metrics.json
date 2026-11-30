@@ -1,0 +1,14 @@
+{
+  "round": 23,
+  "model": "LightGBM piecewise linear leaves",
+  "train_seconds": 7.780114399996819,
+  "rows_train": 373312,
+  "rows_validation": 186656,
+  "model_roc_auc": 0.9426701584394441,
+  "model_pr_auc": 0.4996218466603767,
+  "v4_roc_auc": 0.9492019874465335,
+  "v4_pr_auc": 0.5272890279055923,
+  "rank_blend_10pct_roc_auc": 0.9490959912093575,
+  "prediction_artifact": "experiments/deep_optimization/optimal_v5/round23_linear_tree_fold0.npz",
+  "model_artifact": "experiments/deep_optimization/optimal_v5/round23_linear_tree_fold0.joblib"
+}

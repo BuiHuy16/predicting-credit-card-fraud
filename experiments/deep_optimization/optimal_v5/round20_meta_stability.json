@@ -1,0 +1,29 @@
+{
+  "round": 20,
+  "seed": 2026,
+  "note": "meta fold reassignment; base OOF remains fixed at seed 42",
+  "roc_auc_baseline": 0.9499755315469185,
+  "roc_auc_stack": 0.9503376483342205,
+  "folds": [
+    {
+      "fold": 0,
+      "roc_auc_delta": -0.000261627777107698
+    },
+    {
+      "fold": 1,
+      "roc_auc_delta": 0.0009879116336916072
+    },
+    {
+      "fold": 2,
+      "roc_auc_delta": 0.0004707505212102614
+    },
+    {
+      "fold": 3,
+      "roc_auc_delta": 0.000265888881373022
+    },
+    {
+      "fold": 4,
+      "roc_auc_delta": 0.0003484970451852476
+    }
+  ]
+}

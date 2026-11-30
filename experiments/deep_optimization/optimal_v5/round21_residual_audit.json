@@ -1,0 +1,847 @@
+{
+  "round": 21,
+  "basis": "cross-fitted Round19 OOF probability residuals",
+  "multiple_testing_note": "exploratory; group z values are not a candidate-selection test",
+  "groups": [
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55997,
+      "positives": 899,
+      "predicted": 865.3263661205779,
+      "expected_var": 566.3355719752664,
+      "residual": 33.67363387942214,
+      "z": 1.414989004994654,
+      "group": "(0.0334, 0.0477]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55996,
+      "positives": 879,
+      "predicted": 846.6076331946019,
+      "expected_var": 549.3743282683765,
+      "residual": 32.39236680539807,
+      "z": 1.3820014571968493,
+      "group": "(0.0103, 0.014]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55997,
+      "positives": 949,
+      "predicted": 975.6481560321889,
+      "expected_var": 615.4013302719936,
+      "residual": -26.648156032188922,
+      "z": -1.0742069237021836,
+      "group": "(0.0477, 0.0861]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55997,
+      "positives": 832,
+      "predicted": 849.9332127950034,
+      "expected_var": 557.2342696114782,
+      "residual": -17.933212795003442,
+      "z": -0.7596948688888674,
+      "group": "(0.014, 0.0185]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55996,
+      "positives": 847,
+      "predicted": 863.1135834523361,
+      "expected_var": 566.1796761497737,
+      "residual": -16.113583452336115,
+      "z": -0.6771969521119968,
+      "group": "(0.0247, 0.0334]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55997,
+      "positives": 795,
+      "predicted": 807.1920568542437,
+      "expected_var": 541.9844949176529,
+      "residual": -12.192056854243674,
+      "z": -0.5237011746280307,
+      "group": "(0.0185, 0.0247]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55997,
+      "positives": 1516,
+      "predicted": 1502.1044602937884,
+      "expected_var": 897.1265805332542,
+      "residual": 13.895539706211594,
+      "z": 0.4639258342243858,
+      "group": "(0.0861, 14.365]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55997,
+      "positives": 844,
+      "predicted": 854.216103934644,
+      "expected_var": 550.7154175599035,
+      "residual": -10.216103934644025,
+      "z": -0.435333095693019,
+      "group": "(0.00734, 0.0103]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55997,
+      "positives": 875,
+      "predicted": 870.5605397550278,
+      "expected_var": 563.9462010144679,
+      "residual": 4.439460244972224,
+      "z": 0.186943915031252,
+      "group": "(0.00449, 0.00734]"
+    },
+    {
+      "feature": "amount_to_balance_decile",
+      "n": 55997,
+      "positives": 915,
+      "predicted": 911.8643225120559,
+      "expected_var": 590.6504145110238,
+      "residual": 3.135677487944122,
+      "z": 0.1290227016596028,
+      "group": "(-0.0009508, 0.00449]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55999,
+      "positives": 803,
+      "predicted": 759.3562123343481,
+      "expected_var": 569.4638206582324,
+      "residual": 43.64378766565187,
+      "z": 1.8288974964239957,
+      "group": "(706.85, 842.58]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55998,
+      "positives": 120,
+      "predicted": 132.15171311038938,
+      "expected_var": 116.01442244410396,
+      "residual": -12.15171311038938,
+      "z": -1.1281881053004,
+      "group": "(112.85, 273.34]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55997,
+      "positives": 4131,
+      "predicted": 4170.685308109163,
+      "expected_var": 2226.327352207585,
+      "residual": -39.68530810916309,
+      "z": -0.8410760093417683,
+      "group": "(1295.403, 5616.1]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55992,
+      "positives": 424,
+      "predicted": 409.87443695787596,
+      "expected_var": 324.2032851633445,
+      "residual": 14.125563042124043,
+      "z": 0.784507431793784,
+      "group": "(489.24, 593.09]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55999,
+      "positives": 42,
+      "predicted": 40.14884449997756,
+      "expected_var": 36.782762809703094,
+      "residual": 1.8511555000224433,
+      "z": 0.30522543994584794,
+      "group": "(-0.001, 112.85]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55995,
+      "positives": 1658,
+      "predicted": 1667.0453229348564,
+      "expected_var": 1103.0301281222585,
+      "residual": -9.045322934856358,
+      "z": -0.27235188731127985,
+      "group": "(1018.02, 1295.403]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55959,
+      "positives": 300,
+      "predicted": 296.01386841781544,
+      "expected_var": 240.47003086558993,
+      "residual": 3.986131582184555,
+      "z": 0.2570520969745114,
+      "group": "(386.4, 489.24]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55997,
+      "positives": 573,
+      "predicted": 577.1034339646776,
+      "expected_var": 440.5339078587997,
+      "residual": -4.103433964677606,
+      "z": -0.19550495910568882,
+      "group": "(593.09, 706.85]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 56039,
+      "positives": 212,
+      "predicted": 209.42797181568673,
+      "expected_var": 174.71410195714896,
+      "residual": 2.572028184313268,
+      "z": 0.19458606835302175,
+      "group": "(273.34, 386.4]"
+    },
+    {
+      "feature": "velocity_times_risk_decile",
+      "n": 55993,
+      "positives": 1088,
+      "predicted": 1084.7593227996779,
+      "expected_var": 767.4084727264247,
+      "residual": 3.240677200322125,
+      "z": 0.1169829257168947,
+      "group": "(842.58, 1018.02]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 55526,
+      "positives": 3091,
+      "predicted": 3157.7532497777356,
+      "expected_var": 1718.1931071079903,
+      "residual": -66.75324977773562,
+      "z": -1.610409883553446,
+      "group": "(51.6, 100.0]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 56571,
+      "positives": 797,
+      "predicted": 768.2740141779949,
+      "expected_var": 546.2965867109438,
+      "residual": 28.7259858220051,
+      "z": 1.2290249467175896,
+      "group": "(34.2, 37.3]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 55539,
+      "positives": 372,
+      "predicted": 352.76605281152126,
+      "expected_var": 280.11172815563555,
+      "residual": 19.233947188478737,
+      "z": 1.1492189344589783,
+      "group": "(24.7, 28.1]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 55160,
+      "positives": 1100,
+      "predicted": 1070.5618085663627,
+      "expected_var": 720.9089414764117,
+      "residual": 29.438191433637257,
+      "z": 1.0964047769949252,
+      "group": "(37.3, 40.7]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 56863,
+      "positives": 161,
+      "predicted": 169.31645341160169,
+      "expected_var": 143.5199099339645,
+      "residual": -8.316453411601685,
+      "z": -0.6941959607976607,
+      "group": "(20.0, 24.7]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 56574,
+      "positives": 92,
+      "predicted": 96.16419275600978,
+      "expected_var": 88.3046963944775,
+      "residual": -4.164192756009783,
+      "z": -0.4431379287804351,
+      "group": "(-0.001, 20.0]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 55535,
+      "positives": 1752,
+      "predicted": 1737.9861066741526,
+      "expected_var": 1081.350811451197,
+      "residual": 14.013893325847448,
+      "z": 0.426162765514782,
+      "group": "(45.1, 51.6]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 55906,
+      "positives": 362,
+      "predicted": 356.2043388584458,
+      "expected_var": 280.8351419218203,
+      "residual": 5.795661141554206,
+      "z": 0.34584162212285885,
+      "group": "(28.1, 31.2]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 56197,
+      "positives": 1161,
+      "predicted": 1169.1076142805819,
+      "expected_var": 781.7401157933793,
+      "residual": -8.107614280581856,
+      "z": -0.2899758830023921,
+      "group": "(40.7, 45.1]"
+    },
+    {
+      "feature": "risk_decile",
+      "n": 56097,
+      "positives": 463,
+      "predicted": 468.432603630062,
+      "expected_var": 357.6872458673711,
+      "residual": -5.432603630061976,
+      "z": -0.287247522859312,
+      "group": "(31.2, 34.2]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 56050,
+      "positives": 1301,
+      "predicted": 1335.1961170422678,
+      "expected_var": 849.4062149207683,
+      "residual": -34.196117042267815,
+      "z": -1.1733270355548135,
+      "group": "(28.0, 33.1]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 54208,
+      "positives": 561,
+      "predicted": 544.5215182157489,
+      "expected_var": 389.3385455469596,
+      "residual": 16.47848178425113,
+      "z": 0.8351288659272645,
+      "group": "(13.2, 15.8]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 56179,
+      "positives": 60,
+      "predicted": 63.93463723832812,
+      "expected_var": 57.811530332052186,
+      "residual": -3.934637238328122,
+      "z": -0.5174846417247185,
+      "group": "(-0.001, 4.1]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 56684,
+      "positives": 800,
+      "predicted": 788.3453266892859,
+      "expected_var": 555.1576032350531,
+      "residual": 11.654673310714088,
+      "z": 0.4946431035018722,
+      "group": "(18.6, 21.4]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 54631,
+      "positives": 1242,
+      "predicted": 1235.6784149520215,
+      "expected_var": 798.0857713801483,
+      "residual": 6.321585047978488,
+      "z": 0.2237696595316365,
+      "group": "(24.4, 28.0]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 56094,
+      "positives": 314,
+      "predicted": 310.8630852431816,
+      "expected_var": 249.99359004013226,
+      "residual": 3.136914756818385,
+      "z": 0.19839845261532787,
+      "group": "(4.1, 9.5]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 55515,
+      "positives": 2940,
+      "predicted": 2934.671072957384,
+      "expected_var": 1598.8996632241442,
+      "residual": 5.328927042616215,
+      "z": 0.13326900919420964,
+      "group": "(33.1, 71.5]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 55786,
+      "positives": 795,
+      "predicted": 792.2477492509109,
+      "expected_var": 546.2470647197858,
+      "residual": 2.7522507490890575,
+      "z": 0.11775881872014365,
+      "group": "(15.8, 18.6]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 56864,
+      "positives": 950,
+      "predicted": 952.4420398167273,
+      "expected_var": 654.4561760577658,
+      "residual": -2.442039816727288,
+      "z": -0.0954580273699799,
+      "group": "(21.4, 24.4]"
+    },
+    {
+      "feature": "velocity_decile",
+      "n": 57957,
+      "positives": 388,
+      "predicted": 388.666473538612,
+      "expected_var": 299.55212535638134,
+      "residual": -0.6664735386120242,
+      "z": -0.03850762274178468,
+      "group": "(9.5, 13.2]"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 5903,
+      "positives": 74,
+      "predicted": 90.69813380849071,
+      "expected_var": 57.49544480262111,
+      "residual": -16.69813380849071,
+      "z": -2.202171905757876,
+      "group": "61"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 6510,
+      "positives": 68,
+      "predicted": 84.55331483122025,
+      "expected_var": 57.74374190040985,
+      "residual": -16.55331483122025,
+      "z": -2.178374343439494,
+      "group": "32"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 6236,
+      "positives": 118,
+      "predicted": 101.77167783789761,
+      "expected_var": 66.29159744105803,
+      "residual": 16.228322162102387,
+      "z": 1.9931701681851093,
+      "group": "7"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 5738,
+      "positives": 143,
+      "predicted": 126.1955440952355,
+      "expected_var": 75.84722553627938,
+      "residual": 16.804455904764495,
+      "z": 1.929543642420938,
+      "group": "49"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 5316,
+      "positives": 82,
+      "predicted": 95.3676998559647,
+      "expected_var": 58.53905686529362,
+      "residual": -13.367699855964702,
+      "z": -1.7471646142322552,
+      "group": "60"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 4704,
+      "positives": 112,
+      "predicted": 98.74328478261732,
+      "expected_var": 59.11549393616866,
+      "residual": 13.256715217382677,
+      "z": 1.7241905698874278,
+      "group": "88"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 5328,
+      "positives": 78,
+      "predicted": 90.08535818384532,
+      "expected_var": 55.257535454774896,
+      "residual": -12.085358183845315,
+      "z": -1.625787465762782,
+      "group": "99"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 5281,
+      "positives": 102,
+      "predicted": 115.54030081341571,
+      "expected_var": 71.09397446229119,
+      "residual": -13.540300813415712,
+      "z": -1.605875660961865,
+      "group": "86"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 4531,
+      "positives": 56,
+      "predicted": 65.84768518548668,
+      "expected_var": 44.08794823275749,
+      "residual": -9.847685185486682,
+      "z": -1.483112900134196,
+      "group": "25"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 7525,
+      "positives": 108,
+      "predicted": 120.88301318818363,
+      "expected_var": 79.6702399818713,
+      "residual": -12.883013188183625,
+      "z": -1.4433424629625624,
+      "group": "14"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 5265,
+      "positives": 107,
+      "predicted": 95.48825126073999,
+      "expected_var": 64.46559408795495,
+      "residual": 11.511748739260014,
+      "z": 1.4337627972176175,
+      "group": "0"
+    },
+    {
+      "feature": "amount_cents",
+      "n": 6423,
+      "positives": 79,
+      "predicted": 89.58284936712202,
+      "expected_var": 59.513418123864724,
+      "residual": -10.582849367122023,
+      "z": -1.3718137997521183,
+      "group": "82"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 69094,
+      "positives": 170,
+      "predicted": 189.5323667108015,
+      "expected_var": 175.72454725180376,
+      "residual": -19.53236671080151,
+      "z": -1.4734610255558176,
+      "group": "0|Biometric"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 154121,
+      "positives": 1304,
+      "predicted": 1264.7400904156707,
+      "expected_var": 1052.9103101702804,
+      "residual": 39.25990958432931,
+      "z": 1.2099115035339028,
+      "group": "0|3D Secure"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 11143,
+      "positives": 826,
+      "predicted": 850.9182017525249,
+      "expected_var": 494.8048327516784,
+      "residual": -24.91820175252485,
+      "z": -1.12021073821307,
+      "group": "1|OTP"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 5216,
+      "positives": 1488,
+      "predicted": 1466.441975273607,
+      "expected_var": 551.0731485009792,
+      "residual": 21.558024726392887,
+      "z": 0.9183417749416948,
+      "group": "1|No Authentication"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 13420,
+      "positives": 1003,
+      "predicted": 1025.5723589522668,
+      "expected_var": 607.1587375140837,
+      "residual": -22.572358952266768,
+      "z": -0.9160640147176307,
+      "group": "1|3D Secure"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 9438,
+      "positives": 456,
+      "predicted": 441.6077450989779,
+      "expected_var": 290.1053185703994,
+      "residual": 14.392254901022113,
+      "z": 0.844988885913302,
+      "group": "1|PIN"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 128565,
+      "positives": 1018,
+      "predicted": 999.9630602282966,
+      "expected_var": 849.4926913921872,
+      "residual": 18.036939771703373,
+      "z": 0.6188466320417626,
+      "group": "0|OTP"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 113726,
+      "positives": 537,
+      "predicted": 544.5158242186887,
+      "expected_var": 478.5949986323693,
+      "residual": -7.515824218688749,
+      "z": -0.3435520435980945,
+      "group": "0|PIN"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 48078,
+      "positives": 1722,
+      "predicted": 1732.0321895902998,
+      "expected_var": 1217.8330922351006,
+      "residual": -10.032189590299822,
+      "z": -0.28747616686884964,
+      "group": "0|No Authentication"
+    },
+    {
+      "feature": "cvv_retry_x_auth",
+      "n": 5608,
+      "positives": 160,
+      "predicted": 161.9360880215142,
+      "expected_var": 117.50641128525359,
+      "residual": -1.9360880215141947,
+      "z": -0.1786052894791409,
+      "group": "1|Biometric"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 63853,
+      "positives": 207,
+      "predicted": 222.5518554339488,
+      "expected_var": 187.694503329753,
+      "residual": -15.551855433948788,
+      "z": -1.1351583113875592,
+      "group": "False|Biometric"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 141975,
+      "positives": 1401,
+      "predicted": 1372.9402217370744,
+      "expected_var": 1045.1340938739067,
+      "residual": 28.059778262925647,
+      "z": 0.8679570340959877,
+      "group": "False|3D Secure"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 21122,
+      "positives": 894,
+      "predicted": 874.3623546897634,
+      "expected_var": 525.621185369208,
+      "residual": 19.63764531023662,
+      "z": 0.8565505159015834,
+      "group": "True|OTP"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 118962,
+      "positives": 1098,
+      "predicted": 1122.8435179783244,
+      "expected_var": 862.8085694894525,
+      "residual": -24.84351797832437,
+      "z": -0.8457769972526047,
+      "group": "False|OTP"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 44886,
+      "positives": 2011,
+      "predicted": 1983.3311171369403,
+      "expected_var": 1189.751292439766,
+      "residual": 27.668882863059707,
+      "z": 0.8021646734094745,
+      "group": "False|No Authentication"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 8745,
+      "positives": 1443,
+      "predicted": 1458.0729347063614,
+      "expected_var": 611.5954425908714,
+      "residual": -15.072934706361366,
+      "z": -0.6094887553451007,
+      "group": "True|No Authentication"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 10997,
+      "positives": 152,
+      "predicted": 158.61728604997333,
+      "expected_var": 118.52212448411623,
+      "residual": -6.61728604997333,
+      "z": -0.6078272898136524,
+      "group": "True|Biometric"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 25992,
+      "positives": 1086,
+      "predicted": 1092.8759196583087,
+      "expected_var": 662.4199888447095,
+      "residual": -6.875919658308703,
+      "z": -0.2671554750709946,
+      "group": "True|3D Secure"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 105031,
+      "positives": 596,
+      "predicted": 599.8928465584041,
+      "expected_var": 483.2404645295212,
+      "residual": -3.8928465584041305,
+      "z": -0.17708657532565486,
+      "group": "False|PIN"
+    },
+    {
+      "feature": "is_new_merchant_x_auth",
+      "n": 18405,
+      "positives": 463,
+      "predicted": 461.0783809953691,
+      "expected_var": 312.16061986188686,
+      "residual": 1.9216190046308839,
+      "z": 0.10876226116788236,
+      "group": "True|PIN"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 3673,
+      "positives": 43,
+      "predicted": 53.81130493156614,
+      "expected_var": 36.5252402394235,
+      "residual": -10.811304931566141,
+      "z": -1.7888815140824432,
+      "group": "ATM|POS Terminal"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 13985,
+      "positives": 247,
+      "predicted": 227.76810330163025,
+      "expected_var": 152.7084862339491,
+      "residual": 19.231896698369752,
+      "z": 1.55629001660534,
+      "group": "Contactless|POS Terminal"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 3128,
+      "positives": 60,
+      "predicted": 51.305046132278704,
+      "expected_var": 34.97045164852808,
+      "residual": 8.694953867721296,
+      "z": 1.4703362395597275,
+      "group": "In-App|Mac"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 6575,
+      "positives": 118,
+      "predicted": 105.65147991991053,
+      "expected_var": 71.95228819869214,
+      "residual": 12.348520080089472,
+      "z": 1.4557694705851276,
+      "group": "Online|Smart Watch"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 5674,
+      "positives": 104,
+      "predicted": 92.61135367129728,
+      "expected_var": 62.159403565941524,
+      "residual": 11.38864632870272,
+      "z": 1.4445037942562264,
+      "group": "ATM|iPhone"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 1130,
+      "positives": 24,
+      "predicted": 19.031830538989077,
+      "expected_var": 11.91330544717572,
+      "residual": 4.968169461010923,
+      "z": 1.4393959039240156,
+      "group": "ATM|Mac"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 7678,
+      "positives": 108,
+      "predicted": 120.24542965965267,
+      "expected_var": 80.82479605981914,
+      "residual": -12.245429659652672,
+      "z": -1.3620771873427409,
+      "group": "In-App|Windows PC"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 51380,
+      "positives": 889,
+      "predicted": 920.7856626531465,
+      "expected_var": 563.7524671266704,
+      "residual": -31.78566265314646,
+      "z": -1.3387116478142367,
+      "group": "Online|iPhone"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 2619,
+      "positives": 30,
+      "predicted": 36.80853700412057,
+      "expected_var": 26.336023718528125,
+      "residual": -6.8085370041205735,
+      "z": -1.326718239679719,
+      "group": "Contactless|ATM Machine"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 4858,
+      "positives": 96,
+      "predicted": 86.04200291339566,
+      "expected_var": 57.2724956727665,
+      "residual": 9.957997086604337,
+      "z": 1.3158274460278296,
+      "group": "POS|ATM Machine"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 8785,
+      "positives": 147,
+      "predicted": 158.60771298933918,
+      "expected_var": 99.10904165663553,
+      "residual": -11.607712989339177,
+      "z": -1.165977105420184,
+      "group": "Online|Tablet"
+    },
+    {
+      "feature": "channel_x_device",
+      "n": 4107,
+      "positives": 53,
+      "predicted": 60.241960875481624,
+      "expected_var": 38.75303605184085,
+      "residual": -7.241960875481624,
+      "z": -1.1633310184284849,
+      "group": "Contactless|Mac"
+    }
+  ]
+}

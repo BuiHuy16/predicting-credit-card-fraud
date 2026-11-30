@@ -1,0 +1,67 @@
+run: optimal_v4_rounds_14_plus
+starting_point:
+  best_public_roc_auc_user_reported: 0.94970
+  optimal_v2_oof_roc_auc: 0.9495988764758356
+  optimal_v2_holdout_roc_auc: 0.946724205789741
+  optimal_v3_public_roc_auc_user_reported: 0.94957
+validation:
+  split_id: stratified-holdout-v1-seed42-val20-34abc885ee94
+  outer_folds: 5
+  outer_seed: 42
+  inner_target_encoding_folds: 5
+  inner_target_encoding_seed: 42
+  target_encoding_smoothing: 30
+  holdout_use: guard_after_oof_and_fold_selection_only
+external_data: none
+models:
+  ebm:
+    package: interpret
+    package_version: 0.7.8
+    max_bins: 128
+    max_interaction_bins: 32
+    interactions: 8
+    outer_bags: 2
+    max_rounds: 3000
+    early_stopping_rounds: 75
+    validation_size: 0.15
+    min_samples_leaf: 50
+    n_jobs: 4
+  logistic:
+    features: raw_numeric_plus_precision_digit_target_encodings_and_digit_interactions
+    C: 0.2
+    solver: lbfgs
+    max_iter: 250
+    class_weight: null
+  mlp:
+    architecture: [128, 64]
+    dropout: 0.2
+    epochs: 12
+    batch_size: 4096
+    learning_rate: 0.001
+    class_weighting: false
+blend:
+  methods: [probability, percentile_rank]
+  single_model_weights: [0.1, 0.2, 0.3]
+  pair_weights: 0.1
+  triple_weights: 0.1
+selection_gate:
+  minimum_oof_roc_auc_gain: 0.0001
+  minimum_positive_folds: 4
+  minimum_holdout_roc_auc_gain: 0.00005
+  minimum_holdout_pr_auc_delta: -0.00005
+selected:
+  candidate: rank_v2_80_ebm_20
+  weights:
+    optimal_v2_rank: 0.8
+    ebm_rank: 0.2
+  oof:
+    roc_auc: 0.9499755315469185
+    pr_auc: 0.5269924259817793
+  holdout:
+    roc_auc: 0.9469397572020838
+    pr_auc: 0.5117006148439126
+  positive_folds: 5
+  total_folds: 5
+submission:
+  path_if_gate_passes: outputs/submissions/final_submission_optimal_v4.csv
+  kaggle_upload: false

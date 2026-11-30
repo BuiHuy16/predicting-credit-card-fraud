@@ -1,0 +1,83 @@
+run: optimal_v5_round18_plus
+branch_at_start: feature/optimal_v2
+date_local: 2026-12-01
+baseline:
+  model: Optimal V4 rank blend (80% V2, 20% EBM)
+  public_roc_auc_user_reported: 0.94978
+  oof_roc_auc: 0.9499755315469185
+  holdout_roc_auc: 0.9469397572020838
+  holdout_pr_auc: 0.5117006148439126
+validation:
+  split_id: stratified-holdout-v1-seed42-val20-34abc885ee94
+  outer_folds: 5
+  outer_seed: 42
+  realmlp_screen_folds: 3
+  realmlp_screen_seed: 2026
+  holdout_use: final_guard_only
+external_data: none
+round18:
+  model: pytabkit.RealMLP_TD_Classifier
+  features: 24 competition columns only
+  preprocessing: model automatic fold-local preprocessing, numeric category codes
+  n_epochs: 20
+  batch_size: 4096
+  internal_validation_fraction: 0.1
+  internal_validation_metric: 1-auc_ovr
+  device: cpu
+round19:
+  model: sklearn LogisticRegression
+  base_members: [Optimal V2, V4 EBM, V4 Logistic, V4 MLP]
+  inputs: clipped logits, standardized inside meta training fold
+  C: 0.1
+  meta_cv: 5 folds, seed 42
+round20:
+  method: fixed round19 meta cross-fitting with seed 2026
+round21:
+  method: focused OOF residual audit of domain ratios, risk/velocity, cents and selected categorical crosses
+  base_prediction: cross-fitted Round19 meta OOF
+round22:
+  model: pytabkit.XRFM_D_Classifier
+  features: 24 competition columns only
+  preprocessing: package fold-local numeric scaling and categorical encoding
+  screen: first of 3 stratified folds, seed 2026
+  time_limit_seconds: 300
+  device: cpu
+  outcome: screen terminated without valid predictions
+round23:
+  model: LightGBM piecewise linear leaves
+  features: original 24 competition columns
+  screen: first of 3 stratified folds, seed 2026
+  n_estimators: 500
+  learning_rate: 0.03
+  max_depth: 2
+  num_leaves: 4
+  min_child_samples: 100
+  reg_lambda: 5.0
+  max_bin: 128
+  n_jobs: 4
+round24:
+  model: same LightGBM linear leaves as round23
+  additional_features: precision digit target encoding from V4
+  target_encoding: 5 inner stratified folds, seed 42, smoothing 30, outer-fold-local
+  screen: 3 stratified folds, seed 2026
+  fixed_rank_blend_candidate: 90% frozen V4 + 10% linear tree
+round25:
+  model: same as round24, 5 outer stratified folds, seed 42
+  holdout_and_test_predictions: mean across 5 folds
+  fixed_rank_blends:
+    - 90% frozen V4 + 10% linear tree
+    - 90% cross-fitted Round19 stack + 10% linear tree
+  selection: maximum OOF ROC-AUC, holdout guard after OOF
+submission_gate:
+  minimum_oof_roc_auc_gain_vs_v4: 0.0002
+  minimum_positive_folds: 4
+  minimum_holdout_roc_auc_gain_vs_v4: 0.0002
+  holdout_bootstrap_95pct_lower_bound_must_be_positive: true
+  holdout_pr_auc_must_not_decline: true
+  rationale: public target needs at least 0.00022 above reported V4; many earlier rounds reused this holdout
+submission:
+  path_if_gate_passes: outputs/submissions/final_submission_optimal_v5.csv
+  kaggle_upload: false
+  created: true
+  exported_at_user_request: true
+  holdout_gain_statistically_established: false

@@ -1,0 +1,21 @@
+{
+  "round": 18,
+  "model": "RealMLP_TD_Classifier",
+  "folds": 3,
+  "seed": 2026,
+  "epochs": 20,
+  "split": "protocol training partition",
+  "external_data": false,
+  "fold_metrics": [
+    {
+      "fold": 0,
+      "validation_rows": 186656,
+      "train_seconds": 316.96724279999034,
+      "scores": {
+        "roc_auc": 0.9420902123059385,
+        "pr_auc": 0.4964378261489028
+      },
+      "artifact": "experiments\\deep_optimization\\optimal_v5\\round18_realmlp_3fold_seed2026_fold0.npz"
+    }
+  ]
+}
