@@ -1,0 +1,39 @@
+run: optimal_v6_round26_full_data_refit
+source_ensemble: optimal_v4 rank_v2_80_ebm_20
+data:
+  source: datasets/raw/train.csv
+  rows: 699960
+  folds: stratified_5
+  seed: 42
+  external_data: false
+validation:
+  old_holdout_used_for_selection_or_scoring: false
+  no_new_hyperparameter_selection: true
+models_refit:
+  numeric_extended_xgb_d3: {source: optimal_v2, n_estimators: 1300, max_depth: 3, learning_rate: 0.044, subsample: 0.85, colsample_bytree: 0.85, scale_pos_weight: 2.3, tree_method: hist}
+  combined_xgb_d2: {source: optimal_v2, n_estimators: 1300, max_depth: 2, learning_rate: 0.044, subsample: 0.85, colsample_bytree: 0.85, scale_pos_weight: 2.3, tree_method: hist}
+  digit6_xgb_d3: {source: optimal_v1_round6, n_estimators: 1300, max_depth: 3, learning_rate: 0.044, subsample: 0.85, colsample_bytree: 0.85, scale_pos_weight: 2.3, tree_method: hist}
+  digit3_xgb_d3: {source: optimal_v1_round5, n_estimators: 1300, max_depth: 3, learning_rate: 0.044, subsample: 0.85, colsample_bytree: 0.85, scale_pos_weight: 2.3, tree_method: hist}
+models_reused:
+  ebm: {source: experiments/deep_optimization/optimal_v4/ebm_predictions.npz, reason: RAM guard stopped fold 0 above 85 percent system memory}
+target_encoding:
+  inner_folds: 5
+  seed: 42
+  smoothing: 30
+  fit_per_outer_fold: true
+partial_refit:
+  components:
+    - {name: ebm, source: experiments/deep_optimization/optimal_v4/ebm_predictions.npz, rank_weight_in_v4: 0.2}
+    - {name: prior_ml_dl_cv_probability_ensemble, source: experiments/comparison/final_cv_ensemble_seed42/aggregate_predictions.npz, effective_weight_inside_v2_probability: 0.04}
+  reason: system RAM limit and previously frozen prior ML/DL component
+ensemble:
+  round6: {digit6: 0.5, digit3: 0.3, prior_ml_dl: 0.2}
+  v2: {numeric_extended_xgb_d3: 0.4, combined_xgb_d2: 0.4, round6: 0.2}
+  v4: {v2_percentile_rank: 0.8, ebm_percentile_rank: 0.2}
+resources:
+  sequential_model_and_fold: true
+  cpu_threads: 2
+  process_rss_limit_gib: 6
+  pause_system_ram_percent_above: 85
+submission: outputs/submissions/final_submission_optimal_v6.csv
+kaggle_upload: false
