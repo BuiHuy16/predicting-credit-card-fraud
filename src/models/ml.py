@@ -199,8 +199,7 @@ class MLPipeline:
         """Fit feature engineer & preprocessor only on X_train, transform datasets, and fit estimator."""
         # 1. Feature Engineering: strictly fit on X_train only
         if self.feature_engineer is not None:
-            self.feature_engineer.fit(X_train)
-            X_train = self.feature_engineer.transform(X_train)
+            X_train = self.feature_engineer.fit_transform(X_train, y_train)
             if X_val is not None:
                 X_val = self.feature_engineer.transform(X_val)
 

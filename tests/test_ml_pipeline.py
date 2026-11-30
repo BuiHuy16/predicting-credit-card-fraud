@@ -10,6 +10,7 @@ from typing import Any
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.model_selection import StratifiedKFold
 
 from src.data.loading import (
     BINARY_FEATURES,
@@ -107,6 +108,8 @@ class TestMLPipeline(unittest.TestCase):
             self.assertIn(col, X_val_trans.columns)
             self.assertTrue(np.isfinite(X_val_trans[col].to_numpy()).all())
             self.assertFalse(X_val_trans[col].isna().any())
+        self.assertTrue((X_val_trans["freq_merchant_category"] >= 0.0).all())
+        self.assertTrue((X_val_trans["target_enc_merchant_category"] == 0.0).all())
 
         # 3. Inject extreme values and unseen category into validation; verify train stats unchanged
         X_val_unseen = self.X_val.copy()
@@ -118,6 +121,36 @@ class TestMLPipeline(unittest.TestCase):
         self.assertAlmostEqual(fe.global_amount_mean_, expected_global_mean, places=5)
         self.assertNotIn("unseen_rare_merchant_999", fe.category_amount_mean_)
         self.assertTrue(np.isfinite(X_val_unseen_trans["amount_by_category_zscore"].to_numpy()).all())
+        self.assertTrue((X_val_unseen_trans["freq_merchant_category"] == 0.0).all())
+
+    def test_target_encoding_is_out_of_fold_for_training_rows(self) -> None:
+        X = self.X_train.iloc[:20].copy()
+        X["merchant_category"] = "single_category"
+        y = np.array([1] * 6 + [0] * 14, dtype=np.int8)
+
+        fe = MLFeatureEngineer()
+        encoded_train = fe.fit_transform(X, y)
+        encoded_with_full_map = fe.transform(X)
+
+        expected_oof = np.empty(len(y), dtype=float)
+        splitter = StratifiedKFold(
+            n_splits=5,
+            shuffle=True,
+            random_state=42,
+        )
+        for fit_indices, held_out_indices in splitter.split(np.zeros(len(y)), y):
+            expected_oof[held_out_indices] = y[fit_indices].mean()
+
+        np.testing.assert_allclose(
+            encoded_train["target_enc_merchant_category"].to_numpy(),
+            expected_oof,
+        )
+        self.assertFalse(
+            np.allclose(
+                encoded_train["target_enc_merchant_category"].to_numpy(),
+                encoded_with_full_map["target_enc_merchant_category"].to_numpy(),
+            )
+        )
 
     def test_logistic_regression_pipeline(self) -> None:
         """Test Logistic Regression fitting, probability range, and output shape."""

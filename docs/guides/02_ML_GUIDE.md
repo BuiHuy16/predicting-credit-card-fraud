@@ -42,6 +42,12 @@ Ngoài phạm vi:
 
 Model `.joblib` và ML validation/test predictions không được track bởi Git. Trạng thái từng artifact phải được kiểm tra tại workspace trước khi chọn run; metric trong `experiments/ml/results.csv` là metadata, không chứng minh model/prediction files còn sẵn để load. Các run tái tạo cần lưu bằng run ID mới, không ghi đè artifact cũ.
 
+Feature engineer hiện bổ sung frequency encodings cho 5 categorical columns,
+log1p transforms, các numeric interactions và smoothed target encodings.
+Target encodings cho training rows được tạo out-of-fold (5 stratified folds,
+seed 42, smoothing 20); validation/test chỉ dùng mappings fit trên training
+partition. Không tính target statistics trên validation hoặc test.
+
 ## 4. Điều kiện đầu vào và dependencies
 
 ### 4.1. Điều kiện trước run chính thức

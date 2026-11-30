@@ -6,8 +6,14 @@ from typing import Any, Final, Sequence
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.model_selection import StratifiedKFold
 
-from ..data.loading import BINARY_FEATURES, NUMERIC_FEATURES
+from ..data.loading import BINARY_FEATURES, CATEGORICAL_FEATURES, NUMERIC_FEATURES
+
+TARGET_ENCODING_COLUMNS: Final[tuple[str, ...]] = tuple(CATEGORICAL_FEATURES)
+TARGET_ENCODING_SMOOTHING: Final[float] = 20.0
+TARGET_ENCODING_FOLDS: Final[int] = 5
+TARGET_ENCODING_RANDOM_STATE: Final[int] = 42
 
 ENGINEERED_NUMERIC_FEATURES: Final[tuple[str, ...]] = (
     "risk_flags_count",
@@ -19,6 +25,25 @@ ENGINEERED_NUMERIC_FEATURES: Final[tuple[str, ...]] = (
     "time_sin",
     "time_cos",
     "channel_device_freq",
+    "log_amount_usd",
+    "log_account_balance_usd",
+    "log_distance_from_home_km",
+    "log_hours_since_last_txn",
+    "log_txn_count_last_24h",
+    "log_velocity_score",
+    "amount_x_merchant_risk",
+    "velocity_x_foreign_transaction",
+    "distance_x_ip_country_mismatch",
+    "freq_merchant_category",
+    "freq_card_type",
+    "freq_auth_method",
+    "freq_channel",
+    "freq_device_type",
+    "target_enc_merchant_category",
+    "target_enc_card_type",
+    "target_enc_auth_method",
+    "target_enc_channel",
+    "target_enc_device_type",
 )
 
 ALL_NUMERIC_FEATURES: Final[tuple[str, ...]] = (
@@ -34,14 +59,38 @@ def get_numeric_features(X: pd.DataFrame | np.ndarray) -> list[str]:
     return list(ALL_NUMERIC_FEATURES)
 
 
-class MLFeatureEngineer(BaseEstimator, TransformerMixin):
-    """Transformer computing 9 high-value engineered numerical features for fraud detection.
+def _smoothed_target_mapping(
+    categories: pd.Series,
+    target: np.ndarray,
+    prior: float,
+) -> dict[str, float]:
+    grouped = pd.DataFrame(
+        {
+            "category": categories.astype(str).to_numpy(),
+            "target": target,
+        }
+    ).groupby("category", sort=False)["target"].agg(["sum", "count"])
+    smoothed = (
+        grouped["sum"] + TARGET_ENCODING_SMOOTHING * prior
+    ) / (grouped["count"] + TARGET_ENCODING_SMOOTHING)
+    return smoothed.to_dict()
 
-    Guarantees 100% leak-free operation:
-    - fit(X_train): Computes summary statistics (mean/std amount by category, pair frequencies,
-      and global fallbacks) strictly on the training partition.
-    - transform(X): Applies vectorised formulas, maps saved stats, safely handles zero-division
-      and unseen categories, ensuring finite non-null outputs.
+
+def _positive_log1p(values: pd.Series) -> np.ndarray:
+    array = np.nan_to_num(
+        values.to_numpy(dtype=float),
+        nan=0.0,
+        posinf=0.0,
+        neginf=0.0,
+    )
+    return np.log1p(np.maximum(array, 0.0))
+
+
+class MLFeatureEngineer(BaseEstimator, TransformerMixin):
+    """Create train-fitted frequency/target encodings and numeric interactions.
+
+    ``fit_transform`` uses out-of-fold target encodings for training rows. ``transform``
+    uses mappings fitted on the complete training partition for validation/test rows.
     """
 
     def __init__(self) -> None:
@@ -50,12 +99,33 @@ class MLFeatureEngineer(BaseEstimator, TransformerMixin):
         self.global_amount_mean_: float = 0.0
         self.global_amount_std_: float = 1.0
         self.channel_device_freqs_: dict[str, float] = {}
+        self.category_frequencies_: dict[str, dict[str, float]] = {}
+        self.target_encodings_: dict[str, dict[str, float]] = {}
+        self.target_prior_: float = 0.0
         self.is_fitted_: bool = False
 
-    def fit(self, X: pd.DataFrame, y: Any = None) -> MLFeatureEngineer:
+    def fit(
+        self,
+        X: pd.DataFrame,
+        y: Any = None,
+    ) -> MLFeatureEngineer:
         """Fit statistical aggregations strictly on the provided training partition."""
         if not isinstance(X, pd.DataFrame):
             X = pd.DataFrame(X)
+
+        target: np.ndarray | None = None
+        if y is not None:
+            target = np.asarray(y, dtype=float)
+            if (
+                target.ndim != 1
+                or len(target) != len(X)
+                or not np.isfinite(target).all()
+                or not np.isin(target, (0.0, 1.0)).all()
+            ):
+                raise ValueError("Target encoding requires one finite binary label per row.")
+            self.target_prior_ = float(target.mean())
+        else:
+            self.target_prior_ = 0.0
 
         # 1. Global amount statistics for fallback
         if "amount_usd" in X.columns:
@@ -85,11 +155,79 @@ class MLFeatureEngineer(BaseEstimator, TransformerMixin):
         else:
             self.channel_device_freqs_ = {}
 
+        # 4. Per-column category frequencies, learned only from the fit partition.
+        self.category_frequencies_ = {}
+        for column in CATEGORICAL_FEATURES:
+            if column in X.columns:
+                frequencies = X[column].astype(str).value_counts(normalize=True)
+                self.category_frequencies_[column] = frequencies.to_dict()
+
+        # 5. Smoothed target maps are used by transform on validation/test rows.
+        self.target_encodings_ = {}
+        if target is not None:
+            for column in TARGET_ENCODING_COLUMNS:
+                if column in X.columns:
+                    self.target_encodings_[column] = _smoothed_target_mapping(
+                        X[column],
+                        target,
+                        self.target_prior_,
+                    )
+
         self.is_fitted_ = True
         return self
 
+    def fit_transform(
+        self,
+        X: pd.DataFrame,
+        y: Any = None,
+        **fit_params: Any,
+    ) -> pd.DataFrame:
+        """Fit train-only mappings and emit out-of-fold target encodings for training."""
+        self.fit(X, y)
+        if y is None:
+            return self.transform(X)
+
+        target = np.asarray(y, dtype=np.int8)
+        counts = np.bincount(target, minlength=2)
+        encoded = self.transform(X)
+        if counts.min() < 2:
+            for column in TARGET_ENCODING_COLUMNS:
+                output_column = f"target_enc_{column}"
+                if output_column in encoded.columns:
+                    encoded[output_column] = self.target_prior_
+            return encoded
+
+        n_splits = min(TARGET_ENCODING_FOLDS, int(counts.min()))
+        splitter = StratifiedKFold(
+            n_splits=n_splits,
+            shuffle=True,
+            random_state=TARGET_ENCODING_RANDOM_STATE,
+        )
+        out_of_fold = {
+            column: np.full(len(X), self.target_prior_, dtype=float)
+            for column in TARGET_ENCODING_COLUMNS
+            if column in X.columns
+        }
+        for fit_indices, held_out_indices in splitter.split(np.zeros(len(target)), target):
+            fold_target = target[fit_indices].astype(float)
+            fold_prior = float(fold_target.mean())
+            for column in out_of_fold:
+                mapping = _smoothed_target_mapping(
+                    X.iloc[fit_indices][column],
+                    fold_target,
+                    fold_prior,
+                )
+                held_out_categories = X.iloc[held_out_indices][column].astype(str)
+                out_of_fold[column][held_out_indices] = (
+                    held_out_categories.map(mapping).fillna(fold_prior).to_numpy(dtype=float)
+                )
+
+        for column, values in out_of_fold.items():
+            encoded[f"target_enc_{column}"] = values
+        return encoded
+
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
-        """Transform features and augment DataFrame with 9 new engineered numerical features."""
+        """Apply train-fitted statistics and add engineered numeric features."""
         if not isinstance(X, pd.DataFrame):
             X = pd.DataFrame(X)
 
@@ -175,9 +313,79 @@ class MLFeatureEngineer(BaseEstimator, TransformerMixin):
         # 9. channel_device_freq: frequency encoding for channel + device combination
         if "channel" in X_out.columns and "device_type" in X_out.columns:
             pairs = X_out["channel"].astype(str) + "_" + X_out["device_type"].astype(str)
-            X_out["channel_device_freq"] = pairs.map(self.channel_device_freqs_).fillna(0.0).to_numpy(dtype=float)
+            X_out["channel_device_freq"] = pairs.map(
+                getattr(self, "channel_device_freqs_", {})
+            ).fillna(0.0).to_numpy(dtype=float)
         else:
             X_out["channel_device_freq"] = 0.0
+
+        # 10-15. Log transforms preserve ordering while compressing positive skew.
+        for source, output in (
+            ("amount_usd", "log_amount_usd"),
+            ("account_balance_usd", "log_account_balance_usd"),
+            ("distance_from_home_km", "log_distance_from_home_km"),
+            ("hours_since_last_txn", "log_hours_since_last_txn"),
+            ("txn_count_last_24h", "log_txn_count_last_24h"),
+            ("velocity_score", "log_velocity_score"),
+        ):
+            X_out[output] = (
+                _positive_log1p(X_out[source]) if source in X_out.columns else 0.0
+            )
+
+        # 16-18. Domain-motivated interactions with explicit scaling/indicators.
+        if "amount_usd" in X_out.columns and "merchant_risk_score" in X_out.columns:
+            X_out["amount_x_merchant_risk"] = (
+                X_out["amount_usd"].to_numpy(dtype=float)
+                * X_out["merchant_risk_score"].to_numpy(dtype=float)
+                / 100.0
+            )
+        else:
+            X_out["amount_x_merchant_risk"] = 0.0
+        if "velocity_score" in X_out.columns and "is_foreign_transaction" in X_out.columns:
+            X_out["velocity_x_foreign_transaction"] = (
+                X_out["velocity_score"].to_numpy(dtype=float)
+                * X_out["is_foreign_transaction"].astype(float).to_numpy()
+            )
+        else:
+            X_out["velocity_x_foreign_transaction"] = 0.0
+        if (
+            "distance_from_home_km" in X_out.columns
+            and "ip_country_mismatch" in X_out.columns
+        ):
+            X_out["distance_x_ip_country_mismatch"] = (
+                X_out["distance_from_home_km"].to_numpy(dtype=float)
+                * X_out["ip_country_mismatch"].astype(float).to_numpy()
+            )
+        else:
+            X_out["distance_x_ip_country_mismatch"] = 0.0
+
+        # 19-23. Category frequencies fitted on the training partition.
+        frequency_maps = getattr(self, "category_frequencies_", {})
+        for column in CATEGORICAL_FEATURES:
+            output_column = f"freq_{column}"
+            if column in X_out.columns:
+                mapping = frequency_maps.get(column, {})
+                X_out[output_column] = (
+                    X_out[column].astype(str).map(mapping).fillna(0.0).to_numpy(dtype=float)
+                )
+            else:
+                X_out[output_column] = 0.0
+
+        # 24-28. Target means use only labels from the fit partition.
+        target_maps = getattr(self, "target_encodings_", {})
+        prior = float(getattr(self, "target_prior_", 0.0))
+        for column in TARGET_ENCODING_COLUMNS:
+            output_column = f"target_enc_{column}"
+            if column in X_out.columns:
+                X_out[output_column] = (
+                    X_out[column]
+                    .astype(str)
+                    .map(target_maps.get(column, {}))
+                    .fillna(prior)
+                    .to_numpy(dtype=float)
+                )
+            else:
+                X_out[output_column] = prior
 
         # Safeguard: Clean any NaN or inf values in newly created features
         for col in ENGINEERED_NUMERIC_FEATURES:

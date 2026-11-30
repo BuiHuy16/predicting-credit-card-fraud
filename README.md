@@ -7,9 +7,9 @@ Playground Series S6E11.
 Repository hiện có data audit, notebook EDA, validation protocol, ML/DL training
 và inference pipelines, tests và experiment metadata. So sánh thực tế và quyết
 định model cuối gần nhất được ghi tại
-[`docs/03_MODEL_COMPARISON.md`](docs/03_MODEL_COMPARISON.md), cùng technical report
-và Markdown slide draft tại [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md)
-và [`docs/PROJECT_SLIDES.md`](docs/PROJECT_SLIDES.md). Model checkpoints,
+[`experiments/comparison/summary.md`](experiments/comparison/summary.md);
+baseline tích hợp ML/DL được ghi tại
+[`docs/03_MODEL_COMPARISON.md`](docs/03_MODEL_COMPARISON.md). Model checkpoints,
 serialized ML pipelines và submissions là generated artifacts bị `.gitignore`
 loại khỏi Git; cần có các artifact tương ứng trong workspace để chạy inference.
 

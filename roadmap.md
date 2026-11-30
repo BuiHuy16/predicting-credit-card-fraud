@@ -43,8 +43,10 @@ Các nhãn **ML-03** và **INT-02** được dùng theo yêu cầu triển khai 
 | ML-03: ML run artifacts | Hoàn thành tại workspace | Logistic Regression, Random Forest, XGBoost, LightGBM, CatBoost đã được chạy từ `configs/ml.yaml`; mỗi run có model, validation/test prediction và manifest mới |
 | DL | Hoàn thành tại workspace | Các DL checkpoint, preprocessors, metrics và validation predictions đã có; không retrain |
 | INT-02: đối chiếu/tích hợp | Hoàn thành | 5 ML và 5 DL run khớp ordered validation IDs, labels và `split_id`; đã kiểm tra metric từ predictions |
-| Ensemble và selection | Hoàn thành | Quét 969 tổ hợp trọng số bước 0,05; chọn XGBoost/CatBoost/LightGBM/MLP với weights 0,40/0,30/0,25/0,05; ROC-AUC cao nhất trong grid |
-| Final candidate | Hoàn thành | `outputs/submissions/final_submission_ml_dl_ensemble.csv` đã được tạo từ weights đã chọn và kiểm tra lại; không ghi đè submission cũ |
+| Feature engineering tối ưu | Hoàn thành | Thêm frequency/log/interactions và smoothed OOF target encodings; chỉ train XGBoost/LightGBM lại |
+| Ensemble và selection | Hoàn thành | Quét rank/probability averaging trên 969 tổ hợp trọng số; rank ensemble với features mới đạt ROC-AUC 0.944010 |
+| Final candidate | Hoàn thành | `outputs/submissions/final_submission_optimized.csv`; validation ROC-AUC vượt baseline 0.943525, schema/ID/range đã kiểm tra |
+| External dataset | Chưa sử dụng | Dataset Kaggle ghi CC0/public; Kaggle cho phép external data theo điều kiện truy cập, nhưng chưa có quy định môn học để xác minh |
 | Kaggle upload/proof | Chưa hoàn thành | Không tự upload theo yêu cầu; không có score/accepted claim |
 | Báo cáo/slide | Hoàn thành dạng draft | Có technical report và Markdown slide draft; format theo rubric của giảng viên chưa xác minh |
 
@@ -222,9 +224,13 @@ Không cam kết một thuật toán luôn tốt hơn thuật toán khác. Khôn
 | CatBoost `20261130_184059` | Seed 42 | 0.942661 | **0.492784** | — | Highest individual PR-AUC |
 | DL MLP `dl_mlp_seed42_tune_lr0005_v2` | Seed 42 | 0.940281 | 0.479217 | — | Best DL ROC-AUC |
 | Equal probability blend XGBoost+MLP | Seed 42 | 0.942761 | 0.491238 | — | Not selected |
-| Weighted XGBoost/CatBoost/LightGBM/MLP (40/30/25/5) | Seed 42 | **0.943525** | 0.494312 | — | Selected; 969 positive-weight combinations tested |
+| Enhanced XGBoost `20261130_191040` | Seed 42 | 0.943388 | 0.492438 | — | New frequency/log/interaction/OOF target features |
+| Enhanced LightGBM `20261130_191111` | Seed 42 | 0.943060 | 0.488550 | — | Same enhanced features |
+| Existing models, weighted rank avg (30/30/30/10) | Seed 42 | 0.943659 | 0.494794 | — | Rank baseline |
+| Enhanced models, weighted probability avg (45/20/30/5) | Seed 42 | 0.943809 | 0.495644 | — | Candidate |
+| Enhanced XGBoost/CatBoost/LightGBM/MLP weighted rank avg (30/30/35/5) | Seed 42 | **0.944010** | **0.496160** | — | Selected; 969 positive-weight combinations tested |
 
-Tất cả dùng split ID `stratified-holdout-v1-seed42-val20-34abc885ee94`; bảng đầy đủ 5 ML + 5 DL, ensemble search và đường dẫn nguồn nằm tại [`docs/03_MODEL_COMPARISON.md`](docs/03_MODEL_COMPARISON.md). Không có Public LB score được ghi nhận.
+Tất cả dùng split ID `stratified-holdout-v1-seed42-val20-34abc885ee94`. Kết quả tối ưu, weights, feature list, submission hash và giới hạn external-data được ghi tại [`experiments/comparison/summary.md`](experiments/comparison/summary.md) và [`experiments/comparison/optimized_submission_manifest.json`](experiments/comparison/optimized_submission_manifest.json). Không dùng Public LB để chọn mô hình và không có lần upload mới.
 
 ---
 

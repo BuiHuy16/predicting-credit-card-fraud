@@ -1,5 +1,10 @@
 # ML/DL Model Comparison and INT-02 Selection
 
+> This is the INT-02 probability-ensemble baseline snapshot. The later
+> feature/rank-averaging optimization supersedes its selected candidate; see
+> [`experiments/comparison/summary.md`](../experiments/comparison/summary.md)
+> and [`experiments/comparison/optimized_submission_manifest.json`](../experiments/comparison/optimized_submission_manifest.json).
+
 **Run date:** 30/11/2026  
 **Validation split:** `stratified-holdout-v1-seed42-val20-34abc885ee94`  
 **Validation rows:** 139,992 (2,338 fraud)  
