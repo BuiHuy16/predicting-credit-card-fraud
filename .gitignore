@@ -43,6 +43,8 @@ Thumbs.db
 *.h5
 *.joblib
 *.keras
+*.npy
+*.npz
 *.onnx
 *.pkl
 *.pt
@@ -76,3 +78,5 @@ kaggle.json
 tmp/
 temp/
 
+catboost_info/
+outputs/predictions/

@@ -1,0 +1,35 @@
+{
+  "run_id": "20261130_120231_random_forest_seed42",
+  "timestamp": "20261130_120231",
+  "model": "random_forest",
+  "split_id": "stratified-holdout-v1-seed42-val20-34abc885ee94",
+  "random_seed": 42,
+  "handle_imbalance": true,
+  "params": {
+    "n_estimators": 100,
+    "max_depth": 12,
+    "min_samples_split": 10,
+    "min_samples_leaf": 5,
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "early_stopping_rounds": null,
+  "train_time_seconds": 66.121,
+  "metrics": {
+    "roc_auc": 0.9246246769913675,
+    "pr_auc": 0.357431753621464,
+    "threshold": 0.5,
+    "precision": 0.1389046193673651,
+    "recall": 0.7343883661248931,
+    "f1": 0.23362133478467922,
+    "true_negatives": 127010,
+    "false_positives": 10644,
+    "false_negatives": 621,
+    "true_positives": 1717
+  },
+  "artifacts": {
+    "model_path": "outputs\\models\\20261130_120231_random_forest_seed42.joblib",
+    "validation_predictions_path": "outputs\\predictions\\validation\\20261130_120231_random_forest_seed42_val_predictions.csv",
+    "test_predictions_path": "outputs\\submissions\\20261130_120231_random_forest_seed42_submission.csv"
+  }
+}
