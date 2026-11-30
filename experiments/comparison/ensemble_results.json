@@ -1,0 +1,85 @@
+{
+  "individual_models": {
+    "20261123_174806_catboost_seed42": {
+      "val_roc_auc": 0.9432239002978456,
+      "val_pr_auc": 0.4917435462275465
+    },
+    "20261123_203521_xgboost_seed42": {
+      "val_roc_auc": 0.9430259495165243,
+      "val_pr_auc": 0.4890717962607028
+    },
+    "20261123_204843_catboost_seed42": {
+      "val_roc_auc": 0.9427578168210217,
+      "val_pr_auc": 0.4929960388119887
+    },
+    "20261123_203310_lightgbm_seed42": {
+      "val_roc_auc": 0.942480755638761,
+      "val_pr_auc": 0.4871080240840807
+    },
+    "20261130_120112_logistic_regression_seed42": {
+      "val_roc_auc": 0.9392221143146334,
+      "val_pr_auc": 0.4736763534493123
+    },
+    "dl_mlp_seed42_tune_lr0005_v2": {
+      "val_roc_auc": 0.9402813199477104,
+      "val_pr_auc": 0.47921724424092715
+    }
+  },
+  "group_a_ml_only": {
+    "models": [
+      "20261123_174806_catboost_seed42",
+      "20261123_203521_xgboost_seed42",
+      "20261123_204843_catboost_seed42",
+      "20261123_203310_lightgbm_seed42",
+      "20261130_120112_logistic_regression_seed42"
+    ],
+    "weights": {
+      "20261123_174806_catboost_seed42": 0.3695,
+      "20261123_203521_xgboost_seed42": 0.242201,
+      "20261123_204843_catboost_seed42": 0.197441,
+      "20261123_203310_lightgbm_seed42": 0.190845,
+      "20261130_120112_logistic_regression_seed42": 1.2e-05
+    },
+    "equal_weight_roc_auc": 0.943675,
+    "val_roc_auc": 0.943882,
+    "val_pr_auc": 0.496363,
+    "cv_roc_auc": 0.943775,
+    "submission": {
+      "path": "D:\\Projects\\MachineLearning\\predicting-credit-card-fraud\\outputs\\submissions\\submission_ml_ensemble.csv",
+      "rows": 299984,
+      "columns": [
+        "id",
+        "is_fraud"
+      ],
+      "min": 2.3741940155910085e-05,
+      "max": 0.9999925889704202,
+      "mean": 0.5000000000000001,
+      "nunique": 299984
+    },
+    "submission_rel_path": "outputs/submissions/submission_ml_ensemble.csv"
+  },
+  "group_b_ml_dl": {
+    "models": [
+      "20261123_174806_catboost_seed42",
+      "20261123_203521_xgboost_seed42",
+      "20261123_204843_catboost_seed42",
+      "20261123_203310_lightgbm_seed42",
+      "20261130_120112_logistic_regression_seed42",
+      "dl_mlp_seed42_tune_lr0005_v2"
+    ],
+    "weights": {
+      "20261123_174806_catboost_seed42": 0.323722,
+      "20261123_203521_xgboost_seed42": 0.245733,
+      "20261123_204843_catboost_seed42": 0.184807,
+      "20261123_203310_lightgbm_seed42": 0.206593,
+      "20261130_120112_logistic_regression_seed42": 0.0,
+      "dl_mlp_seed42_tune_lr0005_v2": 0.039145
+    },
+    "equal_weight_roc_auc": 0.943499,
+    "val_roc_auc": 0.943886,
+    "val_pr_auc": 0.49638,
+    "cv_roc_auc": 0.943757,
+    "submission": null,
+    "submission_rel_path": "pending_dl_test_csv"
+  }
+}
