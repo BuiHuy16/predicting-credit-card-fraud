@@ -1,0 +1,64 @@
+{
+  "baseline_v6_public_roc_auc_user_reported": 0.95017,
+  "loo_comparison": {
+    "loo_oof": {
+      "roc_auc": 0.7893977219652684,
+      "pr_auc": 0.07063740139578221
+    },
+    "digit_oof": {
+      "roc_auc": 0.9492102129241307,
+      "pr_auc": 0.5222114191295827
+    },
+    "loo_holdout": {
+      "roc_auc": 0.7809645187435954,
+      "pr_auc": 0.06806830377319176
+    },
+    "digit_holdout": {
+      "roc_auc": 0.9464549218834,
+      "pr_auc": 0.5089199779086719
+    },
+    "loo_fold_roc": [
+      0.7845890349760318,
+      0.7963524953008734,
+      0.7874562185416567,
+      0.7853659284530701,
+      0.799445488785243
+    ],
+    "digit_fold_roc": [
+      0.947488880789123,
+      0.9445394637294624,
+      0.9510837386229021,
+      0.9481809693497321,
+      0.9549594641402679
+    ],
+    "seconds": 151.66708009998547
+  },
+  "ebm_screen_fold0": {
+    "baseline_v4": {
+      "roc_auc": 0.9487799363556532,
+      "pr_auc": 0.5184924977912834
+    },
+    "fewer_bins": {
+      "roc_auc": 0.9486447994356192,
+      "pr_auc": 0.5190439997985562,
+      "seconds": 87.73683569999412,
+      "ids_match": true
+    },
+    "fewer_interactions": {
+      "roc_auc": 0.9484653128986149,
+      "pr_auc": 0.5176059427790943,
+      "seconds": 95.68592830002308,
+      "ids_match": true
+    },
+    "faster_learning": {
+      "roc_auc": 0.9486906058450009,
+      "pr_auc": 0.5181310494649427,
+      "seconds": 75.89680770001723,
+      "ids_match": true
+    }
+  },
+  "ebm_full_data_refit_seconds": 487.9108488999482,
+  "v7_local_roc_auc": null,
+  "v7_local_pr_auc": null,
+  "reason_no_local_score": "Old holdout included in full-data training; no independent labels for final V7"
+}

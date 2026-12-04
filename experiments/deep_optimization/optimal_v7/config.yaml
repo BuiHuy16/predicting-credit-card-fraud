@@ -1,0 +1,32 @@
+run: optimal_v7_round27
+baseline:
+  name: optimal_v6
+  public_roc_auc_user_reported: 0.95017
+selection_protocol:
+  source: frozen_optimal_v4_old_holdout_and_oof
+  old_holdout_used_to_evaluate_v6_or_v7_full_data_refits: false
+  selected_ebm_config: frozen_v4
+  alternative_ebm_configs: screen_on_old_protocol_fold0_only
+  loo_encoding: five_old_protocol_folds_and_holdout
+final_refit:
+  rows: 699960
+  folds: 5
+  seed: 42
+  model: ebm
+  features: optimal_v4_precision_digit_encoding
+  target_encoding: inner_stratified_5_fold_smoothing_30_per_outer_fold
+  hyperparameters: {max_bins: 128, max_interaction_bins: 32, interactions: 8, outer_bags: 2, inner_bags: 0, learning_rate: 0.03, max_rounds: 3000, early_stopping_rounds: 75, validation_size: 0.15, min_samples_leaf: 50}
+  resource_threads: 1
+  process_rss_limit_gib: 6
+  system_ram_pause_percent_above: 85
+reuse:
+  xgboost_folds: optimal_v6_round26
+  prior_ml_dl_test_predictions: experiments/comparison/final_cv_ensemble_seed42/aggregate_predictions.npz
+  reason: V6 XGBoost already fitted on all labeled rows; ML/DL has effective 0.04 probability weight within V2
+ensemble:
+  round6: {digit6: 0.5, digit3: 0.3, prior_ml_dl: 0.2}
+  v2: {numeric_extended_xgb_d3: 0.4, combined_xgb_d2: 0.4, round6: 0.2}
+  v4: {v2_percentile_rank: 0.8, ebm_percentile_rank: 0.2}
+external_data: false
+kaggle_upload: false
+submission: outputs/submissions/final_submission_optimal_v7.csv

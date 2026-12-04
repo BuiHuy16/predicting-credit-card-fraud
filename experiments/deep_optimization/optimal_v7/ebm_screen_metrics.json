@@ -1,0 +1,24 @@
+{
+  "baseline_v4": {
+    "roc_auc": 0.9487799363556532,
+    "pr_auc": 0.5184924977912834
+  },
+  "fewer_bins": {
+    "roc_auc": 0.9486447994356192,
+    "pr_auc": 0.5190439997985562,
+    "seconds": 87.73683569999412,
+    "ids_match": true
+  },
+  "fewer_interactions": {
+    "roc_auc": 0.9484653128986149,
+    "pr_auc": 0.5176059427790943,
+    "seconds": 95.68592830002308,
+    "ids_match": true
+  },
+  "faster_learning": {
+    "roc_auc": 0.9486906058450009,
+    "pr_auc": 0.5181310494649427,
+    "seconds": 75.89680770001723,
+    "ids_match": true
+  }
+}
