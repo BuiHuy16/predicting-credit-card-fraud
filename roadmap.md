@@ -9,6 +9,16 @@
 
 **Quy ước:** Trong tài liệu này, ngày **30/11** là hạn chốt toàn bộ sản phẩm của nhóm. Không lập kế hoạch triển khai, báo cáo hay nghiệm thu sau ngày này. Đây là lịch nén từ mục tiêu “2 tuần”, do thời điểm bắt đầu thực tế là 19/11. Nên hoàn thành submission Kaggle sớm hơn hạn ít nhất 1 ngày.
 
+## Trạng thái sau cuộc thi — FIN-02 (06/12/2026)
+
+Các bảng trạng thái ngày 30/11 bên dưới là **snapshot lịch sử** và chưa phản ánh các vòng tối ưu 1–27 hay kết quả Kaggle công bố sau đó. Tổng hợp cuối cùng: [`docs/FINAL_EXPERIMENT_SUMMARY.md`](docs/FINAL_EXPERIMENT_SUMMARY.md); ledger 27 vòng và 5 submission nền: [`experiments/comparison/final_results.csv`](experiments/comparison/final_results.csv).
+
+- `feature/finalization` hiện trùng commit `feature/optimal_v3` (`6859a6d`), bao gồm source, configs, metrics, manifests và research logs cho Optimal V1–V7. V7 là bản round 27, dùng XGBoost full-data của V6, EBM full-data của V7 và prior ML/DL đã đóng băng.
+- Submission V7 `outputs/submissions/final_submission_optimal_v7.csv` hiện diện tại workspace, khớp checksum manifest; file này và 31 artifact đầu vào bị Git ignore. Cần bàn giao riêng 31 artifact theo đường dẫn, dung lượng và SHA-256 trong báo cáo cuối.
+- Điểm Public/Private ROC-AUC của **12 submission** do người dùng cung cấp sau khi đối chiếu ảnh chụp Kaggle Submissions, được ghi trong báo cáo cuối; ảnh chưa lưu trong repo. **V7 có Public cao nhất 0.95024 và là pipeline kỹ thuật mới nhất; V6 có Private cao nhất 0.94746.** So với V6, V7 tăng Public 0.00007 nhưng giảm Private 0.00008. Private tăng liên tục từ Optimal V1 (0.94619) đến V6 (0.94746). So với MLP baseline (Public 0.94320, Private 0.93858), V6 tăng 0.00697/0.00888 và V7 tăng 0.00704/0.00880. Không gán điểm OOF/holdout cũ cho refit full-data V6/V7 và không suy diễn thứ hạng hoặc tính hợp lệ của thành tích thi đấu.
+- Giữ cả V6 và V7 cùng manifests, configs, source, 31 đầu vào V7 và artifact V6 tương ứng để có thể tái lập hai submission ở task finalization tiếp theo. Không sửa hoặc thay thế submission gốc.
+- Hai hash `config.yaml` và `research_and_log.md` V7 trong manifest khớp blob Git LF. Worktree Windows chuyển sang CRLF, nhưng nội dung chuẩn hóa newline trùng byte; không thay đổi pipeline và không cần sửa manifest.
+
 ---
 
 ## 1. Mục tiêu và sản phẩm cuối cùng
@@ -318,6 +328,6 @@ File phải bám theo `sample_submission.csv`, gồm `id` và xác suất `is_fr
 - Đánh giá: https://www.kaggle.com/competitions/playground-series-s6e11/overview/evaluation
 - Leaderboard: https://www.kaggle.com/competitions/playground-series-s6e11/leaderboard
 
-Initial Data Audit là snapshot ngày 19/11/2026; không xem là lần kiểm tra raw mới. Model validation metrics được tính lại ngày 30/11/2026 và lưu cùng comparison evidence. **Chưa có bằng chứng nộp Kaggle/điểm Public LB hoặc rubric báo cáo/slide chính thức**; không suy đoán các kết quả này.
+Initial Data Audit là snapshot ngày 19/11/2026; không xem là lần kiểm tra raw mới. Model validation metrics được tính lại ngày 30/11/2026 và lưu cùng comparison evidence. Tại thời điểm viết snapshot này, **chưa có bằng chứng nộp Kaggle/điểm Public LB hoặc rubric báo cáo/slide chính thức**. Điểm Public/Private sau cuộc thi được cập nhật riêng ở mục FIN-02 đầu tài liệu; không suy đoán các kết quả ngoài số liệu đã được cung cấp.
 
 **Chốt kế hoạch:** 19–22/11 chốt dữ liệu + baseline; 23–26/11 cải thiện + nộp thử; 27–30/11 viết báo cáo, chốt submission và bàn giao toàn bộ. **Deadline 30/11/2026.**
