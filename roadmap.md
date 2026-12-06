@@ -9,7 +9,14 @@
 
 **Quy ước:** Trong tài liệu này, ngày **30/11** là hạn chốt toàn bộ sản phẩm của nhóm. Không lập kế hoạch triển khai, báo cáo hay nghiệm thu sau ngày này. Đây là lịch nén từ mục tiêu “2 tuần”, do thời điểm bắt đầu thực tế là 19/11. Nên hoàn thành submission Kaggle sớm hơn hạn ít nhất 1 ngày.
 
-## Trạng thái sau cuộc thi — FIN-02/FIN-02B/FIN-03 (06/12/2026)
+## Trạng thái sau cuộc thi — FIN-02/FIN-02B/FIN-03/FIN-04 (06/12/2026)
+
+### FIN-04 — verification và reproducibility
+
+- [x] Gộp dependency V6/V7 thành 52 artifact duy nhất; kiểm tra tồn tại, dung lượng và SHA-256 từng file. Manifest, bundle và cách khôi phục: [`docs/07_REPRODUCIBILITY.md`](docs/07_REPRODUCIBILITY.md).
+- [x] Tạo ZIP bàn giao riêng bị Git ignore; giải nén và dựng lại V6/V7 trong workspace độc lập, hai SHA-256 CSV khớp final manifest gốc.
+- [x] Rà requirements/môi trường, chạy lại 10 code cell EDA bằng dependency cài tạm, và chạy toàn bộ test suite một lần (23 passed, 3 subtests passed).
+- [ ] Tái lập toàn bộ training từ đầu, cài môi trường sạch đầy đủ và kiểm tra JupyterLab tương tác: ngoài phạm vi kiểm chứng này; không suy ra từ việc dựng lại submission bằng saved predictions.
 
 ### FIN-03 — source cleanup và tái tạo V6/V7
 
