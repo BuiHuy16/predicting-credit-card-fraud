@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, Final, Sequence
+from typing import Any, Final
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin

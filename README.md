@@ -13,6 +13,17 @@ baseline tích hợp ML/DL được ghi tại
 serialized ML pipelines và submissions là generated artifacts bị `.gitignore`
 loại khỏi Git; cần có các artifact tương ứng trong workspace để chạy inference.
 
+## Tái tạo submission Optimal V6/V7 từ artifact đã lưu
+
+Từ thư mục gốc, dùng entry point chỉ đọc prediction NPZ và manifest; chọn thư mục đầu ra mới, tách khỏi `outputs/submissions/`:
+
+```powershell
+python -m scripts.rebuild_final_submissions --version v6 --output-dir outputs/rebuilt_fin03
+python -m scripts.rebuild_final_submissions --version v7 --output-dir outputs/rebuilt_fin03
+```
+
+Lệnh kiểm tra checksum dependency và CSV dựng lại trước khi ghi, không train hoặc thay submission gốc. [Bản đồ source và dependency chain](docs/06_SOURCE_MAP_FIN03.md) phân biệt pipeline chính với script thực nghiệm.
+
 ## Dữ liệu
 
 Các tệp dữ liệu hiện có được giữ nguyên tại:

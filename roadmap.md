@@ -9,7 +9,15 @@
 
 **Quy ước:** Trong tài liệu này, ngày **30/11** là hạn chốt toàn bộ sản phẩm của nhóm. Không lập kế hoạch triển khai, báo cáo hay nghiệm thu sau ngày này. Đây là lịch nén từ mục tiêu “2 tuần”, do thời điểm bắt đầu thực tế là 19/11. Nên hoàn thành submission Kaggle sớm hơn hạn ít nhất 1 ngày.
 
-## Trạng thái sau cuộc thi — FIN-02/FIN-02B (06/12/2026)
+## Trạng thái sau cuộc thi — FIN-02/FIN-02B/FIN-03 (06/12/2026)
+
+### FIN-03 — source cleanup và tái tạo V6/V7
+
+- [x] Bản đồ source EDA, ML, DL, Integration và Optimization; phân biệt pipeline chính với script thực nghiệm; xác định dependency chain V6/V7 tại [`docs/06_SOURCE_MAP_FIN03.md`](docs/06_SOURCE_MAP_FIN03.md).
+- [x] Bỏ import không dùng ở các module được xác minh; giữ nguyên script vòng thực nghiệm, notebook EDA, models, kết quả 27 vòng và đánh giá FIN-02B.
+- [x] Entry point chỉ đọc artifact: `python -m scripts.rebuild_final_submissions --version v6|v7 --output-dir <thư_mục_mới>`. Hai CSV dựng lại khớp SHA-256 manifest V6/V7, không ghi đè bản gốc.
+- [x] Test liên quan: 18 passed, 3 subtests passed; 2 cảnh báo deprecation từ LightGBM. Pytest dùng thư mục tạm trong workspace vì thư mục Temp mặc định bị từ chối truy cập.
+- [ ] Các import/nhánh có mức sử dụng chưa xác định trong script lịch sử: giữ nguyên, không refactor diện rộng.
 
 ### FIN-02B — hoàn thiện nội dung đánh giá trước FIN-03
 
@@ -18,7 +26,7 @@
 - [x] Integration: ghi 12 cặp điểm Public/Private đã được cung cấp trong [`docs/04_KAGGLE_SUBMISSION.md`](docs/04_KAGGLE_SUBMISSION.md); xuất CSV/biểu đồ phục vụ báo cáo, slide và vấn đáp.
 - [x] Tái tạo và kiểm tra từ model/prediction/log đã có; split nội bộ là `stratified-holdout-v1-seed42-val20-34abc885ee94`, metric theo nhãn dùng xác suất ≥ 0,50. Không retrain, tuning hay thay artifact/submission V6/V7.
 - [ ] Minh chứng gốc từng submission: ảnh, URL, thời điểm nộp và accepted status chưa có trong repo; tên file của 5 submission nền chưa đối chiếu. Không điền giả các trường này.
-- [ ] FIN-03 và các phần source code cleanup, báo cáo, slide: chưa thực hiện trong FIN-02B.
+- [x] FIN-03 source cleanup được thực hiện sau FIN-02B; báo cáo và slide chưa thực hiện trong FIN-03.
 
 Các bảng trạng thái ngày 30/11 bên dưới là **snapshot lịch sử** và chưa phản ánh các vòng tối ưu 1–27 hay kết quả Kaggle công bố sau đó. Tổng hợp cuối cùng: [`docs/FINAL_EXPERIMENT_SUMMARY.md`](docs/FINAL_EXPERIMENT_SUMMARY.md); ledger 27 vòng và 5 submission nền: [`experiments/comparison/final_results.csv`](experiments/comparison/final_results.csv).
 

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import Any, Final, Sequence
+from typing import Any, Sequence
 
 import numpy as np
 import pandas as pd
@@ -19,11 +19,9 @@ from sklearn.preprocessing import (
     StandardScaler,
 )
 
-from ..data.loading import BINARY_FEATURES, CATEGORICAL_FEATURES, NUMERIC_FEATURES
+from ..data.loading import BINARY_FEATURES, CATEGORICAL_FEATURES
 from ..data.preprocessing import _boolean_to_float32
 from .ml_features import (
-    ALL_NUMERIC_FEATURES,
-    ENGINEERED_NUMERIC_FEATURES,
     MLFeatureEngineer,
     get_numeric_features,
 )
@@ -32,7 +30,6 @@ logger = logging.getLogger(__name__)
 
 # Fallback imports for optional GBDT packages
 try:
-    import xgboost as xgb
     from xgboost import XGBClassifier
     HAS_XGBOOST = True
 except ImportError:
@@ -40,7 +37,6 @@ except ImportError:
     XGBClassifier = None  # type: ignore
 
 try:
-    import lightgbm as lgb
     from lightgbm import LGBMClassifier, early_stopping as lgb_early_stopping
     HAS_LIGHTGBM = True
 except ImportError:
@@ -49,7 +45,6 @@ except ImportError:
     lgb_early_stopping = None  # type: ignore
 
 try:
-    import catboost as cb
     from catboost import CatBoostClassifier
     HAS_CATBOOST = True
 except ImportError:
