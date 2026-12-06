@@ -1,0 +1,13 @@
+submission,file_name,public_roc_auc,private_roc_auc
+MLP,,0.94320,0.93858
+XGBoost,,0.94603,0.94246
+ML/DL Ensemble,,0.94678,0.94290
+Optimized Rank Ensemble,,0.94658,0.94245
+CV Ensemble,,0.94638,0.94242
+Optimal V1,final_submission_optimal_v1_round6.csv,0.94951,0.94619
+Optimal V2,final_submission_optimal_v2.csv,0.94970,0.94702
+Optimal V3,final_submission_optimal_v3.csv,0.94957,0.94710
+Optimal V4,final_submission_optimal_v4.csv,0.94978,0.94718
+Optimal V5,final_submission_optimal_v5.csv,0.94976,0.94723
+Optimal V6,final_submission_optimal_v6.csv,0.95017,0.94746
+Optimal V7,final_submission_optimal_v7.csv,0.95024,0.94738

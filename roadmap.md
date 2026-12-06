@@ -9,7 +9,16 @@
 
 **Quy ước:** Trong tài liệu này, ngày **30/11** là hạn chốt toàn bộ sản phẩm của nhóm. Không lập kế hoạch triển khai, báo cáo hay nghiệm thu sau ngày này. Đây là lịch nén từ mục tiêu “2 tuần”, do thời điểm bắt đầu thực tế là 19/11. Nên hoàn thành submission Kaggle sớm hơn hạn ít nhất 1 ngày.
 
-## Trạng thái sau cuộc thi — FIN-02 (06/12/2026)
+## Trạng thái sau cuộc thi — FIN-02/FIN-02B (06/12/2026)
+
+### FIN-02B — hoàn thiện nội dung đánh giá trước FIN-03
+
+- [x] ML: Train–Validation Gap ROC-AUC/AP cho 7 run; feature importance theo từng model; error analysis XGBoost feature mở rộng trên shared validation. Phương pháp, bảng và biểu đồ: [`docs/05_FIN02B_EVALUATION.md`](docs/05_FIN02B_EVALUATION.md).
+- [x] DL: precision, recall, F1, confusion matrix tại threshold 0,50 cho 5 MLP run; learning curves từ training logs. Cùng tài liệu và artifact xuất ở [`experiments/evaluation/fin02b/`](experiments/evaluation/fin02b/).
+- [x] Integration: ghi 12 cặp điểm Public/Private đã được cung cấp trong [`docs/04_KAGGLE_SUBMISSION.md`](docs/04_KAGGLE_SUBMISSION.md); xuất CSV/biểu đồ phục vụ báo cáo, slide và vấn đáp.
+- [x] Tái tạo và kiểm tra từ model/prediction/log đã có; split nội bộ là `stratified-holdout-v1-seed42-val20-34abc885ee94`, metric theo nhãn dùng xác suất ≥ 0,50. Không retrain, tuning hay thay artifact/submission V6/V7.
+- [ ] Minh chứng gốc từng submission: ảnh, URL, thời điểm nộp và accepted status chưa có trong repo; tên file của 5 submission nền chưa đối chiếu. Không điền giả các trường này.
+- [ ] FIN-03 và các phần source code cleanup, báo cáo, slide: chưa thực hiện trong FIN-02B.
 
 Các bảng trạng thái ngày 30/11 bên dưới là **snapshot lịch sử** và chưa phản ánh các vòng tối ưu 1–27 hay kết quả Kaggle công bố sau đó. Tổng hợp cuối cùng: [`docs/FINAL_EXPERIMENT_SUMMARY.md`](docs/FINAL_EXPERIMENT_SUMMARY.md); ledger 27 vòng và 5 submission nền: [`experiments/comparison/final_results.csv`](experiments/comparison/final_results.csv).
 
