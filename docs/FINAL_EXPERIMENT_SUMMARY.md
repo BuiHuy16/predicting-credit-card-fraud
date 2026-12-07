@@ -6,7 +6,7 @@
 
 - **OOF**: dự đoán ngoài fold trên phần train của giao thức cũ. Các màn 3 fold và 5 fold có cấu hình/split khác nhau; không so sánh như cùng một phép đo.
 - **Holdout**: tập validation cố định của giao thức cũ. Nó đã được xem qua nhiều vòng, nên chênh lệch rất nhỏ có thể bị thiên lệch chọn mô hình.
-- **Public/Private**: ROC-AUC do Kaggle chấm trên hai phần test khác nhau, tách biệt với OOF và holdout nội bộ. Bảng 12 submission dưới đây dùng các điểm do người dùng cung cấp sau khi đối chiếu ảnh chụp Kaggle Submissions. Ảnh chưa được lưu trong repo; không suy diễn thứ hạng hoặc tính hợp lệ của thành tích thi đấu từ các điểm này.
+- **Public/Private**: ROC-AUC do Kaggle chấm trên hai phần test khác nhau, tách biệt với OOF và holdout nội bộ. Bảng 12 submission dưới đây dùng các điểm do người dùng cung cấp, đã đối chiếu với ảnh chụp Kaggle Submissions lưu trong repo và liên kết theo từng dòng. Không suy diễn thứ hạng hoặc tính hợp lệ của thành tích thi đấu từ các điểm này.
 - V6/V7 refit trên toàn bộ 699.960 hàng có nhãn. Holdout cũ nằm trong dữ liệu huấn luyện, do đó **không có ROC-AUC/PR-AUC nội bộ hợp lệ cho bản V6/V7 cuối**.
 
 ## Thuật toán và diễn tiến
@@ -26,20 +26,20 @@ Trước các vòng Optimal, pipeline ML/DL của repo đã chạy Logistic Regr
 
 ## Kết quả Kaggle của 12 submission
 
-| Model / submission | Public ROC-AUC | Private ROC-AUC | Chênh Private so với MLP |
-|---|---:|---:|---:|
-| MLP | 0.94320 | 0.93858 | 0 |
-| XGBoost | 0.94603 | 0.94246 | +0.00388 |
-| ML/DL Ensemble | 0.94678 | 0.94290 | +0.00432 |
-| Optimized Rank Ensemble | 0.94658 | 0.94245 | +0.00387 |
-| CV Ensemble | 0.94638 | 0.94242 | +0.00384 |
-| Optimal V1 — `final_submission_optimal_v1_round6.csv` | 0.94951 | 0.94619 | +0.00761 |
-| Optimal V2 — `final_submission_optimal_v2.csv` | 0.94970 | 0.94702 | +0.00844 |
-| Optimal V3 — `final_submission_optimal_v3.csv` | 0.94957 | 0.94710 | +0.00852 |
-| Optimal V4 — `final_submission_optimal_v4.csv` | 0.94978 | 0.94718 | +0.00860 |
-| Optimal V5 — `final_submission_optimal_v5.csv` | 0.94976 | 0.94723 | +0.00865 |
-| **Optimal V6** — `final_submission_optimal_v6.csv` | 0.95017 | **0.94746** | **+0.00888** |
-| **Optimal V7** — `final_submission_optimal_v7.csv` | **0.95024** | 0.94738 | +0.00880 |
+| Model / submission | Public ROC-AUC | Private ROC-AUC | Chênh Private so với MLP | Minh chứng |
+|---|---:|---:|---:|---|
+| MLP | 0.94320 | 0.93858 | 0 | [Ảnh](evidences/kaggle%20screenshot%20submissions/submission_dl_tuned_v2_trial.png) |
+| XGBoost | 0.94603 | 0.94246 | +0.00388 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_xgboost_20261130.png) |
+| ML/DL Ensemble | 0.94678 | 0.94290 | +0.00432 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_ml_dl_ensemble.png) |
+| Optimized Rank Ensemble | 0.94658 | 0.94245 | +0.00387 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimized.png) |
+| CV Ensemble | 0.94638 | 0.94242 | +0.00384 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_cv_ensemble.png) |
+| Optimal V1 — `final_submission_optimal_v1_round6.csv` | 0.94951 | 0.94619 | +0.00761 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v1_round6.png) |
+| Optimal V2 — `final_submission_optimal_v2.csv` | 0.94970 | 0.94702 | +0.00844 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v2.png) |
+| Optimal V3 — `final_submission_optimal_v3.csv` | 0.94957 | 0.94710 | +0.00852 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v3.png) |
+| Optimal V4 — `final_submission_optimal_v4.csv` | 0.94978 | 0.94718 | +0.00860 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v4.png) |
+| Optimal V5 — `final_submission_optimal_v5.csv` | 0.94976 | 0.94723 | +0.00865 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v5.png) |
+| **Optimal V6** — `final_submission_optimal_v6.csv` | 0.95017 | **0.94746** | **+0.00888** | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v6.png) |
+| **Optimal V7** — `final_submission_optimal_v7.csv` | **0.95024** | 0.94738 | +0.00880 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v7.png) |
 
 Nguồn điểm: bảng do người dùng cung cấp, đã đối chiếu ảnh chụp Kaggle Submissions. Các log/manifest cũ ghi trạng thái **tại lúc tạo CSV** và không chứa các Private Score công bố sau đó. Những CSV vòng 2, 3, 5 của V1 là bản trung gian, không nằm trong 12 submission ở bảng trên; metric nội bộ của chúng vẫn nằm trong ledger 27 vòng. Không dùng Public/Private thay cho OOF hoặc holdout.
 
