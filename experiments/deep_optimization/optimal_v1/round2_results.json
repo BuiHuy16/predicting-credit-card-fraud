@@ -1,0 +1,164 @@
+[
+  {
+    "name": "depth3_raw",
+    "params": {
+      "n_estimators": 750,
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "num_leaves": 8,
+      "min_child_samples": 80,
+      "reg_lambda": 2.0,
+      "verbosity": -1,
+      "n_jobs": 4,
+      "random_state": 42
+    },
+    "oof": {
+      "roc_auc": 0.9459551444988517,
+      "pr_auc": 0.5072941736473395
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9444068076623667,
+        "pr_auc": 0.5091241775869173
+      },
+      {
+        "roc_auc": 0.9457922750315714,
+        "pr_auc": 0.505648869488793
+      },
+      {
+        "roc_auc": 0.9477284108526619,
+        "pr_auc": 0.5076759074698791
+      }
+    ],
+    "blend_20": {
+      "roc_auc": 0.9467719547298713,
+      "pr_auc": 0.5099812065089624
+    },
+    "blend_40": {
+      "roc_auc": 0.9467911428172988,
+      "pr_auc": 0.5106885512134277
+    },
+    "seconds": 16.758597499981988,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round2_depth3_raw_oof.npz"
+  },
+  {
+    "name": "depth4_raw",
+    "params": {
+      "n_estimators": 750,
+      "learning_rate": 0.03,
+      "max_depth": 4,
+      "num_leaves": 16,
+      "min_child_samples": 80,
+      "reg_lambda": 2.0,
+      "verbosity": -1,
+      "n_jobs": 4,
+      "random_state": 42
+    },
+    "oof": {
+      "roc_auc": 0.9460495159355814,
+      "pr_auc": 0.5066055270780048
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9450302337619281,
+        "pr_auc": 0.5086139669521886
+      },
+      {
+        "roc_auc": 0.9454922056700612,
+        "pr_auc": 0.503653860428172
+      },
+      {
+        "roc_auc": 0.9476613446066015,
+        "pr_auc": 0.5081113520037236
+      }
+    ],
+    "blend_20": {
+      "roc_auc": 0.9468418958096304,
+      "pr_auc": 0.5102136030346819
+    },
+    "blend_40": {
+      "roc_auc": 0.946912155991657,
+      "pr_auc": 0.5109740830893301
+    },
+    "seconds": 20.993668899987824,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round2_depth4_raw_oof.npz"
+  },
+  {
+    "name": "depth3_ratios",
+    "params": {
+      "n_estimators": 750,
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "num_leaves": 8,
+      "min_child_samples": 80,
+      "reg_lambda": 2.0,
+      "verbosity": -1,
+      "n_jobs": 4,
+      "random_state": 42
+    },
+    "oof": {
+      "roc_auc": 0.9459466391512803,
+      "pr_auc": 0.5059808991326488
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9446740142486724,
+        "pr_auc": 0.5077464688155362
+      },
+      {
+        "roc_auc": 0.9457736311465504,
+        "pr_auc": 0.5037613242112938
+      },
+      {
+        "roc_auc": 0.94744334609541,
+        "pr_auc": 0.5068774065877497
+      }
+    ],
+    "blend_20": {
+      "roc_auc": 0.9467847048367931,
+      "pr_auc": 0.5098780534938825
+    },
+    "blend_40": {
+      "roc_auc": 0.9468082376093877,
+      "pr_auc": 0.5103812077434934
+    },
+    "seconds": 17.342946399992798,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round2_depth3_ratios_oof.npz"
+  },
+  {
+    "name": "catboost_native",
+    "params": {
+      "iterations": 700,
+      "depth": 4,
+      "learning_rate": 0.04
+    },
+    "oof": {
+      "roc_auc": 0.9447064445946627,
+      "pr_auc": 0.5061256761107034
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9426331957924676,
+        "pr_auc": 0.5055970237032303
+      },
+      {
+        "roc_auc": 0.94478235189631,
+        "pr_auc": 0.5044643673737803
+      },
+      {
+        "roc_auc": 0.9467333122803913,
+        "pr_auc": 0.508896943160681
+      }
+    ],
+    "blend_20": {
+      "roc_auc": 0.9465506067130744,
+      "pr_auc": 0.5097420960876504
+    },
+    "blend_40": {
+      "roc_auc": 0.946334056689231,
+      "pr_auc": 0.5102177396672003
+    },
+    "seconds": 239.83070290001342,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round2_catboost_native_oof.npz"
+  }
+]

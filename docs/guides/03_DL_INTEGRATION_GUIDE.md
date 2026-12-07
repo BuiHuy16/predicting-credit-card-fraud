@@ -46,12 +46,11 @@ Ngoài phạm vi:
 
 ## 3. Trạng thái hiện tại
 
-- `torch>=2.2,<3.0` có trong `requirements.txt`, nhưng repository chưa có code DL, model, training loop hoặc checkpoint.
-- `src/models/`, `src/training/`, `src/evaluation/` và `src/prediction/` mới có `__init__.py`.
-- Initial Data Audit xác nhận train có 699.960 dòng, target fraud 1,669953%, 13 numerical, 5 categorical và 6 binary features; không missing và schema train/test khớp.
-- Test có 299.984 dòng; ID khớp sample submission cả giá trị lẫn thứ tự.
-- Chưa có split chính thức, preprocessor fit, input dimension, model result, ML probabilities hay Kaggle submission thực.
-- Các file `docs/02_VALIDATION_PROTOCOL.md`, `docs/03_MODEL_COMPARISON.md`, `docs/04_KAGGLE_SUBMISSION.md` là sản phẩm cần xây dựng ở các giai đoạn tương ứng, không phải tài liệu đã hoàn thành.
+Đã có MLP PyTorch, training/validation loop, checkpointing, configs và các baseline/tuning runs trong `experiments/dl/`. Validation predictions và metrics được lưu theo run; inference hỗ trợ chọn run và kiểm tra submission schema/ID/order.
+
+Checkpoint `.pt` và preprocessor `.joblib` là generated local artifacts bị `.gitignore` loại khỏi Git; xác nhận sự tồn tại trước inference. ML/DL integration chỉ hợp lệ khi validation IDs, labels và `split_id` khớp. Comparison/submission metadata không thay thế prediction files còn thiếu.
+
+`docs/03_MODEL_COMPARISON.md` và `docs/04_KAGGLE_SUBMISSION.md` chỉ được coi là hoàn thành tương ứng sau khi có kết quả so sánh kiểm chứng và sự kiện nộp Kaggle thực tế. Không ghi nhận submission/score khi chưa nộp.
 
 ## 4. Điều kiện đầu vào và dependencies
 
@@ -360,6 +359,13 @@ Không tạo file tài liệu kết quả với số liệu placeholder có vẻ
 - [ ] Kiểm thử tích hợp đạt và cả nhóm có thể truy ngược submission về run/model.
 
 ## 11. Deadline và checklist công việc
+
+**Cập nhật FIN-02B (06/12/2026):** [Bảng, biểu đồ, phương pháp và giới hạn](../05_MODEL_EVALUATION.md).
+
+- [x] Precision, recall, F1 và confusion matrix của 5 MLP run từ validation prediction tại threshold 0,50.
+- [x] Learning curves của 5 MLP run xuất từ training logs.
+- [x] 12 điểm submission đã cung cấp ghi tại [`04_KAGGLE_SUBMISSION.md`](../04_KAGGLE_SUBMISSION.md), Public/Private tách khỏi validation.
+- [ ] Ảnh, URL, thời điểm nộp và accepted status từng submission chưa có trong repo; không suy diễn.
 
 | Hạn | Công việc | Bàn giao/Gate |
 |---|---|---|

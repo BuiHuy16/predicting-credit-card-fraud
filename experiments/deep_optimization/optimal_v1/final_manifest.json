@@ -1,0 +1,195 @@
+{
+  "selection": "prior_60_depth4_40",
+  "candidates": {
+    "prior_cv_probability": {
+      "oof": {
+        "roc_auc": 0.9465847780406402,
+        "pr_auc": 0.5082701450654029
+      },
+      "holdout": {
+        "roc_auc": 0.9437049697122488,
+        "pr_auc": 0.4961069220423681
+      }
+    },
+    "prior_60_depth4_40": {
+      "oof": {
+        "roc_auc": 0.9467963234222226,
+        "pr_auc": 0.5098823240479803
+      },
+      "holdout": {
+        "roc_auc": 0.9440013296003569,
+        "pr_auc": 0.4970843733476231
+      }
+    },
+    "prior_60_depth4_20_domain_20": {
+      "oof": {
+        "roc_auc": 0.9467967858583148,
+        "pr_auc": 0.5099307103807685
+      },
+      "holdout": {
+        "roc_auc": 0.9439071074209779,
+        "pr_auc": 0.49689482685328124
+      }
+    },
+    "prior_60_domain_40": {
+      "oof": {
+        "roc_auc": 0.9466861465180568,
+        "pr_auc": 0.5092236115109791
+      },
+      "holdout": {
+        "roc_auc": 0.9437348204073186,
+        "pr_auc": 0.4961780241157821
+      }
+    }
+  },
+  "baseline": {
+    "optimized_rank_holdout_roc_auc": 0.9440095947038112,
+    "probability_public_roc_auc": 0.94678,
+    "rank_public_roc_auc": 0.94658
+  },
+  "model_metrics": {
+    "depth4_raw": {
+      "oof": {
+        "roc_auc": 0.9460988165561794,
+        "pr_auc": 0.5062939985058795
+      },
+      "holdout": {
+        "roc_auc": 0.9438391284986569,
+        "pr_auc": 0.4945694851527062
+      }
+    },
+    "depth3_domain": {
+      "oof": {
+        "roc_auc": 0.9458026589650739,
+        "pr_auc": 0.5040859518815699
+      },
+      "holdout": {
+        "roc_auc": 0.9430728229068099,
+        "pr_auc": 0.4912113794152114
+      }
+    }
+  },
+  "training": [
+    {
+      "name": "depth4_raw",
+      "fold": 0,
+      "seconds": 11.4196809999994,
+      "oof": {
+        "roc_auc": 0.9449063836060739,
+        "pr_auc": 0.4994883361449848
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold0.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold0.npz"
+    },
+    {
+      "name": "depth4_raw",
+      "fold": 1,
+      "seconds": 11.69907110001077,
+      "oof": {
+        "roc_auc": 0.9405160580285093,
+        "pr_auc": 0.48973143471984143
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold1.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold1.npz"
+    },
+    {
+      "name": "depth4_raw",
+      "fold": 2,
+      "seconds": 11.328859599976568,
+      "oof": {
+        "roc_auc": 0.9480818865516846,
+        "pr_auc": 0.5309894250249255
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold2.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold2.npz"
+    },
+    {
+      "name": "depth4_raw",
+      "fold": 3,
+      "seconds": 11.211399699997855,
+      "oof": {
+        "roc_auc": 0.9452228599415889,
+        "pr_auc": 0.4897392782927465
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold3.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold3.npz"
+    },
+    {
+      "name": "depth4_raw",
+      "fold": 4,
+      "seconds": 10.93561679997947,
+      "oof": {
+        "roc_auc": 0.9520163331221126,
+        "pr_auc": 0.5240386211987347
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold4.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth4_raw_fold4.npz"
+    },
+    {
+      "name": "depth3_domain",
+      "fold": 0,
+      "seconds": 8.056623399985256,
+      "oof": {
+        "roc_auc": 0.945354886285698,
+        "pr_auc": 0.49886823668889085
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold0.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold0.npz"
+    },
+    {
+      "name": "depth3_domain",
+      "fold": 1,
+      "seconds": 7.946595299988985,
+      "oof": {
+        "roc_auc": 0.9403180410920349,
+        "pr_auc": 0.49029148635595765
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold1.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold1.npz"
+    },
+    {
+      "name": "depth3_domain",
+      "fold": 2,
+      "seconds": 8.94987390001188,
+      "oof": {
+        "roc_auc": 0.9474350465498875,
+        "pr_auc": 0.5263349075614147
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold2.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold2.npz"
+    },
+    {
+      "name": "depth3_domain",
+      "fold": 3,
+      "seconds": 7.823640399990836,
+      "oof": {
+        "roc_auc": 0.9449985798573021,
+        "pr_auc": 0.48616043533643444
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold3.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold3.npz"
+    },
+    {
+      "name": "depth3_domain",
+      "fold": 4,
+      "seconds": 7.831670899991877,
+      "oof": {
+        "roc_auc": 0.9511235443537345,
+        "pr_auc": 0.5209083402685265
+      },
+      "model": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold4.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v1\\final_depth3_domain_fold4.npz"
+    }
+  ],
+  "train_seconds_sum": 97.2030320999329,
+  "split_id": "stratified-holdout-v1-seed42-val20-34abc885ee94",
+  "folds": 5,
+  "seed": 42,
+  "external_data_used": false,
+  "submission": {
+    "path": "outputs\\submissions\\final_submission_optimal_v1.csv",
+    "rows": 299984,
+    "sha256": "ad641dbaf2bcf52a3505a8cd3a7d633bd9a49076aa5439a4372146317ebad715"
+  },
+  "kaggle_uploaded": false
+}

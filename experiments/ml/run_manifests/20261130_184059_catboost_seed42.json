@@ -1,0 +1,35 @@
+{
+  "run_id": "20261130_184059_catboost_seed42",
+  "timestamp": "20261130_184059",
+  "model": "catboost",
+  "split_id": "stratified-holdout-v1-seed42-val20-34abc885ee94",
+  "random_seed": 42,
+  "handle_imbalance": false,
+  "params": {
+    "iterations": 1000,
+    "learning_rate": 0.03,
+    "depth": 6,
+    "eval_metric": "AUC",
+    "random_seed": 42,
+    "verbose": 0
+  },
+  "early_stopping_rounds": 50,
+  "train_time_seconds": 47.113,
+  "metrics": {
+    "roc_auc": 0.9426605806753454,
+    "pr_auc": 0.49278442577333287,
+    "threshold": 0.5,
+    "precision": 0.7511261261261262,
+    "recall": 0.28528656971770744,
+    "f1": 0.4135151890886547,
+    "true_negatives": 137433,
+    "false_positives": 221,
+    "false_negatives": 1671,
+    "true_positives": 667
+  },
+  "artifacts": {
+    "model_path": "outputs\\models\\20261130_184059_catboost_seed42.joblib",
+    "validation_predictions_path": "outputs\\predictions\\validation\\20261130_184059_catboost_seed42_val_predictions.csv",
+    "test_predictions_path": "outputs\\submissions\\20261130_184059_catboost_seed42_submission.csv"
+  }
+}

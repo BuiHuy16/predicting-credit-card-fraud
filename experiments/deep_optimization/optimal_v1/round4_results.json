@@ -1,0 +1,80 @@
+[
+  {
+    "name": "xgb_depth2_weight23",
+    "params": {
+      "n_estimators": 1300,
+      "max_depth": 2,
+      "learning_rate": 0.044,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "scale_pos_weight": 2.3,
+      "eval_metric": "auc",
+      "n_jobs": 4,
+      "random_state": 42,
+      "tree_method": "hist"
+    },
+    "oof": {
+      "roc_auc": 0.9471081166360087,
+      "pr_auc": 0.5129666254576489
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9457768832511897,
+        "pr_auc": 0.5138057883278037
+      },
+      {
+        "roc_auc": 0.946572526688815,
+        "pr_auc": 0.5112054205548628
+      },
+      {
+        "roc_auc": 0.9490075219021556,
+        "pr_auc": 0.5141868610257385
+      }
+    ],
+    "blended": {
+      "roc_auc": 0.9474971133708793,
+      "pr_auc": 0.5145536200087787
+    },
+    "seconds": 43.69708330000867,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round4_xgb_depth2_weight23_oof.npz"
+  },
+  {
+    "name": "xgb_depth3_weight1",
+    "params": {
+      "n_estimators": 1300,
+      "max_depth": 3,
+      "learning_rate": 0.044,
+      "subsample": 0.85,
+      "colsample_bytree": 0.85,
+      "scale_pos_weight": 1.0,
+      "eval_metric": "auc",
+      "n_jobs": 4,
+      "random_state": 42,
+      "tree_method": "hist"
+    },
+    "oof": {
+      "roc_auc": 0.9472757636061089,
+      "pr_auc": 0.5130420175997272
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9465067591870423,
+        "pr_auc": 0.5147237950001601
+      },
+      {
+        "roc_auc": 0.9462058481763068,
+        "pr_auc": 0.5104999824769616
+      },
+      {
+        "roc_auc": 0.9491423631975177,
+        "pr_auc": 0.5142332655007543
+      }
+    ],
+    "blended": {
+      "roc_auc": 0.9474630673147455,
+      "pr_auc": 0.5143724747411044
+    },
+    "seconds": 40.58674840000458,
+    "artifact": "experiments\\deep_optimization\\optimal_v1\\round4_xgb_depth3_weight1_oof.npz"
+  }
+]

@@ -1,0 +1,216 @@
+{
+  "selected_by_oof": "numeric_40_combined_40_round6_20",
+  "chosen_after_holdout_guard": "numeric_40_combined_40_round6_20",
+  "candidates": {
+    "round6": {
+      "oof": {
+        "roc_auc": 0.9489429280674578,
+        "pr_auc": 0.5223842037192441
+      },
+      "holdout": {
+        "roc_auc": 0.9459969232934888,
+        "pr_auc": 0.5083927982423545
+      }
+    },
+    "new_50_50": {
+      "oof": {
+        "roc_auc": 0.949520235635012,
+        "pr_auc": 0.5244452288409842
+      },
+      "holdout": {
+        "roc_auc": 0.9466866648198408,
+        "pr_auc": 0.5092465928859863
+      }
+    },
+    "numeric_40_combined_40_round6_20": {
+      "oof": {
+        "roc_auc": 0.9495988764758356,
+        "pr_auc": 0.5251235167316957
+      },
+      "holdout": {
+        "roc_auc": 0.946724205789741,
+        "pr_auc": 0.5099221233648424
+      }
+    },
+    "numeric_45_combined_35_round6_20": {
+      "oof": {
+        "roc_auc": 0.9495941588896623,
+        "pr_auc": 0.5250618211241788
+      },
+      "holdout": {
+        "roc_auc": 0.9467157884343809,
+        "pr_auc": 0.5100295312535169
+      }
+    },
+    "numeric_30_combined_30_round6_40": {
+      "oof": {
+        "roc_auc": 0.9495863077697163,
+        "pr_auc": 0.5252619768764523
+      },
+      "holdout": {
+        "roc_auc": 0.9466844338633444,
+        "pr_auc": 0.5102896706202649
+      }
+    }
+  },
+  "models": {
+    "numeric_extended_xgb_d3": {
+      "variant": "numeric_extended",
+      "depth": 3,
+      "algorithm": "xgb",
+      "params": {
+        "n_estimators": 1300,
+        "max_depth": 3,
+        "learning_rate": 0.044,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "scale_pos_weight": 2.3,
+        "eval_metric": "auc",
+        "n_jobs": 4,
+        "random_state": 42,
+        "tree_method": "hist"
+      }
+    },
+    "combined_xgb_d2": {
+      "variant": "combined",
+      "depth": 2,
+      "algorithm": "xgb",
+      "params": {
+        "n_estimators": 1300,
+        "max_depth": 2,
+        "learning_rate": 0.044,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "scale_pos_weight": 2.3,
+        "eval_metric": "auc",
+        "n_jobs": 4,
+        "random_state": 42,
+        "tree_method": "hist"
+      }
+    }
+  },
+  "training": [
+    {
+      "name": "numeric_extended_xgb_d3",
+      "fold": 0,
+      "seconds": 35.64255059999414,
+      "oof": {
+        "roc_auc": 0.947488880789123,
+        "pr_auc": 0.512233130077104
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold0.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold0.npz"
+    },
+    {
+      "name": "numeric_extended_xgb_d3",
+      "fold": 1,
+      "seconds": 33.926886899978854,
+      "oof": {
+        "roc_auc": 0.9445394637294624,
+        "pr_auc": 0.5056908045397681
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold1.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold1.npz"
+    },
+    {
+      "name": "numeric_extended_xgb_d3",
+      "fold": 2,
+      "seconds": 35.116585100011434,
+      "oof": {
+        "roc_auc": 0.9510837386229021,
+        "pr_auc": 0.5521986875198617
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold2.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold2.npz"
+    },
+    {
+      "name": "numeric_extended_xgb_d3",
+      "fold": 3,
+      "seconds": 32.9253796999983,
+      "oof": {
+        "roc_auc": 0.9481809693497321,
+        "pr_auc": 0.5051751570739085
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold3.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold3.npz"
+    },
+    {
+      "name": "numeric_extended_xgb_d3",
+      "fold": 4,
+      "seconds": 33.270443900022656,
+      "oof": {
+        "roc_auc": 0.9549594641402679,
+        "pr_auc": 0.5376311015647134
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold4.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_numeric_extended_xgb_d3_fold4.npz"
+    },
+    {
+      "name": "combined_xgb_d2",
+      "fold": 0,
+      "seconds": 33.28497010000865,
+      "oof": {
+        "roc_auc": 0.9476338656258564,
+        "pr_auc": 0.5137858737669054
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold0.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold0.npz"
+    },
+    {
+      "name": "combined_xgb_d2",
+      "fold": 1,
+      "seconds": 34.37678199997754,
+      "oof": {
+        "roc_auc": 0.9447109233402812,
+        "pr_auc": 0.5077656762449458
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold1.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold1.npz"
+    },
+    {
+      "name": "combined_xgb_d2",
+      "fold": 2,
+      "seconds": 34.33658130001277,
+      "oof": {
+        "roc_auc": 0.9511722165312329,
+        "pr_auc": 0.5498969369797388
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold2.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold2.npz"
+    },
+    {
+      "name": "combined_xgb_d2",
+      "fold": 3,
+      "seconds": 34.99992490001023,
+      "oof": {
+        "roc_auc": 0.9478794470024063,
+        "pr_auc": 0.5043284744925925
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold3.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold3.npz"
+    },
+    {
+      "name": "combined_xgb_d2",
+      "fold": 4,
+      "seconds": 33.79875300001004,
+      "oof": {
+        "roc_auc": 0.9544419339366808,
+        "pr_auc": 0.5370231523095221
+      },
+      "model": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold4.joblib",
+      "predictions": "experiments\\deep_optimization\\optimal_v2\\final_combined_xgb_d2_fold4.npz"
+    }
+  ],
+  "training_seconds_sum": 341.6788575000246,
+  "wall_seconds": 347.26542359997984,
+  "folds": 5,
+  "fold_seed": 42,
+  "inner_encoding_folds": 5,
+  "external_data_used": false,
+  "submission": {
+    "path": "outputs\\submissions\\final_submission_optimal_v2.csv",
+    "rows": 299984,
+    "sha256": "c20a890108a6cbdf96dcaeefabd6ecaa569956436445e8c53133bde940504828"
+  },
+  "kaggle_uploaded": false
+}

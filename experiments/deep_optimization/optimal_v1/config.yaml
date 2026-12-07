@@ -1,0 +1,46 @@
+protocol:
+  split_id: stratified-holdout-v1-seed42-val20-34abc885ee94
+  holdout_rows: 139992
+  screening: StratifiedKFold 3 folds on the 559968 training rows, seed 2026
+  final: StratifiedKFold 5 folds on the 559968 training rows, seed 42
+  holdout_use: one comparison after screening per completed round
+  external_data: none
+selected:
+  name: digit6_50_digit3_30_prior_20
+  components:
+    xgboost_depth3_digit_te_six_features: 0.50
+    xgboost_depth3_digit_te_three_features: 0.30
+    prior_ml_dl_cv_probability_ensemble: 0.20
+  effective_mlp_weight: 0.01
+  xgboost:
+    n_estimators: 1300
+    max_depth: 3
+    learning_rate: 0.044
+    subsample: 0.85
+    colsample_bytree: 0.85
+    scale_pos_weight: 2.3
+    tree_method: hist
+    n_jobs: 4
+    random_state: 42
+    feature_engineering: false
+    categorical_preprocessing: fold-fit ordinal encoding
+  digit_target_encoding:
+    method: five inner stratified folds inside each outer training fold
+    smoothing: 30
+    keys_per_numeric_feature: [cent, leading2, last2]
+    six_features: [amount_usd, hours_since_last_txn, distance_from_home_km, account_balance_usd, velocity_score, merchant_risk_score]
+    three_features: [amount_usd, velocity_score, merchant_risk_score]
+  lightgbm:
+    n_estimators: 750
+    max_depth: 4
+    num_leaves: 16
+    learning_rate: 0.03
+    min_child_samples: 80
+    reg_lambda: 2.0
+    n_jobs: 4
+    random_state: 42
+    features: raw 24
+  prior_ensemble:
+    source: experiments/comparison/final_cv_ensemble_seed42/aggregate_predictions.npz
+    weights: {xgboost: 0.30, catboost: 0.30, lightgbm: 0.35, mlp: 0.05}
+submission: outputs/submissions/final_submission_optimal_v1_round6.csv

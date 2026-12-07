@@ -1,0 +1,158 @@
+[
+  {
+    "name": "numeric_extended_xgb_d3",
+    "variant": "numeric_extended",
+    "depth": 3,
+    "algorithm": "xgb",
+    "oof": {
+      "roc_auc": 0.9490919156149952,
+      "pr_auc": 0.5211479609309804
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9486452474088028,
+        "pr_auc": 0.5234050091300932
+      },
+      {
+        "roc_auc": 0.9476812758740824,
+        "pr_auc": 0.5148813126944725
+      },
+      {
+        "roc_auc": 0.9510063968609836,
+        "pr_auc": 0.5251290650387125
+      }
+    ],
+    "seconds": 78.96079039998585,
+    "artifact": "experiments\\deep_optimization\\optimal_v2\\screen_numeric_extended_xgb_d3.npz"
+  },
+  {
+    "name": "interactions_xgb_d3",
+    "variant": "interactions",
+    "depth": 3,
+    "algorithm": "xgb",
+    "oof": {
+      "roc_auc": 0.9477221855422615,
+      "pr_auc": 0.5163432057473105
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9478148306609712,
+        "pr_auc": 0.5183994967554049
+      },
+      {
+        "roc_auc": 0.9455839664113054,
+        "pr_auc": 0.5120282231289606
+      },
+      {
+        "roc_auc": 0.9498860044244388,
+        "pr_auc": 0.518982525384249
+      }
+    ],
+    "seconds": 68.07532569998875,
+    "artifact": "experiments\\deep_optimization\\optimal_v2\\screen_interactions_xgb_d3.npz"
+  },
+  {
+    "name": "combined_xgb_d3",
+    "variant": "combined",
+    "depth": 3,
+    "algorithm": "xgb",
+    "oof": {
+      "roc_auc": 0.9484388504888541,
+      "pr_auc": 0.5187470357524799
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9487156400483746,
+        "pr_auc": 0.5211788996054181
+      },
+      {
+        "roc_auc": 0.946830766171224,
+        "pr_auc": 0.5141019050989862
+      },
+      {
+        "roc_auc": 0.9498427866544036,
+        "pr_auc": 0.5212024390190949
+      }
+    ],
+    "seconds": 81.48400690002018,
+    "artifact": "experiments\\deep_optimization\\optimal_v2\\screen_combined_xgb_d3.npz"
+  },
+  {
+    "name": "combined_xgb_d2",
+    "variant": "combined",
+    "depth": 2,
+    "algorithm": "xgb",
+    "oof": {
+      "roc_auc": 0.9489684374096072,
+      "pr_auc": 0.520454862703364
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9486424725009207,
+        "pr_auc": 0.5216588601263712
+      },
+      {
+        "roc_auc": 0.9477223217870824,
+        "pr_auc": 0.5170329749542186
+      },
+      {
+        "roc_auc": 0.9505785025696163,
+        "pr_auc": 0.5228625508459314
+      }
+    ],
+    "seconds": 82.762802799989,
+    "artifact": "experiments\\deep_optimization\\optimal_v2\\screen_combined_xgb_d2.npz"
+  },
+  {
+    "name": "combined_xgb_d4",
+    "variant": "combined",
+    "depth": 4,
+    "algorithm": "xgb",
+    "oof": {
+      "roc_auc": 0.9470432991578165,
+      "pr_auc": 0.5124539334714961
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9475543511505616,
+        "pr_auc": 0.5158807241796025
+      },
+      {
+        "roc_auc": 0.9452298095067427,
+        "pr_auc": 0.5073323257084964
+      },
+      {
+        "roc_auc": 0.948432839790752,
+        "pr_auc": 0.5143247155005362
+      }
+    ],
+    "seconds": 96.0067863999866,
+    "artifact": "experiments\\deep_optimization\\optimal_v2\\screen_combined_xgb_d4.npz"
+  },
+  {
+    "name": "combined_lgb_d3",
+    "variant": "combined",
+    "depth": 3,
+    "algorithm": "lgb",
+    "oof": {
+      "roc_auc": 0.9484377445071965,
+      "pr_auc": 0.5157457432087712
+    },
+    "folds": [
+      {
+        "roc_auc": 0.9480060397307762,
+        "pr_auc": 0.5162332089590971
+      },
+      {
+        "roc_auc": 0.9473235399938419,
+        "pr_auc": 0.5117766845842566
+      },
+      {
+        "roc_auc": 0.9500540808133546,
+        "pr_auc": 0.5196195722708057
+      }
+    ],
+    "seconds": 61.96995900000911,
+    "artifact": "experiments\\deep_optimization\\optimal_v2\\screen_combined_lgb_d3.npz"
+  }
+]

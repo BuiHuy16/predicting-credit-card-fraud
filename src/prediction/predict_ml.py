@@ -1,4 +1,4 @@
-"""Inference and submission generation utilities for ML pipelines."""
+"""Tiện ích suy luận và tạo submission cho pipeline ML."""
 
 from __future__ import annotations
 
@@ -27,8 +27,9 @@ logger = logging.getLogger("predict_ml")
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
+# Nạp pipeline đã fit cùng bước xử lý đặc trưng.
 def load_pipeline(model_path: str | Path) -> MLPipeline:
-    """Load a serialized MLPipeline artifact from disk."""
+    """Nạp artifact MLPipeline đã tuần tự hóa từ đĩa."""
     path = Path(model_path)
     if not path.is_file():
         raise FileNotFoundError(f"Model artifact not found at {path}")
@@ -40,14 +41,15 @@ def load_pipeline(model_path: str | Path) -> MLPipeline:
     return pipeline
 
 
+# Trả xác suất fraud thay vì nhãn sau threshold.
 def predict_probabilities(
     pipeline: MLPipeline,
     frame: pd.DataFrame,
     id_column: str = ID_COLUMN,
 ) -> pd.DataFrame:
-    """Predict positive class probabilities (is_fraud) for a DataFrame.
+    """Dự đoán xác suất lớp dương (is_fraud) cho DataFrame.
 
-    Returns a DataFrame with columns [id, is_fraud] matching the input row order.
+    Trả DataFrame có cột [id, is_fraud] theo đúng thứ tự hàng đầu vào.
     """
     if id_column not in frame.columns:
         raise ValueError(f"Input DataFrame must contain id column: {id_column!r}")
@@ -55,7 +57,7 @@ def predict_probabilities(
     features = frame.loc[:, list(FEATURE_COLUMNS)]
     probabilities = pipeline.predict_fraud_probability(features)
 
-    # Validate output probabilities
+    # Kiểm tra xác suất đầu ra
     if not np.isfinite(probabilities).all():
         raise ValueError("Predicted probabilities contain NaN or infinite values.")
     if (probabilities < 0.0).any() or (probabilities > 1.0).any():
@@ -69,12 +71,13 @@ def predict_probabilities(
     )
 
 
+# Giữ đúng thứ tự ID và schema mẫu khi xuất submission.
 def generate_submission(
     model_path: str | Path,
     test_path: str | Path | None = None,
     output_path: str | Path | None = None,
 ) -> Path:
-    """Generate a Kaggle-compliant submission CSV for test.csv."""
+    """Tạo CSV submission từ test.csv đúng định dạng Kaggle."""
     pipeline = load_pipeline(model_path)
     logger.info("Loading test data (path=%s)...", test_path or "default")
     test_df = load_test(test_path)
@@ -97,7 +100,7 @@ def generate_submission(
 
 
 def _resolve_project_path(raw_path: str | Path) -> Path:
-    """Resolve config path relative to PROJECT_ROOT if not already absolute."""
+    """Nếu đường dẫn cấu hình chưa tuyệt đối, xác định nó theo PROJECT_ROOT."""
     path = Path(raw_path)
     return path if path.is_absolute() else PROJECT_ROOT / path
 
@@ -106,7 +109,7 @@ def run_prediction_from_config(
     config_path: str | Path,
     output_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Select the best model from results.csv, export OOF val & test predictions, and write submission.csv."""
+    """Chọn mô hình tốt nhất từ results.csv, xuất dự đoán validation/test và ghi submission.csv."""
     cfg_file = Path(config_path)
     if not cfg_file.is_file():
         cfg_file = _resolve_project_path(config_path)

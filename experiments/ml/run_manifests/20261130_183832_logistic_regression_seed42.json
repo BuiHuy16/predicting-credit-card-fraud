@@ -1,0 +1,33 @@
+{
+  "run_id": "20261130_183832_logistic_regression_seed42",
+  "timestamp": "20261130_183832",
+  "model": "logistic_regression",
+  "split_id": "stratified-holdout-v1-seed42-val20-34abc885ee94",
+  "random_seed": 42,
+  "handle_imbalance": true,
+  "params": {
+    "C": 1.0,
+    "max_iter": 1000,
+    "solver": "lbfgs",
+    "random_state": 42
+  },
+  "early_stopping_rounds": null,
+  "train_time_seconds": 8.242,
+  "metrics": {
+    "roc_auc": 0.9392221143146334,
+    "pr_auc": 0.4736763534493123,
+    "threshold": 0.5,
+    "precision": 0.10707940780619112,
+    "recall": 0.850727117194183,
+    "f1": 0.19021661167694737,
+    "true_negatives": 121068,
+    "false_positives": 16586,
+    "false_negatives": 349,
+    "true_positives": 1989
+  },
+  "artifacts": {
+    "model_path": "outputs\\models\\20261130_183832_logistic_regression_seed42.joblib",
+    "validation_predictions_path": "outputs\\predictions\\validation\\20261130_183832_logistic_regression_seed42_val_predictions.csv",
+    "test_predictions_path": "outputs\\submissions\\20261130_183832_logistic_regression_seed42_submission.csv"
+  }
+}

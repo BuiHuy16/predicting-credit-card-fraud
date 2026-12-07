@@ -1,0 +1,419 @@
+{
+  "baseline_oof": {
+    "roc_auc": 0.9495988764758356,
+    "pr_auc": 0.5251235167316957
+  },
+  "missed_positives_below_global_95th_percentile": 2568,
+  "groups": [
+    {
+      "feature": "merchant_risk_score",
+      "group": "(-0.001, 24.7]",
+      "rows": 113437,
+      "positive": 253,
+      "fraud_rate": 0.0022303128608831334,
+      "mean_score": 0.004531516599634758,
+      "auc": 0.9321060407705778,
+      "positive_mean_score": 0.16702305768434741
+    },
+    {
+      "feature": "merchant_risk_score",
+      "group": "(24.7, 31.2]",
+      "rows": 111445,
+      "positive": 734,
+      "fraud_rate": 0.006586208443626901,
+      "mean_score": 0.012060421187375757,
+      "auc": 0.9394482091318741,
+      "positive_mean_score": 0.2759705589590715
+    },
+    {
+      "feature": "merchant_risk_score",
+      "group": "(31.2, 37.3]",
+      "rows": 112668,
+      "positive": 1260,
+      "fraud_rate": 0.011183299605921824,
+      "mean_score": 0.020032893043699884,
+      "auc": 0.9310578277699131,
+      "positive_mean_score": 0.3475507375407223
+    },
+    {
+      "feature": "merchant_risk_score",
+      "group": "(37.3, 45.1]",
+      "rows": 111357,
+      "positive": 2261,
+      "fraud_rate": 0.02030406709950879,
+      "mean_score": 0.034675141771904665,
+      "auc": 0.9343062589852249,
+      "positive_mean_score": 0.4225830406953225
+    },
+    {
+      "feature": "merchant_risk_score",
+      "group": "(45.1, 100.0]",
+      "rows": 111061,
+      "positive": 4843,
+      "fraud_rate": 0.043606666606639595,
+      "mean_score": 0.06872942636080764,
+      "auc": 0.9332866891701853,
+      "positive_mean_score": 0.5131556460007236
+    },
+    {
+      "feature": "velocity_score",
+      "group": "(-0.001, 9.5]",
+      "rows": 112273,
+      "positive": 374,
+      "fraud_rate": 0.003331165997167618,
+      "mean_score": 0.006375189312529586,
+      "auc": 0.9453878218005322,
+      "positive_mean_score": 0.2358903647939968
+    },
+    {
+      "feature": "velocity_score",
+      "group": "(15.8, 21.4]",
+      "rows": 112470,
+      "positive": 1595,
+      "fraud_rate": 0.014181559526984975,
+      "mean_score": 0.024922567280137572,
+      "auc": 0.9351208094630556,
+      "positive_mean_score": 0.38492448498935855
+    },
+    {
+      "feature": "velocity_score",
+      "group": "(21.4, 28.0]",
+      "rows": 111495,
+      "positive": 2192,
+      "fraud_rate": 0.019660074442800126,
+      "mean_score": 0.0335423692595448,
+      "auc": 0.9378127021977544,
+      "positive_mean_score": 0.42153609852234014
+    },
+    {
+      "feature": "velocity_score",
+      "group": "(28.0, 71.5]",
+      "rows": 111565,
+      "positive": 4241,
+      "fraud_rate": 0.03801371397839824,
+      "mean_score": 0.05955408717072319,
+      "auc": 0.9389803852387344,
+      "positive_mean_score": 0.5132827559472684
+    },
+    {
+      "feature": "velocity_score",
+      "group": "(9.5, 15.8]",
+      "rows": 112165,
+      "positive": 949,
+      "fraud_rate": 0.00846074978825837,
+      "mean_score": 0.015217749717484918,
+      "auc": 0.9447931868859526,
+      "positive_mean_score": 0.3376073296530257
+    },
+    {
+      "feature": "cvv_retry_count",
+      "group": "0",
+      "rows": 513584,
+      "positive": 4751,
+      "fraud_rate": 0.009250677591202218,
+      "mean_score": 0.017549202236539167,
+      "auc": 0.9294785563034011,
+      "positive_mean_score": 0.2741508575185894
+    },
+    {
+      "feature": "cvv_retry_count",
+      "group": "1",
+      "rows": 44825,
+      "positive": 3933,
+      "fraud_rate": 0.08774121583937534,
+      "mean_score": 0.1298421704909918,
+      "auc": 0.9257414599759708,
+      "positive_mean_score": 0.5771846659551356
+    },
+    {
+      "feature": "cvv_retry_count",
+      "group": "2",
+      "rows": 1542,
+      "positive": 661,
+      "fraud_rate": 0.4286640726329442,
+      "mean_score": 0.4995584514672879,
+      "auc": 0.9406516113411214,
+      "positive_mean_score": 0.8281775938135593
+    },
+    {
+      "feature": "customer_age",
+      "group": "(17.999, 33.0]",
+      "rows": 114725,
+      "positive": 568,
+      "fraud_rate": 0.004950969710176509,
+      "mean_score": 0.009060441482079974,
+      "auc": 0.9612831821557338,
+      "positive_mean_score": 0.31151458803196136
+    },
+    {
+      "feature": "customer_age",
+      "group": "(33.0, 47.0]",
+      "rows": 116309,
+      "positive": 1701,
+      "fraud_rate": 0.014624835567324971,
+      "mean_score": 0.025242972486851933,
+      "auc": 0.9453546964637911,
+      "positive_mean_score": 0.4046855899468603
+    },
+    {
+      "feature": "customer_age",
+      "group": "(47.0, 58.0]",
+      "rows": 113690,
+      "positive": 1925,
+      "fraud_rate": 0.01693200809218049,
+      "mean_score": 0.028590726746723815,
+      "auc": 0.9374058021788528,
+      "positive_mean_score": 0.41070141572695
+    },
+    {
+      "feature": "customer_age",
+      "group": "(58.0, 69.0]",
+      "rows": 106820,
+      "positive": 2065,
+      "fraud_rate": 0.019331585845347315,
+      "mean_score": 0.032404246057146986,
+      "auc": 0.9472992060455141,
+      "positive_mean_score": 0.4593479660049953
+    },
+    {
+      "feature": "customer_age",
+      "group": "(69.0, 81.0]",
+      "rows": 108424,
+      "positive": 3092,
+      "fraud_rate": 0.028517671364273592,
+      "mean_score": 0.045398754342901255,
+      "auc": 0.9429535995813201,
+      "positive_mean_score": 0.4912490142912612
+    },
+    {
+      "feature": "txn_count_last_24h",
+      "group": "(-0.001, 2.0]",
+      "rows": 225327,
+      "positive": 2271,
+      "fraud_rate": 0.0100786856435314,
+      "mean_score": 0.01723792173043654,
+      "auc": 0.9520444733894755,
+      "positive_mean_score": 0.3933021957815746
+    },
+    {
+      "feature": "txn_count_last_24h",
+      "group": "(2.0, 3.0]",
+      "rows": 142423,
+      "positive": 2358,
+      "fraud_rate": 0.01655631464019154,
+      "mean_score": 0.027882580489318153,
+      "auc": 0.9445682177065071,
+      "positive_mean_score": 0.42277045509863453
+    },
+    {
+      "feature": "txn_count_last_24h",
+      "group": "(3.0, 4.0]",
+      "rows": 105771,
+      "positive": 2087,
+      "fraud_rate": 0.019731306312694406,
+      "mean_score": 0.03314401562666032,
+      "auc": 0.9463152220634562,
+      "positive_mean_score": 0.44663493852751324
+    },
+    {
+      "feature": "txn_count_last_24h",
+      "group": "(4.0, 11.0]",
+      "rows": 86447,
+      "positive": 2635,
+      "fraud_rate": 0.030481104029058268,
+      "mean_score": 0.04914796623257441,
+      "auc": 0.9414138184575199,
+      "positive_mean_score": 0.4938129280135032
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Crypto Exchange",
+      "rows": 4229,
+      "positive": 281,
+      "fraud_rate": 0.06644596831402223,
+      "mean_score": 0.10603929037464066,
+      "auc": 0.924331252907008,
+      "positive_mean_score": 0.5615610555697049
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Electronics",
+      "rows": 38962,
+      "positive": 1204,
+      "fraud_rate": 0.03090190441969098,
+      "mean_score": 0.051363456599238945,
+      "auc": 0.9333606712726737,
+      "positive_mean_score": 0.4684377971407196
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Fuel",
+      "rows": 47893,
+      "positive": 580,
+      "fraud_rate": 0.01211032927567703,
+      "mean_score": 0.020083820211928893,
+      "auc": 0.9509960446826236,
+      "positive_mean_score": 0.3873082750557988
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Gaming",
+      "rows": 19064,
+      "positive": 1067,
+      "fraud_rate": 0.05596936634494335,
+      "mean_score": 0.08344073930544785,
+      "auc": 0.9351615876414684,
+      "positive_mean_score": 0.546497393767932
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Gift Cards",
+      "rows": 7541,
+      "positive": 543,
+      "fraud_rate": 0.0720063652035539,
+      "mean_score": 0.11069555048218975,
+      "auc": 0.9288531266760248,
+      "positive_mean_score": 0.5615215446031668
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Groceries",
+      "rows": 113993,
+      "positive": 1269,
+      "fraud_rate": 0.011132262507346943,
+      "mean_score": 0.020349561770774856,
+      "auc": 0.9488951011234396,
+      "positive_mean_score": 0.3902113891370398
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Healthcare",
+      "rows": 28674,
+      "positive": 369,
+      "fraud_rate": 0.012868801004394225,
+      "mean_score": 0.021711517150643796,
+      "auc": 0.9497773239523597,
+      "positive_mean_score": 0.4205013252608732
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Online Retail",
+      "rows": 124106,
+      "positive": 1356,
+      "fraud_rate": 0.010926143780316826,
+      "mean_score": 0.019275026355181864,
+      "auc": 0.9394731118841207,
+      "positive_mean_score": 0.36477898143952425
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Restaurants",
+      "rows": 81193,
+      "positive": 920,
+      "fraud_rate": 0.011331026073676302,
+      "mean_score": 0.019675442937294563,
+      "auc": 0.9476283920252573,
+      "positive_mean_score": 0.3855226482599058
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Streaming",
+      "rows": 37721,
+      "positive": 852,
+      "fraud_rate": 0.02258688794040455,
+      "mean_score": 0.03440413308538358,
+      "auc": 0.9450656218814055,
+      "positive_mean_score": 0.45373491151756973
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Travel",
+      "rows": 22870,
+      "positive": 433,
+      "fraud_rate": 0.018933100131176214,
+      "mean_score": 0.030634089743530393,
+      "auc": 0.9575563952688261,
+      "positive_mean_score": 0.46841279208116987
+    },
+    {
+      "feature": "merchant_category",
+      "group": "Utilities",
+      "rows": 33722,
+      "positive": 477,
+      "fraud_rate": 0.014145068501275133,
+      "mean_score": 0.0249799737353736,
+      "auc": 0.9425220229835479,
+      "positive_mean_score": 0.41903869882362205
+    },
+    {
+      "feature": "auth_method",
+      "group": "3D Secure",
+      "rows": 167967,
+      "positive": 2487,
+      "fraud_rate": 0.014806479844255122,
+      "mean_score": 0.025451360052208938,
+      "auc": 0.9391168181383903,
+      "positive_mean_score": 0.38201351053415883
+    },
+    {
+      "feature": "auth_method",
+      "group": "Biometric",
+      "rows": 74850,
+      "positive": 359,
+      "fraud_rate": 0.00479625918503674,
+      "mean_score": 0.010760588049254966,
+      "auc": 0.9383491355950387,
+      "positive_mean_score": 0.2851248618387674
+    },
+    {
+      "feature": "auth_method",
+      "group": "No Authentication",
+      "rows": 53631,
+      "positive": 3454,
+      "fraud_rate": 0.06440305047453898,
+      "mean_score": 0.09464742990000716,
+      "auc": 0.9350304496488915,
+      "positive_mean_score": 0.5668979771734652
+    },
+    {
+      "feature": "auth_method",
+      "group": "OTP",
+      "rows": 140084,
+      "positive": 1992,
+      "fraud_rate": 0.014220039404928471,
+      "mean_score": 0.024881677962916314,
+      "auc": 0.9436201523354374,
+      "positive_mean_score": 0.3867883036285037
+    },
+    {
+      "feature": "auth_method",
+      "group": "PIN",
+      "rows": 123436,
+      "positive": 1059,
+      "fraud_rate": 0.008579344761657863,
+      "mean_score": 0.01594089217439417,
+      "auc": 0.937011005704805,
+      "positive_mean_score": 0.323353032749139
+    },
+    {
+      "feature": "is_new_merchant",
+      "group": "False",
+      "rows": 474707,
+      "positive": 5313,
+      "fraud_rate": 0.011192166957723395,
+      "mean_score": 0.019860636458078725,
+      "auc": 0.94327524801229,
+      "positive_mean_score": 0.3677011867212609
+    },
+    {
+      "feature": "is_new_merchant",
+      "group": "True",
+      "rows": 85261,
+      "positive": 4038,
+      "fraud_rate": 0.047360457888131736,
+      "mean_score": 0.07250298159104288,
+      "auc": 0.9386644380813846,
+      "positive_mean_score": 0.5373476465366464
+    }
+  ]
+}

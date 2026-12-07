@@ -1,9 +1,9 @@
-"""Machine Learning models and factory for Credit Card Fraud Detection."""
+"""Mô hình Machine Learning và hàm tạo cho bài toán phát hiện gian lận thẻ."""
 
 from __future__ import annotations
 
 import logging
-from typing import Any, Final, Sequence
+from typing import Any, Sequence
 
 import numpy as np
 import pandas as pd
@@ -19,20 +19,17 @@ from sklearn.preprocessing import (
     StandardScaler,
 )
 
-from ..data.loading import BINARY_FEATURES, CATEGORICAL_FEATURES, NUMERIC_FEATURES
+from ..data.loading import BINARY_FEATURES, CATEGORICAL_FEATURES
 from ..data.preprocessing import _boolean_to_float32
 from .ml_features import (
-    ALL_NUMERIC_FEATURES,
-    ENGINEERED_NUMERIC_FEATURES,
     MLFeatureEngineer,
     get_numeric_features,
 )
 
 logger = logging.getLogger(__name__)
 
-# Fallback imports for optional GBDT packages
+# Import dự phòng khi chưa cài các gói GBDT tùy chọn
 try:
-    import xgboost as xgb
     from xgboost import XGBClassifier
     HAS_XGBOOST = True
 except ImportError:
@@ -40,7 +37,6 @@ except ImportError:
     XGBClassifier = None  # type: ignore
 
 try:
-    import lightgbm as lgb
     from lightgbm import LGBMClassifier, early_stopping as lgb_early_stopping
     HAS_LIGHTGBM = True
 except ImportError:
@@ -49,7 +45,6 @@ except ImportError:
     lgb_early_stopping = None  # type: ignore
 
 try:
-    import catboost as cb
     from catboost import CatBoostClassifier
     HAS_CATBOOST = True
 except ImportError:
@@ -57,20 +52,21 @@ except ImportError:
     CatBoostClassifier = None  # type: ignore
 
 
-# Approximate ratio of majority (0) to minority (1) class in train (~550,617 / 9,351)
+# Tỷ lệ xấp xỉ giữa lớp đa số (0) và thiểu số (1) trong train (~550.617 / 9.351)
 DEFAULT_SCALE_POS_WEIGHT = 58.88
 
 
+# Mô hình tuyến tính cần scale biến số và one-hot biến phân loại.
 def make_linear_preprocessor(
     numeric_features: Sequence[str] | None = None,
     scale_numeric: bool = True,
     sparse_threshold: float = 0.3,
 ) -> ColumnTransformer:
-    """Build a preprocessor specifically designed for linear models (Logistic Regression).
+    """Tạo preprocessor cho mô hình tuyến tính (Logistic Regression).
 
-    - Numeric features: Median-imputed, StandardScaled (automatically includes engineered features).
-    - Categorical features: Mode-imputed, OneHotEncoded (handles unseen values safely).
-    - Binary features: Converted to float32 (0.0 / 1.0), mode-imputed.
+    - Biến số: điền trung vị, StandardScaler; gồm cả đặc trưng được tạo thêm.
+    - Biến phân loại: điền mode, OneHotEncoder; xử lý giá trị chưa gặp.
+    - Biến nhị phân: đổi sang float32 (0.0 / 1.0), điền mode.
     """
     num_selector = list(numeric_features) if numeric_features is not None else get_numeric_features
 
@@ -112,15 +108,16 @@ def make_linear_preprocessor(
     )
 
 
+# Mô hình cây xử lý ngưỡng nên không cần scale biến số.
 def make_tree_preprocessor(
     numeric_features: Sequence[str] | None = None,
 ) -> ColumnTransformer:
-    """Build a preprocessor specifically designed for tree-based models.
+    """Tạo preprocessor cho mô hình dựa trên cây.
 
-    - Numeric features: Median-imputed, no scaling (automatically includes engineered features).
-    - Categorical features: Mode-imputed, OrdinalEncoded (handles unseen values safely).
-    - Binary features: Converted to float32 (0.0 / 1.0), mode-imputed.
-    Outputs a dense 2D array suitable for Random Forest, XGBoost, LightGBM, and CatBoost.
+    - Biến số: điền trung vị, không scale; gồm cả đặc trưng được tạo thêm.
+    - Biến phân loại: điền mode, OrdinalEncoder; xử lý giá trị chưa gặp.
+    - Biến nhị phân: đổi sang float32 (0.0 / 1.0), điền mode.
+    Trả ma trận 2D dense cho Random Forest, XGBoost, LightGBM và CatBoost.
     """
     num_selector = list(numeric_features) if numeric_features is not None else get_numeric_features
 
@@ -166,11 +163,11 @@ def make_tree_preprocessor(
     )
 
 
+# Gói feature engineering, preprocessing và estimator trong một pipeline.
 class MLPipeline:
-    """Unified wrapper combining feature engineering, preprocessing, and an estimator.
+    """Wrapper kết hợp Feature Engineering, preprocessing và estimator.
 
-    Guarantees 100% no data leakage by fitting both MLFeatureEngineer and the preprocessor
-    ONLY on the training split.
+    Tránh Data Leakage bằng cách chỉ fit MLFeatureEngineer và preprocessor trên split train.
     """
 
     def __init__(
@@ -196,19 +193,19 @@ class MLPipeline:
         y_val: pd.Series | np.ndarray | None = None,
         early_stopping_rounds: int | None = None,
     ) -> MLPipeline:
-        """Fit feature engineer & preprocessor only on X_train, transform datasets, and fit estimator."""
-        # 1. Feature Engineering: strictly fit on X_train only
+        """Chỉ fit Feature Engineering và preprocessor trên X_train, transform dữ liệu rồi fit estimator."""
+        # 1. Feature Engineering chỉ fit trên X_train
         if self.feature_engineer is not None:
-            self.feature_engineer.fit(X_train)
-            X_train = self.feature_engineer.transform(X_train)
+            X_train = self.feature_engineer.fit_transform(X_train, y_train)
             if X_val is not None:
                 X_val = self.feature_engineer.transform(X_val)
 
-        # 2. Fit preprocessor strictly on X_train
+        # 2. Preprocessor chỉ fit trên X_train
         self.preprocessor.fit(X_train)
         X_train_trans = self.preprocessor.transform(X_train)
 
-        # 3. Fit estimator (with early stopping if GBDT and val set provided)
+        # 3. Fit estimator; dùng Early Stopping nếu GBDT có tập validation
+        # Early stopping chọn số cây theo validation; preprocessing vẫn chỉ fit trên train.
         if self.is_gbdt and X_val is not None and y_val is not None and early_stopping_rounds:
             X_val_trans = self.preprocessor.transform(X_val)
 
@@ -250,7 +247,7 @@ class MLPipeline:
         return self
 
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
-        """Transform input features and predict class probabilities [P(y=0), P(y=1)]."""
+        """Transform đặc trưng và dự đoán xác suất hai lớp [P(y=0), P(y=1)]."""
         feature_engineer = getattr(self, "feature_engineer", None)
         if feature_engineer is not None:
             X = feature_engineer.transform(X)
@@ -258,7 +255,7 @@ class MLPipeline:
         return self.estimator.predict_proba(X_trans)
 
     def predict_fraud_probability(self, X: pd.DataFrame) -> np.ndarray:
-        """Return 1D array of predicted probabilities for positive class (is_fraud=1)."""
+        """Trả mảng 1D xác suất dự đoán của lớp dương (is_fraud=1)."""
         proba = self.predict_proba(X)
         if hasattr(self.estimator, "classes_"):
             classes = list(self.estimator.classes_)
@@ -267,6 +264,7 @@ class MLPipeline:
         return proba[:, 1]
 
 
+# Chọn thuật toán và trọng số lớp theo cấu hình.
 def build_model(
     model_name: str,
     params: dict[str, Any] | None = None,
@@ -274,9 +272,9 @@ def build_model(
     use_feature_engineering: bool = True,
     random_seed: int = 42,
 ) -> MLPipeline:
-    """Factory creating an MLPipeline with appropriate feature engineer, preprocessor, and estimator.
+    """Tạo MLPipeline với Feature Engineering, preprocessor và estimator phù hợp.
 
-    Supported model names:
+    Các tên mô hình được hỗ trợ:
     - 'logistic_regression' (P0)
     - 'random_forest' (P0)
     - 'xgboost' (P0)
@@ -405,7 +403,7 @@ def build_model(
             "random_seed": random_seed,
             "verbose": 0,
         }
-        # Harmonize parameter synonyms: if user passes n_estimators, drop iterations
+        # Đồng bộ tham số: nếu có n_estimators thì bỏ iterations
         if "n_estimators" in user_params:
             default_params.pop("iterations", None)
         if handle_imbalance and "auto_class_weights" not in user_params:

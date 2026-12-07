@@ -37,6 +37,7 @@ Thumbs.db
 !/outputs/logs/.gitkeep
 /outputs/submissions/*
 !/outputs/submissions/.gitkeep
+/outputs/reproducibility/
 
 # Model checkpoints and serialized artifacts
 *.ckpt
@@ -80,3 +81,5 @@ temp/
 
 catboost_info/
 outputs/predictions/
+/.pytest_tmp_finalcv/
+/reproduced/

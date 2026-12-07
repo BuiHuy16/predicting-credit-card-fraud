@@ -1,0 +1,150 @@
+{
+  "task": "final_performance_optimization",
+  "date": "2026-11-30",
+  "validation": {
+    "split_id": "stratified-holdout-v1-seed42-val20-34abc885ee94",
+    "rows": 139992,
+    "fraud_count": 2338,
+    "baseline_probability_ensemble_roc_auc": 0.943525436750749
+  },
+  "feature_engineering": {
+    "frequency_encoding": [
+      "merchant_category",
+      "card_type",
+      "auth_method",
+      "channel",
+      "device_type"
+    ],
+    "numerical_transforms": [
+      "log_amount_usd",
+      "log_account_balance_usd",
+      "log_distance_from_home_km",
+      "log_hours_since_last_txn",
+      "log_txn_count_last_24h",
+      "log_velocity_score"
+    ],
+    "interactions": [
+      "amount_x_merchant_risk",
+      "velocity_x_foreign_transaction",
+      "distance_x_ip_country_mismatch"
+    ],
+    "target_encoding": {
+      "columns": [
+        "merchant_category",
+        "card_type",
+        "auth_method",
+        "channel",
+        "device_type"
+      ],
+      "method": "smoothed out-of-fold encoding for training rows; mappings fit only on training partition for validation/test",
+      "folds": 5,
+      "smoothing": 20.0,
+      "random_state": 42
+    }
+  },
+  "retrained_models": [
+    {
+      "run_id": "20261130_191040_xgboost_seed42",
+      "roc_auc": 0.943388,
+      "pr_auc": 0.492438,
+      "feature_engineering_enabled": true
+    },
+    {
+      "run_id": "20261130_191111_lightgbm_seed42",
+      "roc_auc": 0.94306,
+      "pr_auc": 0.48855,
+      "feature_engineering_enabled": true
+    }
+  ],
+  "ensemble_search": {
+    "method": "weighted rank average using normalized average ranks (rank - 1) / (n - 1)",
+    "grid_step": 0.05,
+    "positive_weight_required_for_each_component": true,
+    "combinations_tested_per_search": 969,
+    "candidates": {
+      "existing_models_rank": {
+        "roc_auc": 0.9436591263527132,
+        "pr_auc": 0.4947943511681537,
+        "weights": {
+          "xgboost": 0.3,
+          "catboost": 0.3,
+          "lightgbm": 0.3,
+          "mlp": 0.1
+        }
+      },
+      "enhanced_models_rank": {
+        "roc_auc": 0.9440095947038112,
+        "pr_auc": 0.49616033363874096,
+        "weights": {
+          "xgboost": 0.3,
+          "catboost": 0.3,
+          "lightgbm": 0.35,
+          "mlp": 0.05
+        }
+      },
+      "enhanced_models_probability": {
+        "roc_auc": 0.9438088987274139,
+        "pr_auc": 0.49564370092357923,
+        "weights": {
+          "xgboost": 0.45,
+          "catboost": 0.2,
+          "lightgbm": 0.3,
+          "mlp": 0.05
+        }
+      }
+    },
+    "selected": "enhanced_models_rank",
+    "selection_metric": "validation ROC-AUC"
+  },
+  "selected_ensemble": {
+    "method": "weighted rank average",
+    "components": [
+      {
+        "model": "XGBoost",
+        "run_id": "20261130_191040_xgboost_seed42",
+        "weight": 0.3
+      },
+      {
+        "model": "CatBoost",
+        "run_id": "20261130_184059_catboost_seed42",
+        "weight": 0.3
+      },
+      {
+        "model": "LightGBM",
+        "run_id": "20261130_191111_lightgbm_seed42",
+        "weight": 0.35
+      },
+      {
+        "model": "MLP",
+        "run_id": "dl_mlp_seed42_tune_lr0005_v2",
+        "weight": 0.05
+      }
+    ],
+    "validation_roc_auc": 0.9440095947038112,
+    "validation_pr_auc": 0.49616033363874096
+  },
+  "external_dataset_review": {
+    "url": "https://www.kaggle.com/datasets/uditjain13/credit-card-fraud-detection-2026",
+    "dataset_page_license": "CC0: Public Domain",
+    "dataset_page_description": "Synthetic 20,000-transaction practice dataset",
+    "competition_rule": "External data is allowed if public/equally accessible at no cost or it meets the rules' reasonableness criteria.",
+    "course_policy": "Not present in the repository; cannot verify permission for the class assignment.",
+    "used": false,
+    "reason": "Not added without confirmation that course requirements permit it."
+  },
+  "final_submission": {
+    "path": "outputs\\submissions\\final_submission_optimized.csv",
+    "rows": 299984,
+    "columns": [
+      "id",
+      "is_fraud"
+    ],
+    "probability_range": [
+      0.000009943423028876678,
+      0.993769560360702
+    ],
+    "sha256": "03af10a642a7e234db01c0497bf4d260e5a4dd3bea58e3a69807f6669dd723ce",
+    "created_only_if_validation_roc_auc_exceeded": 0.943525
+  },
+  "kaggle_upload": "not performed"
+}

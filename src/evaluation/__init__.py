@@ -1,4 +1,4 @@
-"""Model evaluation package."""
+"""Package đánh giá mô hình."""
 
 from .metrics import compute_metrics
 

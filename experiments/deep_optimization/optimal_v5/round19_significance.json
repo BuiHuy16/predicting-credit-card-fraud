@@ -1,0 +1,22 @@
+{
+  "round": 19,
+  "comparison": "stack minus frozen V4 rank ensemble",
+  "oof": {
+    "point_delta": 0.00031892669351352154,
+    "ci95_percentile": [
+      0.0001876526454127253,
+      0.0004671790652594597
+    ],
+    "fraction_positive": 1.0,
+    "replicates": 120
+  },
+  "holdout": {
+    "point_delta": 7.867384190340942e-05,
+    "ci95_percentile": [
+      -0.00013411039205268594,
+      0.00036915463142291033
+    ],
+    "fraction_positive": 0.725,
+    "replicates": 120
+  }
+}

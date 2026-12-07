@@ -1,12 +1,28 @@
 # Predicting Credit Card Fraud
 
-Dự án bài tập lớn môn Học máy nhằm xây dựng, đánh giá và so sánh các mô hình
-Machine Learning/Deep Learning cho bài toán phân loại giao dịch thẻ tín dụng.
-Đầu ra của mô hình là xác suất `is_fraud`; kết quả dự đoán cuối cùng được đóng
-gói thành `submission.csv` theo định dạng của Kaggle Playground Series S6E11.
+Dự án bài tập lớn môn Học máy xây dựng, đánh giá và so sánh các mô hình Machine
+Learning/Deep Learning cho bài toán dự đoán xác suất `is_fraud` trên Kaggle
+Playground Series S6E11.
 
-Đây mới là giai đoạn khởi tạo cấu trúc repository. Repository **chưa** chứa mã
-EDA, preprocessing, huấn luyện, mô hình, kết quả thực nghiệm hoặc kết quả giả.
+Repository hiện có data audit, notebook EDA, validation protocol, ML/DL training
+và inference pipelines, tests và experiment metadata. So sánh thực tế và quyết
+định model cuối gần nhất được ghi tại
+[`experiments/comparison/summary.md`](experiments/comparison/summary.md);
+baseline tích hợp ML/DL được ghi tại
+[`docs/03_MODEL_COMPARISON.md`](docs/03_MODEL_COMPARISON.md). Model checkpoints,
+serialized ML pipelines và submissions là generated artifacts bị `.gitignore`
+loại khỏi Git; cần có các artifact tương ứng trong workspace để chạy inference.
+
+## Tái tạo submission Optimal V6/V7 từ artifact đã lưu
+
+Từ thư mục gốc, dùng entry point chỉ đọc prediction NPZ và manifest; chọn thư mục đầu ra mới, tách khỏi `outputs/submissions/`:
+
+```powershell
+python -m scripts.rebuild_final_submissions --version v6 --output-dir outputs/rebuilt_fin03
+python -m scripts.rebuild_final_submissions --version v7 --output-dir outputs/rebuilt_fin03
+```
+
+Lệnh kiểm tra checksum dependency và CSV dựng lại trước khi ghi, không train hoặc thay submission gốc. [Bản đồ source và dependency chain](docs/06_SOURCE_STRUCTURE.md) phân biệt pipeline chính với script thực nghiệm.
 
 ## Dữ liệu
 
@@ -21,7 +37,7 @@ Các tệp dữ liệu hiện có được giữ nguyên tại:
 
 ```text
 .
-├── configs/                  # Cấu hình chạy, không lưu bí mật
+├── configs/                  # Cấu hình ML và các run DL
 ├── datasets/
 │   ├── raw/                  # Các CSV gốc, chỉ đọc
 │   │   ├── train.csv
@@ -30,9 +46,9 @@ Các tệp dữ liệu hiện có được giữ nguyên tại:
 │   └── processed/            # Dữ liệu sinh ra sau nếu thực sự cần
 ├── docs/                     # Tài liệu dự án
 ├── experiments/
-│   ├── ml/                    # Metadata/kết quả thực nghiệm ML
-│   ├── dl/                    # Metadata/kết quả thực nghiệm DL
-│   └── comparison/            # Kết quả so sánh ML/DL
+│   ├── ml/                    # Kết quả, manifests ML
+│   ├── dl/                    # Config, metrics và validation predictions DL
+│   └── comparison/            # Bảng so sánh và quyết định INT-02
 ├── notebooks/                # Notebook khảo sát và thử nghiệm có kiểm soát
 ├── outputs/
 │   ├── models/               # Model và checkpoint sinh tự động
@@ -41,11 +57,11 @@ Các tệp dữ liệu hiện có được giữ nguyên tại:
 │   └── submissions/          # Các submission.csv sinh tự động
 ├── src/
 │   ├── __init__.py
-│   ├── data/                 # Đọc dữ liệu và preprocessing (sẽ triển khai sau)
-│   ├── models/               # Định nghĩa mô hình ML/DL (sẽ triển khai sau)
-│   ├── training/             # Quy trình huấn luyện (sẽ triển khai sau)
-│   ├── evaluation/           # Metric và đánh giá (sẽ triển khai sau)
-│   └── prediction/           # Suy luận và tạo submission (sẽ triển khai sau)
+│   ├── data/                 # Đọc dữ liệu, split và preprocessing
+│   ├── models/               # ML feature engineering và MLP
+│   ├── training/             # ML/DL training workflows
+│   ├── evaluation/           # Validation metrics
+│   └── prediction/           # ML/DL inference, ensemble và submission checks
 ├── tests/                    # Kiểm thử tự động
 ├── .gitignore                # Quy tắc loại trừ tệp cục bộ/sinh tự động
 ├── README.md                 # Tổng quan và hướng dẫn sử dụng dự án
@@ -73,20 +89,26 @@ source .venv/bin/activate
 Lệnh cài đặt chỉ là hướng dẫn; giai đoạn khởi tạo này không tự động cài bất kỳ
 thư viện nào.
 
-## Quy trình tổng quát
+## Quy trình và kiểm thử
 
-1. **EDA** — kiểm tra schema, chất lượng dữ liệu, phân phối biến và mức mất cân
-   bằng của nhãn mà không làm thay đổi dữ liệu gốc.
-2. **Preprocessing** — xây dựng quy trình biến đổi có thể tái lập, fit chỉ trên
-   tập huấn luyện và tránh rò rỉ dữ liệu.
-3. **Training** — huấn luyện các mô hình ML/DL theo cấu hình và seed được ghi
-   nhận.
-4. **Evaluation** — đánh giá trên chiến lược validation phù hợp bằng metric của
-   cuộc thi và các metric bổ trợ đã được nhóm thống nhất.
-5. **Prediction** — dự đoán xác suất `is_fraud` trên tập test bằng mô hình đã
-   chọn.
-6. **Submission** — kiểm tra schema, thứ tự dòng và lưu tệp tại
-   `outputs/submissions/submission.csv`.
+1. Dùng `docs/02_VALIDATION_PROTOCOL.md` và artifact validation IDs làm nguồn sự thật
+   cho split, feature contract và metric.
+2. Chạy ML theo config bằng `python -m src.training.train_ml --model all`.
+   Mỗi lần chạy sinh run IDs mới, model artifacts, validation/test predictions và
+   manifests; không tái sử dụng tên run cũ.
+3. Với submission DL, chỉ dùng checkpoint, preprocessor và config cùng một `run_id`;
+   inference CLI hỗ trợ `--checkpoint`, `--preprocessor`, `--config` và `--output`.
+4. Chạy tests. Nếu môi trường Windows không cho pytest quét temp mặc định, dùng
+   thư mục tạm bị ignore trong workspace:
+
+   ```powershell
+   New-Item -ItemType Directory -Force tmp\pytest | Out-Null
+   python -m pytest -q --basetemp tmp\pytest
+   ```
+5. Đối chiếu validation predictions theo ID, label và `split_id`; xem
+   [`docs/03_MODEL_COMPARISON.md`](docs/03_MODEL_COMPARISON.md) trước khi chọn model.
+6. Inference chỉ tạo CSV riêng tại đường dẫn `--output`; kiểm tra lại với
+   `sample_submission.csv`. Không upload Kaggle tự động.
 
 ## Nguyên tắc làm việc
 

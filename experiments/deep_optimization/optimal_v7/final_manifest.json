@@ -1,0 +1,177 @@
+{
+  "experiment": "optimal_v7_round27",
+  "baseline_v6_public_roc_auc_user_reported": 0.95017,
+  "selection": "V4 EBM configuration previously selected by old-protocol OOF and holdout; no new hyperparameter selected",
+  "full_data_ebm_refit": true,
+  "partial_refit": true,
+  "reused": "V6 full-data XGBoost folds and frozen prior ML/DL test predictions",
+  "ebm_fold_seconds": [
+    107.14356759999646,
+    96.83907819999149,
+    88.62401209998643,
+    100.6999775999866,
+    94.6042133999872
+  ],
+  "ebm_total_seconds": 487.9108488999482,
+  "weights": {
+    "v4_v2_rank": 0.8,
+    "v4_ebm_rank": 0.2,
+    "v2_numeric": 0.4,
+    "v2_combined": 0.4,
+    "v2_round6": 0.2,
+    "round6_digit6": 0.5,
+    "round6_digit3": 0.3,
+    "round6_prior": 0.2,
+    "prior_ml_dl": [
+      0.3,
+      0.3,
+      0.35,
+      0.05
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_numeric_extended_xgb_d3_fold0.npz",
+      "sha256": "0b5c68a973d71929ff4324fd8bc8d8dd4f7fbe9fa8e46fe1f3ffc42977540469"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_numeric_extended_xgb_d3_fold1.npz",
+      "sha256": "7d24f7d75928dc497c5099fc3252415284236a9c55e4d6e29a43de04ad841291"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_numeric_extended_xgb_d3_fold2.npz",
+      "sha256": "ab6a74d60c8c83b30bf8339516d8c4eeb611988991b13ed770dcd2e88dfbeeb7"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_numeric_extended_xgb_d3_fold3.npz",
+      "sha256": "66e9aae8507c92d58f5350f08683541ef9e1146bff3fada6448993a3ab5c4470"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_numeric_extended_xgb_d3_fold4.npz",
+      "sha256": "9b8c5e010588ccc224befe5b043407f9782483e1542793b140c5e17596d4ff80"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_combined_xgb_d2_fold0.npz",
+      "sha256": "566c917528427991079886e466bc36da85ff4f56df159f81d4d0d0ee71b2abec"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_combined_xgb_d2_fold1.npz",
+      "sha256": "400d6df2269177f4254fef72878127022a14849cc44fd92138c4c47212a3e9b4"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_combined_xgb_d2_fold2.npz",
+      "sha256": "2eced91dd5bd9484af031f3716dc0d4b8111dec528b4d1a72cb0ea6665b2aace"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_combined_xgb_d2_fold3.npz",
+      "sha256": "9062dedf8231b29f5e6d6aba361c243102d98b821fe65c67d5a678845525609a"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_combined_xgb_d2_fold4.npz",
+      "sha256": "b52f427a9ed72bcb7409c125a7613dff04369307bb34a767fc9f74fcdd670252"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit6_xgb_d3_fold0.npz",
+      "sha256": "8680320a63bbbce156eec2eee342be5975cdcd2397366f1147418aeb2a4a67b8"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit6_xgb_d3_fold1.npz",
+      "sha256": "55344a2f2466f3b1e3cdb145147157a93f3a365e85e39e99926f05f88ef716c9"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit6_xgb_d3_fold2.npz",
+      "sha256": "3688380a087aa5697c1cb620fadb4d520e0cce6cc4542c39f08134c1b43768d0"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit6_xgb_d3_fold3.npz",
+      "sha256": "efd125ef844cccccbe30f4d8f80f5f3dcb8ab1628d3903b7201196c3191e833c"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit6_xgb_d3_fold4.npz",
+      "sha256": "e0a490d7ae86f354af4cb1750656cc77babfd0ee3f648c5daefeb96a95aefb6e"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit3_xgb_d3_fold0.npz",
+      "sha256": "d0672dc9ebef48f5a64cca9916ff0a19918daf5c68a01e5633f9cf0f77ec60ac"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit3_xgb_d3_fold1.npz",
+      "sha256": "346d078bfe9e819339bea9b667d097195b149a9692fa42671da9e0f4504f8a60"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit3_xgb_d3_fold2.npz",
+      "sha256": "079817bc97d90efd8777af2690db575c9af8e251e431ec1edeb683b487755b62"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit3_xgb_d3_fold3.npz",
+      "sha256": "d534aeffee5780b0a920dd5c166d35c7b3e6be0596d2c50c78328648d8a3c8fc"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v6/round26_digit3_xgb_d3_fold4.npz",
+      "sha256": "60c6006854df28927b849cf3eec101d23d9b90c1b1e6705536998035c3cb088b"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold0.npz",
+      "sha256": "88f2d2e88f839119548aa8946bc2e844973981b3cc0d3167b74fba3b48efa922"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold0.joblib",
+      "sha256": "b9efaae9d6370f88ce2a6bff493309a9db146305a336ed9d9dd76b61475720f8"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold1.npz",
+      "sha256": "ff27a3c7fea0964beca0b65187d6f94e951ee56abc1d961df41e01a26f46137b"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold1.joblib",
+      "sha256": "ab2330954a2d144edef937270460671432f2dc8df09e627ffd1683d869ef995c"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold2.npz",
+      "sha256": "a820d94bb4f86ca975d50101e56722e8f7f2dbdf4a911556c37fa08c1e53142e"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold2.joblib",
+      "sha256": "cef396f38bdd9c031ae3681f99db45ac9826fbb51cfe245a54d92137afe7d942"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold3.npz",
+      "sha256": "caf1bc66d69295ffd408edbfade5eacc58875ff537533c727e815e57e627a0fb"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold3.joblib",
+      "sha256": "f1d5588a0a39445c2f0399a9a1e2691b24033b524d91d0e8939f1260ffb74e07"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold4.npz",
+      "sha256": "7638ed875ff2e3145c1eaabb3199310e40b42ea4a0e3447d9d21ecabbe7277a8"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v7/ebm_fold4.joblib",
+      "sha256": "4131754a0ed8ea278a1c3b38feba33327052933a530824eb202074fce1d24245"
+    },
+    {
+      "path": "experiments/comparison/final_cv_ensemble_seed42/aggregate_predictions.npz",
+      "sha256": "b28b84f4b6e8419d5c8627e3f64280e0f0e26cdb585d5c68431d76b4d18c011a"
+    }
+  ],
+  "submission": {
+    "path": "outputs/submissions/final_submission_optimal_v7.csv",
+    "rows": 299984,
+    "columns": [
+      "id",
+      "is_fraud"
+    ],
+    "id_order_matches": true,
+    "minimum": 6.000320017067577e-06,
+    "maximum": 1.0,
+    "sha256": "2213137e2765ed9cc11b18125e2c41cdadaf4fcf7e240db86f57161f19f1f79e"
+  },
+  "evaluation": "No V7 ROC-AUC/PR-AUC estimate from former holdout because it is included in full-data training",
+  "external_data": false,
+  "kaggle_uploaded": false,
+  "metrics_path": "experiments/deep_optimization/optimal_v7/metrics.json",
+  "metrics_sha256": "65b41ccc52e76a66b362ce766e8b44310e79023d9f1e6880a0c1063d856cd896",
+  "config_sha256": "636d7b36e0e8573b235687a790b031a3d9a03faf824aa529387fd9844a3e341d",
+  "research_log_sha256": "d569158b99b4bb0ecaa183ed72a4570d2ec55c73ada9994f421304fa098f8b2b"
+}

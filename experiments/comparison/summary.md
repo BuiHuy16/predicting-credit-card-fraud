@@ -1,5 +1,33 @@
 # ML vs DL & Ensemble Model Comparison (Seed 42 Validation Split)
 
+## Current final optimization — 30/11/2026
+
+The current candidate uses enhanced-feature XGBoost and LightGBM runs, the
+existing CatBoost run, and the existing MLP. For each rank-averaging candidate,
+predictions were converted to normalized average ranks `(rank - 1) / (n - 1)`.
+A 0.05-step simplex grid tested 969 positive-weight combinations per search.
+
+| Candidate | ROC-AUC | PR-AUC | Weights (XGBoost/CatBoost/LightGBM/MLP) |
+|---|---:|---:|---|
+| Existing models, weighted rank average | 0.943659 | 0.494794 | 0.30/0.30/0.30/0.10 |
+| Enhanced XGBoost/LightGBM, weighted probability average | 0.943809 | 0.495644 | 0.45/0.20/0.30/0.05 |
+| **Enhanced XGBoost/LightGBM, weighted rank average (selected)** | **0.944010** | **0.496160** | **0.30/0.30/0.35/0.05** |
+
+Enhanced individual runs: XGBoost `20261130_191040_xgboost_seed42`
+(ROC-AUC 0.943388, PR-AUC 0.492438) and LightGBM
+`20261130_191111_lightgbm_seed42` (ROC-AUC 0.943060, PR-AUC 0.488550).
+The selected validation ROC-AUC exceeds the supplied probability-ensemble
+baseline (0.943525). The test submission uses rank averaging with the same
+weights and is saved at
+`outputs/submissions/final_submission_optimized.csv`.
+
+The extra Kaggle dataset is listed as CC0 and synthetic; competition rules
+permit qualifying public external data. Course-specific permission was not
+available in the repository, so the dataset was not used. No Public Leaderboard
+score was used for model selection.
+
+> **Historical snapshot:** these ensemble figures were computed using older ML prediction files that are not present in the current workspace. For the verified 30/11/2026 reruns, checked validation IDs/labels and final candidate selection, see [`docs/03_MODEL_COMPARISON.md`](../../docs/03_MODEL_COMPARISON.md) and `ensemble_model_comparison.csv`. Do not treat this snapshot as a reproducible current result.
+
 - **Validation Split:** `stratified-holdout-v1-seed42-val20-34abc885ee94` (139,992 rows, 2,338 fraud positives)
 - **Primary Metric:** ROC-AUC | **Secondary Metric:** PR-AUC
 - **Ensemble Method:** Percentile Rank Averaging (`[0, 1]`) with non-negative simplex weight optimization (`sum(w) = 1`)

@@ -1,0 +1,67 @@
+{
+  "round": 24,
+  "screen_folds": 3,
+  "screen_seed": 2026,
+  "baseline_oof": {
+    "roc_auc": 0.9499755315469185,
+    "pr_auc": 0.5269924259817793
+  },
+  "candidate_oof": {
+    "roc_auc": 0.94792430818153,
+    "pr_auc": 0.5139651011111742
+  },
+  "blend_10pct_oof": {
+    "roc_auc": 0.950076883224368,
+    "pr_auc": 0.5273713811961191
+  },
+  "delta_roc_auc": 0.00010135167744951268,
+  "positive_folds": 3,
+  "folds": [
+    {
+      "fold": 0,
+      "baseline": {
+        "roc_auc": 0.9492019874465335,
+        "pr_auc": 0.5272890279055923
+      },
+      "candidate": {
+        "roc_auc": 0.9465182713403094,
+        "pr_auc": 0.5153248795823293
+      },
+      "blend": {
+        "roc_auc": 0.9492469750397061,
+        "pr_auc": 0.5276748559888836
+      }
+    },
+    {
+      "fold": 1,
+      "baseline": {
+        "roc_auc": 0.9495193381477451,
+        "pr_auc": 0.5272969560147599
+      },
+      "candidate": {
+        "roc_auc": 0.9480329253107034,
+        "pr_auc": 0.5122578463431662
+      },
+      "blend": {
+        "roc_auc": 0.949659688181495,
+        "pr_auc": 0.527392695243376
+      }
+    },
+    {
+      "fold": 2,
+      "baseline": {
+        "roc_auc": 0.9511957137495085,
+        "pr_auc": 0.5266255228788145
+      },
+      "candidate": {
+        "roc_auc": 0.949213314314613,
+        "pr_auc": 0.5148359433633518
+      },
+      "blend": {
+        "roc_auc": 0.9513197857803278,
+        "pr_auc": 0.5273505214004903
+      }
+    }
+  ],
+  "caveat": "V4 OOF uses seed42 5 folds; new model screen uses seed2026 3 folds. Each row is OOF in both, but train sizes differ."
+}

@@ -1,0 +1,47 @@
+{
+  "name": "digit_te_six_columns",
+  "columns": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "distance_from_home_km",
+    "account_balance_usd",
+    "velocity_score",
+    "merchant_risk_score"
+  ],
+  "params": {
+    "n_estimators": 1300,
+    "max_depth": 3,
+    "learning_rate": 0.044,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "scale_pos_weight": 2.3,
+    "eval_metric": "auc",
+    "n_jobs": 4,
+    "random_state": 42,
+    "tree_method": "hist"
+  },
+  "oof": {
+    "roc_auc": 0.9484528260222873,
+    "pr_auc": 0.5198858562022176
+  },
+  "folds": [
+    {
+      "roc_auc": 0.9478695151369635,
+      "pr_auc": 0.52248564104179
+    },
+    {
+      "roc_auc": 0.9467010936334097,
+      "pr_auc": 0.5147479144390935
+    },
+    {
+      "roc_auc": 0.9508856354919146,
+      "pr_auc": 0.5226794510574246
+    }
+  ],
+  "blend_50": {
+    "roc_auc": 0.9485475460826146,
+    "pr_auc": 0.5209768649752302
+  },
+  "seconds": 74.12480419999338,
+  "artifact": "experiments\\deep_optimization\\optimal_v1\\round6_digit_te_six_columns_oof.npz"
+}

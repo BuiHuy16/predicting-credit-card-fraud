@@ -4,8 +4,9 @@ import torch
 from torch import nn
 
 
+# MLP dùng Linear, ReLU và Dropout; đầu ra là logit cho loss nhị phân.
 class FraudMLP(nn.Module):
-    """Small tabular MLP that returns one logit per row."""
+    """MLP nhỏ cho dữ liệu bảng, trả một logit cho mỗi hàng."""
 
     def __init__(
         self,

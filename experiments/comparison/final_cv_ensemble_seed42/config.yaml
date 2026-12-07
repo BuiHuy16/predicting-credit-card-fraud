@@ -1,0 +1,58 @@
+run: final_cv_ensemble_seed42
+outer_validation:
+  split_id: stratified-holdout-v1-seed42-val20-34abc885ee94
+  rows: 139992
+  use: compare candidates and prior baselines on the same holdout
+cross_validation:
+  training_rows: 559968
+  strategy: StratifiedKFold
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+  shared_folds: fold_assignments.csv
+  target_encoding: MLFeatureEngineer inner five folds, fit only on outer training fold
+models:
+  xgboost:
+    source: configs/ml.yaml
+    n_estimators: 508
+    learning_rate: 0.03
+    max_depth: 6
+    subsample: 0.8
+    colsample_bytree: 0.8
+  catboost:
+    source: configs/ml.yaml
+    iterations: 999
+    learning_rate: 0.03
+    depth: 6
+  lightgbm:
+    source: configs/ml.yaml
+    n_estimators: 432
+    learning_rate: 0.03
+    num_leaves: 63
+    subsample: 0.8
+    colsample_bytree: 0.8
+  mlp:
+    source: experiments/dl/dl_mlp_seed42_tune_lr0005_v2/config.yaml
+    hidden_dims: [128, 64]
+    dropout: 0.2
+    epochs: 11
+    batch_size: 4096
+    learning_rate: 0.0005
+    weight_decay: 0.0
+    class_weighting: false
+blends:
+  weights:
+    xgboost: 0.30
+    catboost: 0.30
+    lightgbm: 0.35
+    mlp: 0.05
+  probability_average: weighted average of five-fold mean probabilities
+  rank_average: weighted average of percentile ranks of five-fold mean probabilities
+  logistic_stack:
+    C: 1.0
+    max_iter: 1000
+    evaluation: five-fold cross-fit on OOF features
+selection:
+  metric: holdout ROC-AUC
+  rule: use logistic stack only if it beats the best fold average
+  chosen: rank_average

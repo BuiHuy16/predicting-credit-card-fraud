@@ -1,4 +1,4 @@
-"""Machine Learning and Deep Learning model package."""
+"""Package mô hình Machine Learning và Deep Learning."""
 
 from .ml import MLPipeline, build_model, make_tree_preprocessor
 

@@ -1,0 +1,241 @@
+{
+  "experiment": "optimal_v5",
+  "created_at_local": "2026-12-01T00:55:33.289341+07:00",
+  "branch": "feature/optimal_v2",
+  "external_data_used": false,
+  "kaggle_uploaded": false,
+  "baseline_v4_submission": {
+    "path": "outputs/submissions/final_submission_optimal_v4.csv",
+    "sha256": "29d4eed3aeffee71dfff1ff57a4f1d12153898e4794828f226e844c68649c3dc"
+  },
+  "split_id": "stratified-holdout-v1-seed42-val20-34abc885ee94",
+  "screen_seed": 2026,
+  "confirmation_folds": 5,
+  "confirmation_seed": 42,
+  "selected_candidate": "round19_crossfit_stack",
+  "submission_created": true,
+  "submission_path": "outputs/submissions/final_submission_optimal_v5.csv",
+  "reason": "User-requested export of frozen Round 19 stack despite inconclusive holdout improvement.",
+  "artifacts": [
+    {
+      "path": "experiments/deep_optimization/optimal_v5/.gitignore",
+      "bytes": 20,
+      "sha256": "9437ccd57eb5586e793eefd3927f01faae62554d083249902f36caa1721d53b6"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/config.yaml",
+      "bytes": 3066,
+      "sha256": "88c6d2c56aded6a06429780d63d7d7d9fa6c2d13ebd6597c2a87af7634ad85b8"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/metrics.json",
+      "bytes": 10107,
+      "sha256": "c31e318b97448e0af34ee6152cd330e17353e99d8c3408fc50af0dbcaaf42f29"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/research_and_log.md",
+      "bytes": 9000,
+      "sha256": "887141eb326e949afba5e4fea0d4d8ee037f1557d381ee3d4801122619c1aefc"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round18_realmlp_3fold_seed2026_fold0.npz",
+      "bytes": 1194045,
+      "sha256": "2266e1dbdff54fe0b97d8fe9826275d341604eb89446249c29932aba9a7f9211"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round18_screen_metrics.json",
+      "bytes": 525,
+      "sha256": "66eaf0f92f557231c40cf562a690e371efae1509e6a2b2c713c58d7247081a62"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round19_significance.json",
+      "bytes": 501,
+      "sha256": "8ad6199fbe470808183d7c1b1ba692d1ea03ca6e683ba7f186ab3a03e46fef2b"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round19_stack_metrics.json",
+      "bytes": 2237,
+      "sha256": "550fc663dc3320d89d6fc8d0806e7db15d8c8ab5a1e904a84b084d4bf87cb338"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round19_stack_predictions.npz",
+      "bytes": 9130347,
+      "sha256": "cbf1050605398b144cce5c70ae1ee3f330cf308b2f44b3eb42599175e7bdd872"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round20_meta_stability.json",
+      "bytes": 604,
+      "sha256": "42431e4da64267472d13fc6644d95bfcf028d70bf01a3380206b5175d578c3e9"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round21_residual_audit.json",
+      "bytes": 23917,
+      "sha256": "d4af04346d792ad1b61055235173c2ec52cdb02168c6512737e34269254b424d"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round23_linear_tree_fold0.joblib",
+      "bytes": 139326,
+      "sha256": "78bd830629f01331c2b7517f5574bbffe5076f860aa241ce301ab0edd825da13"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round23_linear_tree_fold0.npz",
+      "bytes": 1984261,
+      "sha256": "e627121f5270046a74bae738f768ee456277e16a4b6ed9ccf721c4495bbae6b6"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round23_linear_tree_screen_metrics.json",
+      "bytes": 562,
+      "sha256": "2122be3953a3982ea8eebdf56b95688e6a209caacaba8ce6a281d61b7d122be2"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_aggregate.json",
+      "bytes": 1645,
+      "sha256": "079fbed03ba47d724dffcad74c7b5d2a44980847aa082adffd2a05e1ccbb5ddc"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_fold0.joblib",
+      "bytes": 148475,
+      "sha256": "2ae89346ec83f9e1e65b8a750d862f708eeeab2299bc5f5f07c12a505f7c1572"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_fold0.npz",
+      "bytes": 1984089,
+      "sha256": "e5c131daa451eb7c845a4468708d3ed248fd8461b2ec2bc82e08983ccd3f3c4b"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_fold1.joblib",
+      "bytes": 148569,
+      "sha256": "6e149df6219473084ab6e82067548782652ad9f4371e5eb049e669ae832148f2"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_fold1.npz",
+      "bytes": 1984064,
+      "sha256": "aa95948f9aad567ebfff5de47526e9b26add8c06aa040c12b4a3d3c13967a766"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_fold1_metrics.json",
+      "bytes": 619,
+      "sha256": "51634361db681e3463cc245815e01acc6a40ff6d1442107c21ce0aae1a78d6fa"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_fold2.joblib",
+      "bytes": 148384,
+      "sha256": "f9ceb1cf517a735cc694740e981444ddef5cb20f1a19339b1f06aeb08ab3d486"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_fold2.npz",
+      "bytes": 1984260,
+      "sha256": "c82c0188d4b41a86e1c42df3aed9309a82d131419c293009575b76bbd57d4040"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_fold2_metrics.json",
+      "bytes": 619,
+      "sha256": "f7a6e71ddb74547df3e635895fdfc9c2b20175a98c621d85b6beb0eb55ecb831"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round24_linear_tree_screen_metrics.json",
+      "bytes": 606,
+      "sha256": "888b08e3760db142afa251b159f833240e4b2e9c6e3efc1073e4cbd77c7c10ad"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_blend_stack.npz",
+      "bytes": 8828541,
+      "sha256": "ac43281452ec0916fffc6a44d7dc2d2742e6242de7814725bff664a42ece66ee"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_blend_v4.npz",
+      "bytes": 8839304,
+      "sha256": "1e0add6ae7f1aaac2acbe96ff25b9860719f3f705ca1c1df3088dbb08f786d0b"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_confirmation_metrics.json",
+      "bytes": 3471,
+      "sha256": "f35c58b3522bec08fc2ab083785be48824a14989d17bf630a64fbc869de09db4"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold0.joblib",
+      "bytes": 183649,
+      "sha256": "14bd92774cc46b5592d8629055a799182949a8b41a3389968260b83408c40baf"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold0.npz",
+      "bytes": 5193099,
+      "sha256": "98f2fe14f51c006e936045990feced757676a64e8eb76e54a489d18ed3ad8b67"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold1.joblib",
+      "bytes": 183202,
+      "sha256": "5abbc431b89031be8ff507c18f32ee86d99a67fdc8de5c78c1a2b39f42865673"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold1.npz",
+      "bytes": 5192603,
+      "sha256": "35f9ac0003f1b6436fb197f4393f11363e09edeb7e44935a58912b3ae551af20"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold2.joblib",
+      "bytes": 184105,
+      "sha256": "598ea76bf0a7f01191ca19f7f33d0227ef9676df614f47c242dfd3d401b2d983"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold2.npz",
+      "bytes": 5192543,
+      "sha256": "5074c61bd03e33bf43f4d5a95fd118dd7cdf5c9ca50258f0630c56d3b50781bf"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold3.joblib",
+      "bytes": 184374,
+      "sha256": "2eb1660da26148dc19c10b17f22e7402300821c261f503a0f2f11e9789f48aa6"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold3.npz",
+      "bytes": 5192495,
+      "sha256": "290c01fce37916491706325affdeba0be740d883c8290c930694e864dcc8e0d0"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold4.joblib",
+      "bytes": 184551,
+      "sha256": "8d478d65660454e75f5a4f872abc9fd8cb9abf2fc3160d25e1d81af3ee8ccc4f"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_fold4.npz",
+      "bytes": 5192326,
+      "sha256": "50b67b89d81a8c2e5a556444ec555ae97fb3081f334e27e15fa867f87d28e41b"
+    },
+    {
+      "path": "experiments/deep_optimization/optimal_v5/round25_linear_tree_predictions.npz",
+      "bytes": 9102945,
+      "sha256": "ed709b76b48c616774c15dbf8d913e4bb8996f66efa41c30608461f2c758b33c"
+    },
+    {
+      "path": "src/training/export_optimal_v5.py",
+      "bytes": 6078,
+      "sha256": "a239c1676b07032c11c517ac2436ee4595bba6b1a91bf25444b9bf3e2a1b36c3"
+    }
+  ],
+  "submission": {
+    "path": "outputs/submissions/final_submission_optimal_v5.csv",
+    "rows": 299984,
+    "schema": [
+      "id",
+      "is_fraud"
+    ],
+    "ids_match_sample_order": true,
+    "prediction_min": 7.898062352362939e-07,
+    "prediction_max": 0.9995360826744758,
+    "finite": true,
+    "sha256": "cc13111a589f1cda047c4492e04845c87387f0c2a2565cd1f9568916fdea07e4",
+    "source_predictions": "experiments/deep_optimization/optimal_v5/round19_stack_predictions.npz"
+  },
+  "selection_context": {
+    "exported_at_user_request": true,
+    "original_evidence_gate_passed": false,
+    "holdout_gain_statistically_established": false,
+    "holdout_roc_auc_gain_vs_v4": 7.867384190340942e-05,
+    "holdout_roc_auc_delta_bootstrap_ci95": [
+      -0.00013411039205268594,
+      0.00036915463142291033
+    ]
+  },
+  "exported_at_local": "2026-12-01T00:58:45.230309+07:00"
+}
