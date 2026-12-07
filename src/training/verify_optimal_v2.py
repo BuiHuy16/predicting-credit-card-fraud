@@ -1,4 +1,4 @@
-"""Independent reconstruction of the single optimal_v2 submission."""
+"""Tái dựng độc lập submission optimal_v2."""
 from __future__ import annotations
 import hashlib
 import json

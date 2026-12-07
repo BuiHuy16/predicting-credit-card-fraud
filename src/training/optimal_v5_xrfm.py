@@ -1,4 +1,4 @@
-"""Round 22: default xRFM screen on competition-only features."""
+"""Vòng 22: sàng lọc xRFM mặc định trên các đặc trưng của cuộc thi."""
 from __future__ import annotations
 
 import json
@@ -25,6 +25,7 @@ def rank(x):
     return rankdata(x, method="average") / len(x)
 
 
+# Sàng lọc xRFM và chỉ so sánh khi có prediction hợp lệ.
 def main():
     from pytabkit import XRFM_D_Classifier
     split = load_split(load_train())

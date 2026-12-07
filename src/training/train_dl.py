@@ -58,6 +58,7 @@ def dense_float32(values: object) -> np.ndarray:
     return np.ascontiguousarray(array)
 
 
+# pos_weight bằng số âm chia số dương khi cần tăng trọng số lớp fraud.
 def make_criterion(
     targets: np.ndarray,
     *,
@@ -78,6 +79,7 @@ def make_criterion(
     return nn.BCEWithLogitsLoss(pos_weight=weight_tensor), pos_weight
 
 
+# Fit tiền xử lý trên train; validation chỉ được transform.
 def make_split_preprocessor(excluded: tuple[str, ...]):
     import src.data.preprocessing as preprocessing_module
 
@@ -96,6 +98,7 @@ def make_split_preprocessor(excluded: tuple[str, ...]):
         preprocessing_module.BINARY_FEATURES = original_binary
 
 
+# Báo cáo loss, ROC-AUC và PR-AUC cho lớp hiếm.
 def evaluate(
     model: nn.Module,
     loader: DataLoader,
@@ -199,6 +202,7 @@ def smoke_test(config: dict[str, Any]) -> None:
     )
 
 
+# Dùng Adam và early stopping theo validation ROC-AUC; lưu epoch tốt nhất.
 def train_baseline(config: dict[str, Any]) -> dict[str, Any]:
     seed = int(config["seed"])
     set_seed(seed)
@@ -246,6 +250,7 @@ def train_baseline(config: dict[str, Any]) -> dict[str, Any]:
         class_weighting=bool(training.get("class_weighting", False)),
         device=device,
     )
+    # Adam cập nhật trọng số bằng gradient; weight decay hạn chế quá khớp.
     optimizer = torch.optim.Adam(
         model.parameters(),
         lr=float(training["learning_rate"]),
@@ -299,6 +304,7 @@ def train_baseline(config: dict[str, Any]) -> dict[str, Any]:
     ]
     log_rows: list[dict[str, Any]] = []
     best_roc_auc = -float("inf")
+    # Mốc dừng sớm dùng min_delta, tách với mốc lưu checkpoint tốt nhất.
     best_stopping_roc_auc = -float("inf")
     best_epoch = 0
     epochs_without_improvement = 0

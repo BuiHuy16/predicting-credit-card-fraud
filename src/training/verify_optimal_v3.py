@@ -1,4 +1,4 @@
-"""Independently reconstruct the selected rank blend and validate its CSV."""
+"""Tái dựng độc lập rank blend đã chọn và kiểm tra CSV."""
 from __future__ import annotations
 import hashlib, json
 from pathlib import Path

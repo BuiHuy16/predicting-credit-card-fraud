@@ -1,4 +1,4 @@
-"""Collect completed fold predictions into an easy-to-audit artifact."""
+"""Gom dự đoán các fold đã hoàn tất thành artifact dễ kiểm tra."""
 from __future__ import annotations
 
 import json

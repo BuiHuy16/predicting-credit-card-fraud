@@ -1,4 +1,4 @@
-"""Round 20: repeat fixed Round 19 meta cross-fitting on a new fold seed."""
+"""Vòng 20: lặp lại meta cross-fitting của vòng 19 với seed chia fold mới."""
 from __future__ import annotations
 
 import json
@@ -23,6 +23,7 @@ def rank(x):
     return rankdata(x, method="average") / len(x)
 
 
+# Đổi seed meta folds để đo độ nhạy của stacking.
 def main():
     values = {}
     for name in ("ebm", "logistic", "mlp"):

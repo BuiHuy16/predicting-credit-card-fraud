@@ -1,4 +1,4 @@
-"""Stable, shared train/validation split utilities."""
+"""Tiện ích chia train/validation cố định và dùng chung."""
 
 from __future__ import annotations
 
@@ -21,9 +21,10 @@ DEFAULT_SEED = 42
 DEFAULT_VALIDATION_FRACTION = 0.20
 
 
+# Giữ ID và nhãn tách khỏi đặc trưng đưa vào mô hình.
 @dataclass(frozen=True)
 class DataSplit:
-    """Features, labels and row IDs for the fixed split."""
+    """Đặc trưng, nhãn và ID của phép chia cố định."""
 
     X_train: pd.DataFrame
     X_validation: pd.DataFrame
@@ -40,6 +41,7 @@ def _as_integer_id(value: object) -> int:
     return numeric
 
 
+# Chia phân tầng và cố định seed để tỷ lệ fraud và phép so sánh ổn định.
 def create_validation_ids(
     frame: pd.DataFrame,
     *,
@@ -48,11 +50,9 @@ def create_validation_ids(
     id_column: str = ID_COLUMN,
     target_column: str = TARGET_COLUMN,
 ) -> list[int]:
-    """Create a deterministic stratified holdout by hashing IDs within class.
+    """Tạo holdout phân tầng, xác định bằng hash của ID trong từng lớp.
 
-    Sorting by SHA-256(seed, class, ID) makes the split independent of row order
-    and ML library sampling implementations. Per-class holdout counts are rounded
-    to the nearest integer, matching the checked-in validation ID artifact.
+    Sắp xếp theo SHA-256(seed, lớp, ID) giúp kết quả không phụ thuộc thứ tự hàng hoặc cách lấy mẫu của thư viện ML. Số hàng holdout mỗi lớp được làm tròn tới số nguyên gần nhất, khớp artifact ID validation đã lưu.
     """
     if not 0 < validation_fraction < 1:
         raise ValueError("validation_fraction must be between 0 and 1.")
@@ -85,7 +85,7 @@ def validation_split_id(
     seed: int = DEFAULT_SEED,
     validation_fraction: float = DEFAULT_VALIDATION_FRACTION,
 ) -> str:
-    """Return a human-readable split ID containing a hash of sorted IDs."""
+    """Trả ID dễ đọc của split, kèm hash của danh sách ID đã sắp xếp."""
     ids = sorted(_as_integer_id(value) for value in validation_ids)
     if len(ids) != len(set(ids)):
         raise ValueError("validation_ids contains duplicates.")
@@ -96,7 +96,7 @@ def validation_split_id(
 
 
 def load_validation_ids(path: str | Path = DEFAULT_VALIDATION_IDS) -> pd.Series:
-    """Read the checked-in validation ID list and reject malformed artifacts."""
+    """Đọc danh sách ID validation đã lưu và từ chối artifact sai định dạng."""
     ids_frame = pd.read_csv(path)
     if list(ids_frame.columns) != [ID_COLUMN]:
         raise ValueError(f"Split artifact must contain exactly one {ID_COLUMN!r} column.")
@@ -106,11 +106,12 @@ def load_validation_ids(path: str | Path = DEFAULT_VALIDATION_IDS) -> pd.Series:
     return ids
 
 
+# Đối chiếu ID validation trước khi tạo hai tập dữ liệu.
 def load_split(
     frame: pd.DataFrame,
     validation_ids_path: str | Path = DEFAULT_VALIDATION_IDS,
 ) -> DataSplit:
-    """Partition a validated train DataFrame using the shared ID artifact."""
+    """Chia DataFrame train đã kiểm tra theo artifact ID dùng chung."""
     required = {ID_COLUMN, TARGET_COLUMN, *FEATURE_COLUMNS}
     missing = required - set(frame.columns)
     if missing:

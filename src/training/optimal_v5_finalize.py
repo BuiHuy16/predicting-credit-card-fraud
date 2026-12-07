@@ -1,4 +1,4 @@
-"""Finalize V5 experiment ledger without issuing an unsupported submission."""
+"""Chốt ledger thí nghiệm V5 mà không tạo submission thiếu căn cứ."""
 from __future__ import annotations
 
 import hashlib
@@ -25,6 +25,7 @@ def sha(path):
     return digest.hexdigest()
 
 
+# Chốt V5 từ prediction đã có mà không huấn luyện lại.
 def main():
     metrics_path=OUT / "metrics.json"
     manifest_path=OUT / "final_manifest.json"

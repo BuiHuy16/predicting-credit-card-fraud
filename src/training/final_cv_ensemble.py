@@ -1,4 +1,4 @@
-"""Final shared-fold ML/DL ensemble; keep the protocol holdout untouched."""
+"""Ensemble ML/DL trên các fold dùng chung; giữ nguyên holdout của giao thức."""
 from __future__ import annotations
 
 import hashlib
@@ -28,6 +28,7 @@ from src.training.train_dl import dense_float32, set_seed
 ROOT = Path(__file__).resolve().parents[2]
 RUN = ROOT / "experiments" / "comparison" / "final_cv_ensemble_seed42"
 MODELS = ("xgboost", "catboost", "lightgbm", "mlp")
+# Trọng số prior theo thứ tự MODELS, tổng bằng một.
 WEIGHTS = np.array([0.30, 0.30, 0.35, 0.05])
 SEED = 42
 
@@ -49,6 +50,7 @@ def predict_mlp(model, array):
     return np.concatenate(out)
 
 
+# Mỗi fold fit MLP và preprocessor bằng phần train của fold.
 def fit_mlp(x_fit, y_fit, x_oof, x_hold, x_test, fold):
     set_seed(SEED + fold)
     torch.set_num_threads(min(4, torch.get_num_threads()))
@@ -75,9 +77,10 @@ def fit_mlp(x_fit, y_fit, x_oof, x_hold, x_test, fold):
     return predict_mlp(model, b), predict_mlp(model, c), predict_mlp(model, d)
 
 
+# Mỗi mô hình cây tạo OOF, holdout và test prediction theo fold.
 def fit_tree(name, cfg, x_fit, y_fit, x_oof, x_hold, x_test):
     params = dict(cfg["models"][name]["params"])
-    # Fixed from the existing holdout runs; no outer-fold labels control stopping.
+    # Cố định từ các lượt holdout trước; nhãn outer fold không điều khiển Early Stopping.
     if name == "xgboost":
         params["n_estimators"] = 508
     elif name == "lightgbm":
@@ -93,6 +96,7 @@ def fit_tree(name, cfg, x_fit, y_fit, x_oof, x_hold, x_test):
     return tuple(model.predict_fraud_probability(x) for x in (x_oof, x_hold, x_test))
 
 
+# Đối chiếu ID và nhãn trước khi ghép prediction nền.
 def baseline(y_hold, ids):
     paths = {
         "xgboost": "outputs/predictions/validation/20261130_191040_xgboost_seed42_val_predictions.csv",
@@ -113,6 +117,7 @@ def baseline(y_hold, ids):
     }
 
 
+# OOF của base models làm đầu vào stacking mà không dùng dự đoán in-sample.
 def main():
     began = time.perf_counter()
     RUN.mkdir(parents=True, exist_ok=True)
@@ -173,12 +178,14 @@ def main():
                             y_train=y, oof=oof, holdout_ids=hold_ids,
                             y_holdout=y_hold, holdout=hold, test_ids=test.id.to_numpy(),
                             test=test_pred, model_names=np.array(MODELS))
+    # Meta OOF chỉ dự đoán các hàng ngoài fold dùng để fit meta model.
     meta_oof = np.full(len(x), np.nan)
     for tr, va in folds:
         meta = LogisticRegression(C=1.0, max_iter=1000, random_state=SEED)
         meta.fit(oof[tr], y[tr])
         meta_oof[va] = meta.predict_proba(oof[va])[:, 1]
     meta = LogisticRegression(C=1.0, max_iter=1000, random_state=SEED)
+    # Sau CV, fit meta model trên toàn bộ OOF để suy luận holdout/test.
     meta.fit(oof, y)
     candidates = {
         "probability_average": (oof @ WEIGHTS, hold @ WEIGHTS, test_pred @ WEIGHTS),
@@ -188,7 +195,7 @@ def main():
     metrics = {name: {"oof": scores(y, p[0]), "holdout": scores(y_hold, p[1])}
                for name, p in candidates.items()}
     base = baseline(y_hold, hold_ids)
-    # Select on the unchanged shared holdout; stacking OOF is always cross-fitted.
+    # Chọn bằng shared holdout cố định; OOF stacking luôn được cross-fit.
     fold_best = max(("probability_average", "rank_average"),
                     key=lambda n: metrics[n]["holdout"]["roc_auc"])
     selected = "logistic_stack" if metrics["logistic_stack"]["holdout"]["roc_auc"] > metrics[fold_best]["holdout"]["roc_auc"] else fold_best

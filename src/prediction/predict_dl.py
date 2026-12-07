@@ -32,6 +32,7 @@ SUBMISSION_PATH = PROJECT_ROOT / "outputs" / "submissions" / "submission.csv"
 DEFAULT_BATCH_SIZE = 8192
 
 
+# Nạp checkpoint cùng preprocessor của chính lượt train đó.
 def _load_run(
     checkpoint_path: Path,
     preprocessor_path: Path,
@@ -96,6 +97,7 @@ def _dense_float32(values: object) -> np.ndarray:
     return np.ascontiguousarray(array)
 
 
+# Áp sigmoid lên logit để lấy xác suất fraud.
 def predict_probabilities(
     model: FraudMLP,
     features: np.ndarray,
@@ -152,6 +154,7 @@ def build_submission(
     return submission
 
 
+# Kiểm tra schema, thứ tự ID và miền xác suất.
 def validate_submission(
     submission: pd.DataFrame,
     sample_submission: pd.DataFrame,

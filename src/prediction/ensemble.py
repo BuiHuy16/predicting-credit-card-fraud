@@ -1,4 +1,4 @@
-"""Rank-averaging ensemble pipeline for ML and DL fraud detection models."""
+"""Pipeline rank averaging ensemble cho các mô hình phát hiện gian lận ML và DL."""
 
 from __future__ import annotations
 
@@ -45,8 +45,9 @@ def _resolve_path(path: str | Path) -> Path:
     return p if p.is_absolute() else PROJECT_ROOT / p
 
 
+# Đưa các xác suất khác thang đo về percentile rank trước khi trộn.
 def to_percentile_rank(probabilities: np.ndarray) -> np.ndarray:
-    """Convert 1D probability predictions into percentile ranks strictly within [0, 1]."""
+    """Đổi dự đoán xác suất 1D thành percentile rank trong [0, 1]."""
     arr = np.asarray(probabilities, dtype=float)
     if arr.ndim != 1 or len(arr) < 2:
         raise ValueError("probabilities must be a 1D array with at least 2 elements.")
@@ -55,8 +56,9 @@ def to_percentile_rank(probabilities: np.ndarray) -> np.ndarray:
     return (rankdata(arr, method="average") - 1.0) / float(len(arr) - 1)
 
 
+# Chuẩn hóa trọng số không âm về tổng bằng một.
 def normalize_weights(weights: np.ndarray) -> np.ndarray:
-    """Project weights onto the non-negative simplex summing to 1."""
+    """Chiếu trọng số lên simplex không âm có tổng bằng 1."""
     w = np.maximum(np.asarray(weights, dtype=float), 0.0)
     total = float(w.sum())
     if total <= 0.0:
@@ -65,7 +67,7 @@ def normalize_weights(weights: np.ndarray) -> np.ndarray:
 
 
 def generate_simplex_grid(k: int, denom: int) -> list[np.ndarray]:
-    """Generate all k-dimensional weight vectors on a simplex grid with resolution 1/denom."""
+    """Tạo mọi vector trọng số k chiều trên lưới simplex với bước 1/denom."""
     if k == 1:
         return [np.array([1.0], dtype=float)]
 
@@ -81,6 +83,7 @@ def generate_simplex_grid(k: int, denom: int) -> list[np.ndarray]:
     return [np.array(c, dtype=float) / float(denom) for c in _recurse(k, denom)]
 
 
+# Tối ưu trọng số rank ensemble theo ROC-AUC validation.
 def optimize_rank_weights(
     rank_matrix: np.ndarray,
     y_true: np.ndarray,
@@ -88,7 +91,7 @@ def optimize_rank_weights(
     max_nm_iter: int = 350,
     do_coord: bool = True,
 ) -> tuple[np.ndarray, float]:
-    """Optimize non-negative simplex weights (sum=1) to maximize ROC-AUC."""
+    """Tối ưu trọng số simplex không âm, tổng bằng 1, để tăng ROC-AUC."""
     n_models = rank_matrix.shape[1]
     equal_w = np.ones(n_models, dtype=float) / float(n_models)
     best_w = equal_w.copy()
@@ -136,13 +139,14 @@ def optimize_rank_weights(
     return best_w, best_auc
 
 
+# Chọn trọng số ở fold train, chấm trên fold giữ lại để hạn chế lạc quan.
 def evaluate_cv_roc_auc(
     rank_matrix: np.ndarray,
     y_true: np.ndarray,
     n_splits: int = 5,
     random_state: int = 42,
 ) -> float:
-    """Estimate out-of-fold generalization ROC-AUC of weight optimization on validation split."""
+    """Ước lượng ROC-AUC OOF khi tối ưu trọng số trên split validation."""
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
     oof_preds = np.zeros(len(y_true), dtype=float)
     n_models = rank_matrix.shape[1]
@@ -172,7 +176,7 @@ def load_and_validate_val_predictions(
     expected_ids: np.ndarray,
     expected_y_true: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Load a validation prediction CSV and verify exact 100% ID & target alignment."""
+    """Nạp CSV dự đoán validation và kiểm tra ID, nhãn khớp hoàn toàn."""
     if not pred_path.is_file():
         raise FileNotFoundError(f"Validation prediction file not found: {pred_path}")
 
@@ -208,7 +212,7 @@ def load_and_validate_test_predictions(
     pred_path: Path,
     expected_test_ids: np.ndarray,
 ) -> np.ndarray:
-    """Load a test submission CSV and verify exact schema, length, ID order, and [0, 1] range."""
+    """Nạp CSV submission test và kiểm tra schema, số hàng, thứ tự ID, miền [0, 1]."""
     if not pred_path.is_file():
         raise FileNotFoundError(f"Test prediction file not found: {pred_path}")
 
@@ -235,13 +239,14 @@ def load_and_validate_test_predictions(
     return probs
 
 
+# Đọc lại CSV sau khi ghi để kiểm tra ID và xác suất.
 def export_and_verify_submission(
     test_ids: np.ndarray,
     rank_matrix_test: np.ndarray,
     weights: np.ndarray,
     output_path: Path,
 ) -> dict[str, Any]:
-    """Compute weighted rank-averaged test predictions, write CSV, and re-read verify."""
+    """Trộn rank test theo trọng số, ghi CSV rồi đọc lại để kiểm tra."""
     blended = np.clip(rank_matrix_test @ weights, 0.0, 1.0)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame({ID_COLUMN: test_ids, "is_fraud": blended}).to_csv(
@@ -287,7 +292,7 @@ def generate_comparison_artifacts(
     ensemble_results: dict[str, Any],
     comparison_dir: Path,
 ) -> tuple[Path, Path]:
-    """Generate model_comparison.csv and summary.md combining ML, DL, and Ensemble runs."""
+    """Tạo model_comparison.csv và summary.md từ các lượt ML, DL và Ensemble."""
     comparison_dir.mkdir(parents=True, exist_ok=True)
     rows: list[dict[str, Any]] = []
 
@@ -366,7 +371,7 @@ def generate_comparison_artifacts(
     csv_path = comparison_dir / "model_comparison.csv"
     comp_df.to_csv(csv_path, index=False)
 
-    # Generate Markdown summary
+    # Tạo bản tóm tắt Markdown
     group_a = ensemble_results["group_a_ml_only"]
     group_b = ensemble_results["group_b_ml_dl"]
 
@@ -444,6 +449,7 @@ def generate_comparison_artifacts(
     return csv_path, md_path
 
 
+# So sánh tổ hợp ML và ML/DL trên cùng validation.
 def run_ensemble(
     ml_run_ids: Sequence[str] = DEFAULT_ML_RUN_IDS,
     dl_val_path: str | Path = DEFAULT_DL_VAL_PATH,
@@ -454,7 +460,7 @@ def run_ensemble(
     update_comparison: bool = False,
     skip_cv: bool = False,
 ) -> dict[str, Any]:
-    """Run rank-averaging optimization and submission generation for ML-only and ML+DL ensembles."""
+    """Tối ưu rank averaging và tạo submission cho nhóm chỉ ML và nhóm ML+DL."""
     val_ids_df = pd.read_csv(PROJECT_ROOT / "experiments/validation/validation_ids_seed42.csv")
     expected_val_ids = val_ids_df[ID_COLUMN].to_numpy()
     sample_sub_df = pd.read_csv(PROJECT_ROOT / "datasets/raw/sample_submission.csv")
@@ -492,7 +498,7 @@ def run_ensemble(
 
     assert y_true is not None
 
-    # Group A: ML-only
+    # Nhóm A: chỉ gồm mô hình ML
     R_val_a = np.column_stack(ml_val_ranks)
     R_test_a = np.column_stack(ml_test_ranks)
     eq_w_a = np.ones(len(ml_run_ids), dtype=float) / float(len(ml_run_ids))
@@ -514,7 +520,7 @@ def run_ensemble(
         ml_out_path,
     )
 
-    # Group B: ML + DL
+    # Nhóm B: kết hợp ML và DL
     resolved_dl_val = _resolve_path(dl_val_path)
     dl_val_probs, _ = load_and_validate_val_predictions(
         resolved_dl_val, expected_val_ids, expected_y_true=y_true

@@ -1,4 +1,4 @@
-"""Shared preprocessing factories for ML and neural-network pipelines."""
+"""Các bộ tiền xử lý dùng chung cho pipeline ML và mạng nơ-ron."""
 
 import numpy as np
 import pandas as pd
@@ -12,24 +12,22 @@ from .loading import BINARY_FEATURES, CATEGORICAL_FEATURES, NUMERIC_FEATURES
 
 
 def _boolean_to_float32(values: object) -> np.ndarray:
-    """Convert bool/nullable-bool columns to numeric 0/1 with NaN preserved."""
+    """Đổi cột bool/nullable-bool thành 0/1 và giữ nguyên NaN."""
     return pd.DataFrame(values).astype("boolean").to_numpy(
         dtype=np.float32,
         na_value=np.nan,
     )
 
 
+# Chỉ fit imputer và scaler trên train để validation/test không rò rỉ thống kê.
 def make_preprocessor(
     *,
     scale_numeric: bool = True,
     sparse_threshold: float = 0.3,
 ) -> ColumnTransformer:
-    """Build a transformer that must be fit on training rows only.
+    """Tạo transformer chỉ được fit trên các hàng train.
 
-    Numerical columns are median-imputed and optionally standardized. String categories
-    are mode-imputed and one-hot encoded with safe handling of unseen values.
-    Boolean columns are mode-imputed and kept as 0/1-like features without
-    scaling. The returned transformer does not include ID or target.
+    Biến số được điền bằng trung vị và có thể chuẩn hóa. Biến phân loại được điền bằng mode, one-hot và xử lý an toàn giá trị chưa gặp. Biến bool được điền bằng mode, giữ dạng 0/1 và không scale. Transformer không chứa ID hoặc nhãn.
     """
     numeric_steps = [
         ("imputer", SimpleImputer(strategy="median", keep_empty_features=True))

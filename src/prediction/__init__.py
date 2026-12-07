@@ -1,4 +1,4 @@
-"""Prediction and submission package."""
+"""Package dự đoán và tạo submission."""
 
 from .predict_ml import generate_submission, load_pipeline, predict_probabilities
 

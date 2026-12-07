@@ -1,4 +1,4 @@
-"""Round 26: frozen V4 full-label refit, sequential and resumable."""
+"""Vòng 26: refit V4 trên toàn bộ nhãn theo trình tự, có thể tiếp tục khi gián đoạn."""
 from __future__ import annotations
 
 import argparse
@@ -45,6 +45,7 @@ def digest(path: Path) -> str:
     return h.hexdigest()
 
 
+# Giám sát RAM trước và trong full-data refit.
 def check_ram() -> None:
     vm=psutil.virtual_memory()
     rss=psutil.Process().memory_info().rss
@@ -63,6 +64,7 @@ def watchdog(stop: threading.Event) -> None:
             os._exit(75)
 
 
+# Refit XGBoost trên full data theo fold; holdout cũ không còn độc lập.
 def fit_one(name: str, fold: int) -> None:
     path=OUT/f"round26_{name}_fold{fold}.npz"
     model_path=OUT/f"round26_{name}_fold{fold}.joblib"
@@ -123,7 +125,7 @@ def fit_one(name: str, fold: int) -> None:
             for col in (*CATEGORICAL_FEATURES,*BINARY_FEATURES):
                 aa[col]=aa[col].fillna("__MISSING__").astype(str)
                 bb[col]=bb[col].fillna("__MISSING__").astype(str)
-            # Keep only the prepared fold matrices during the memory-intensive EBM fit.
+            # Khi fit EBM tốn RAM, chỉ giữ các ma trận fold đã chuẩn bị.
             del data, test, x, train, tx, a, b
             gc.collect()
             model=ExplainableBoostingClassifier(
@@ -163,6 +165,7 @@ def run() -> None:
     finalize()
 
 
+# Trộn rank V2 và EBM V4 với trọng số 80/20.
 def finalize() -> None:
     if SUB.exists():
         raise FileExistsError(SUB)
@@ -197,6 +200,7 @@ def finalize() -> None:
     r6=.5*means["digit6_xgb_d3"]+.3*means["digit3_xgb_d3"]+.2*prior_test
     v2=.4*means["numeric_extended_xgb_d3"]+.4*means["combined_xgb_d2"]+.2*r6
     rank=lambda p:rankdata(p,method="average")/len(p)
+    # Blend theo rank: 80% V2 và 20% EBM V4 đã đóng băng.
     final=.8*rank(v2)+.2*rank(means["ebm"])
     if not np.isfinite(final).all() or final.min()<0 or final.max()>1:
         raise ValueError("Invalid final probabilities")

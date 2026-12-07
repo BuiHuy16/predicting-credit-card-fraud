@@ -1,4 +1,4 @@
-"""Research-led S6E11 experiments on the protocol training partition."""
+"""Các thí nghiệm S6E11 trên phần train của giao thức validation."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -61,6 +61,7 @@ def metrics(y, p):
     return dict(roc_auc=float(roc_auc_score(y, p)), pr_auc=float(average_precision_score(y, p)))
 
 
+# Sàng lọc ứng viên bằng OOF ba fold trước khi fit rộng hơn.
 def screen():
     split = load_split(load_train())
     y = split.y_train.to_numpy()
@@ -165,6 +166,7 @@ def round2():
     print(json.dumps(results, indent=2), flush=True)
 
 
+# Lưu OOF, holdout và test riêng để đánh giá và tái sử dụng.
 def final():
     split = load_split(load_train())
     test_df = load_test()
@@ -415,10 +417,12 @@ def digit_keys(x,columns=("amount_usd","velocity_score","merchant_risk_score")):
     return keys
 
 
+# Inner folds ngăn hàng train nhìn chính nhãn của mình khi target encoding.
 def digit_target_features(x_train,y_train,x_val,return_maps=False,columns=("amount_usd","velocity_score","merchant_risk_score")):
     train_keys=digit_keys(x_train,columns)
     val_keys=digit_keys(x_val,columns)
     a=x_train.copy(); b=x_val.copy()
+    # Inner CV loại nhãn của hàng được mã hóa khỏi target mean.
     inner=list(StratifiedKFold(n_splits=5,shuffle=True,random_state=42).split(np.zeros(len(y_train)),y_train))
     prior=float(np.mean(y_train))
     maps={}
@@ -583,6 +587,7 @@ def round6():
     print(json.dumps(result,indent=2),flush=True)
 
 
+# Ghép digit encoding với prior rồi kiểm tra trên holdout.
 def final_round6():
     split=load_split(load_train()); test_df=load_test()
     y=split.y_train.to_numpy(); yh=split.y_validation.to_numpy()

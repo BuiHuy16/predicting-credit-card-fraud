@@ -1,4 +1,4 @@
-"""Paired, stratified bootstrap of Round 19 versus the frozen V4 selection."""
+"""Bootstrap ghép cặp, phân tầng để so vòng 19 với lựa chọn V4 đã cố định."""
 from __future__ import annotations
 
 import json
@@ -19,6 +19,7 @@ def rank(x):
     return rankdata(x, method="average") / len(x)
 
 
+# Bootstrap theo hàng để ước lượng biến động của chênh ROC-AUC.
 def boot(y, a, b, seed, reps=120):
     pos = np.flatnonzero(y == 1)
     neg = np.flatnonzero(y == 0)
@@ -32,6 +33,7 @@ def boot(y, a, b, seed, reps=120):
             "fraction_positive": float(np.mean(deltas > 0)), "replicates": reps}
 
 
+# So mức tăng stacking kèm độ bất định thống kê.
 def main():
     with np.load(V4 / "ebm_predictions.npz") as f:
         ebm = {k:f[k].copy() for k in f.files}

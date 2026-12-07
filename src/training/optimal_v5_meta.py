@@ -1,4 +1,4 @@
-"""Round 19: cross-fitted smooth logit combination of frozen V2/V4 members."""
+"""Vòng 19: kết hợp logit trơn bằng cross-fitting từ các thành phần V2/V4 đã cố định."""
 from __future__ import annotations
 
 import json
@@ -30,6 +30,7 @@ def ranks(x):
     return rankdata(x, method="average") / len(x)
 
 
+# Stacking dùng OOF của base models để tránh meta model học in-sample.
 def main():
     started = time.perf_counter()
     arrays = {}

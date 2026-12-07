@@ -1,4 +1,4 @@
-"""Evaluation metrics calculation for binary fraud classification."""
+"""Tính metrics cho bài toán phân loại gian lận nhị phân."""
 
 from __future__ import annotations
 
@@ -14,20 +14,21 @@ from sklearn.metrics import (
 )
 
 
+# ROC-AUC đo thứ tự xếp hạng; PR-AUC nhạy với lớp fraud hiếm.
 def compute_metrics(
     y_true: pd.Series | np.ndarray,
     y_score: pd.Series | np.ndarray,
     threshold: float = 0.50,
 ) -> dict[str, float]:
-    """Compute primary (ROC-AUC), secondary (PR-AUC), and threshold-based metrics.
+    """Tính ROC-AUC chính, PR-AUC bổ sung và các metrics theo threshold.
 
     Args:
-        y_true: Ground truth binary labels (0 or 1).
-        y_score: Predicted probabilities for positive class (is_fraud=1).
-        threshold: Decision threshold for discrete classification metrics.
+        y_true: Nhãn nhị phân thực tế (0 hoặc 1).
+        y_score: Xác suất dự đoán cho lớp dương (is_fraud=1).
+        threshold: Ngưỡng quyết định để tính metrics phân loại rời rạc.
 
     Returns:
-        Dictionary of computed metric values.
+        Từ điển chứa các giá trị metrics đã tính.
     """
     y_true_arr = np.asarray(y_true, dtype=int)
     y_score_arr = np.asarray(y_score, dtype=float)

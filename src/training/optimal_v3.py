@@ -1,4 +1,4 @@
-"""Residual-led S6E11 rounds 10+; no external data or leaderboard selection."""
+"""Các vòng S6E11 từ vòng 10 dựa trên phần dư; không dùng dữ liệu ngoài hay chọn theo leaderboard."""
 from __future__ import annotations
 import argparse, hashlib, json, time
 from pathlib import Path
@@ -43,6 +43,7 @@ def collect_old(y,ids):
     return tuple(.4*x+.4*z+.2*q for x,z,q in zip(a,b,r6))
 
 
+# Xem lỗi còn lại của V2 để tìm tín hiệu mới.
 def residual():
     split=load_split(load_train()); y=split.y_train.to_numpy()
     pred=collect_old(y,split.train_ids.to_numpy())[0]
@@ -70,6 +71,7 @@ def residual():
     print(json.dumps(report,indent=2),flush=True)
 
 
+# Kết hợp digit với phương thức xác thực để tạo khóa precision.
 def precision_keys(x):
     keys=keys_v2(x,"numeric_extended")
     for col in ("merchant_risk_score","velocity_score"):
@@ -85,6 +87,7 @@ def precision_keys(x):
     return keys
 
 
+# Mã hóa target theo inner folds để tránh leakage.
 def encode(train,y,valid,variant):
     if variant!="precision": return encode_v2(train,y,valid,variant)
     kt=precision_keys(train); kv=precision_keys(valid)
@@ -175,6 +178,7 @@ def analyze_screen():
     print(json.dumps(report,indent=2),flush=True)
 
 
+# So blend xác suất và rank theo OOF, rồi áp điều kiện holdout.
 def final():
     started=time.perf_counter()
     split=load_split(load_train()); test=load_test()

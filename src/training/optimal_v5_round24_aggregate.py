@@ -1,4 +1,4 @@
-"""Aggregate fixed Round 24 screen folds and compare with frozen V4 OOF."""
+"""Gom các fold sàng lọc vòng 24 và so với OOF V4 đã cố định."""
 from __future__ import annotations
 
 import json
@@ -24,6 +24,7 @@ def metric(y,p):
             "pr_auc":float(average_precision_score(y,p))}
 
 
+# Gộp prediction từng fold rồi so rank blend với V4.
 def main():
     with np.load(V4 / "ebm_predictions.npz") as f:
         y = f["y"].copy()

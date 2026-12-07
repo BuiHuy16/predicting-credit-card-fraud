@@ -1,4 +1,4 @@
-"""Round 25: shared-fold confirmation of precision linear-tree complement."""
+"""Vòng 25: xác nhận phần bổ sung linear-tree precision trên các fold dùng chung."""
 from __future__ import annotations
 
 import json
@@ -33,6 +33,7 @@ def metric(y,p):
             "pr_auc":float(average_precision_score(y,p))}
 
 
+# Xác nhận blend trên năm fold sau màn sàng lọc.
 def main():
     split = load_split(load_train())
     test = load_test()

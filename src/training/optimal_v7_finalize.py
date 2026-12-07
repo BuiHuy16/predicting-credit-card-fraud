@@ -1,4 +1,4 @@
-"""Export V7 with frozen V4 weights and full-data EBM refit."""
+"""Xuất V7 với trọng số V4 cố định và EBM refit trên toàn bộ dữ liệu."""
 from __future__ import annotations
 
 import hashlib
@@ -23,6 +23,7 @@ def sha(path):
     return h.hexdigest()
 
 
+# Gộp EBM V7 với prediction XGBoost và prior đã đóng băng.
 def main():
     if SUB.exists():
         raise FileExistsError(SUB)

@@ -1,4 +1,4 @@
-"""Round 18: fold-safe RealMLP screen against frozen Optimal V4 predictions."""
+"""Vòng 18: sàng lọc RealMLP theo fold so với dự đoán Optimal V4 đã cố định."""
 from __future__ import annotations
 
 import argparse
@@ -25,6 +25,7 @@ def scores(y: np.ndarray, p: np.ndarray) -> dict[str, float]:
             "pr_auc": float(average_precision_score(y, p))}
 
 
+# Sàng lọc RealMLP trên fold đã chọn trước khi chạy rộng hơn.
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--folds", type=int, default=3)
@@ -38,8 +39,8 @@ def main() -> None:
     x = split.X_train.reset_index(drop=True).copy()
     y = split.y_train.to_numpy(dtype=np.int8)
     ids = split.train_ids.to_numpy()
-    # Numeric codes avoid a sklearn/pandas compatibility error in the package's
-    # input validation; RealMLP still receives explicit categorical indicators.
+    # Mã số tránh lỗi tương thích sklearn/pandas trong bước kiểm tra
+    # đầu vào của gói; RealMLP vẫn nhận các chỉ báo phân loại riêng.
     for col in CATEGORICAL_FEATURES:
         x[col] = pd.Categorical(x[col]).codes.astype(np.int32)
     for col in BINARY_FEATURES:

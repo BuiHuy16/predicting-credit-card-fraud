@@ -1,4 +1,4 @@
-"""Independently reconstruct and verify the chosen S6E11 submission."""
+"""Tái dựng độc lập và kiểm tra submission S6E11 đã chọn."""
 from __future__ import annotations
 import hashlib
 import json

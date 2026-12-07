@@ -1,4 +1,4 @@
-"""Round 23: piecewise-linear LightGBM screen on the fixed 3-fold split."""
+"""Vòng 23: sàng lọc LightGBM piecewise-linear trên split ba fold cố định."""
 from __future__ import annotations
 
 import json
@@ -29,6 +29,7 @@ def rank(x):
     return rankdata(x, method="average") / len(x)
 
 
+# Thử LightGBM linear-tree và so với baseline cùng fold.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--precision", action="store_true")

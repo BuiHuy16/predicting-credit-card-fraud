@@ -1,4 +1,4 @@
-"""Fold-safe Optimal V4 experiments for S6E11."""
+"""Thí nghiệm Optimal V4 theo fold, tránh Data Leakage, cho S6E11."""
 from __future__ import annotations
 
 import argparse
@@ -63,6 +63,7 @@ def _check_probabilities(prediction: np.ndarray, name: str) -> None:
         raise ValueError(f"{name} predictions fall outside [0, 1].")
 
 
+# Kiểm tra split và baseline V2 trước khi so sánh ứng viên.
 def _load_context() -> dict[str, Any]:
     train = load_train()
     split = load_split(train)
@@ -141,6 +142,7 @@ def _load_context() -> dict[str, Any]:
     }
 
 
+# Tạo digit target encoding chỉ từ train fold.
 def _prepared_features(
     train_x: pd.DataFrame,
     y: np.ndarray,
@@ -243,6 +245,7 @@ def _mlp_predict(
     return prediction, details
 
 
+# So EBM, Logistic Regression và MLP trên cùng fold.
 def _fit_candidate(
     name: str,
     train_features: pd.DataFrame,
@@ -386,6 +389,7 @@ def _load_fold_artifact(
     return result
 
 
+# Ghép OOF năm fold và thử rank blend với V2.
 def run() -> dict[str, Any]:
     context = _load_context()
     split = context["split"]
@@ -589,6 +593,7 @@ def run() -> dict[str, Any]:
             "test": test_prediction,
         }
 
+    # Chọn bằng OOF và số fold cải thiện trước khi kiểm tra holdout.
     eligible = [
         name
         for name, result in candidates.items()

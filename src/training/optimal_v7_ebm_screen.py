@@ -1,4 +1,4 @@
-"""Focused EBM capacity screen on a single frozen old-protocol fold."""
+"""Sàng lọc năng lực EBM trên một fold cố định của giao thức cũ."""
 from __future__ import annotations
 
 import argparse
@@ -44,6 +44,7 @@ def watch(stop):
             os._exit(75)
 
 
+# Sàng lọc cấu hình EBM trên một fold trước khi fit đủ năm fold.
 def run(name):
     path = OUT / f"ebm_screen_{name}_fold0.npz"
     if path.exists():

@@ -1,4 +1,4 @@
-"""S6E11 rounds 7+: fold-local digit and interaction encoding experiments."""
+"""Các vòng S6E11 từ vòng 7: thử mã hóa digit và tương tác trong từng fold."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -31,12 +31,13 @@ def score(y,p):
     return {"roc_auc":float(roc_auc_score(y,p)),"pr_auc":float(average_precision_score(y,p))}
 
 
+# Tạo đặc trưng số và tương tác để cây bắt tín hiệu phi tuyến.
 def key_features(x,variant):
     keys={}
     for col in SIX+(EXTRA if variant in ("numeric_extended","combined") else ()):
         v=np.abs(x[col].to_numpy(dtype=float))
         scaled=np.rint(v*100).astype(np.int64)
-        # The last-two-digit key is identical to cents; emit one copy only.
+        # Khóa hai chữ số cuối trùng với cents, nên chỉ tạo một bản.
         keys[f"{col}_cent"]=pd.Series(scaled%100,index=x.index).astype(str)
         keys[f"{col}_leading2"]=pd.Series(scaled,index=x.index).astype(str).str.lstrip("0").str[:2].replace("","0")
     if variant in ("interactions","combined"):
@@ -52,6 +53,7 @@ def key_features(x,variant):
     return keys
 
 
+# Target encoding học mapping từ các inner folds còn lại.
 def encode(train,y,valid,variant):
     train_keys=key_features(train,variant)
     valid_keys=key_features(valid,variant)
@@ -98,6 +100,7 @@ def fit_predict(train,y,valid,variant,depth,algorithm):
                                         "variant":variant,"prior":float(y.mean()),"feature_order":list(a.columns)}
 
 
+# Tái dựng prediction V1 đúng fold và thứ tự ID.
 def baseline_vectors(y,train_ids):
     folds=list(StratifiedKFold(n_splits=5,shuffle=True,random_state=42).split(np.zeros(len(y)),y))
     def collect(name):
@@ -166,6 +169,7 @@ def analyze_screen():
     print(json.dumps(result,indent=2),flush=True)
 
 
+# Chọn ứng viên bằng OOF và kiểm tra thêm trên holdout.
 def final():
     start=time.perf_counter()
     split=load_split(load_train()); test=load_test()
@@ -218,7 +222,7 @@ def final():
     }
     results={name:{"oof":score(y,p[0]),"holdout":score(yh,p[1])} for name,p in candidates.items()}
     selected=max(candidates,key=lambda n:results[n]["oof"]["roc_auc"])
-    # The holdout is an independent guard, not a weight search.
+    # Holdout là bước kiểm tra độc lập, không dùng để dò trọng số.
     chosen=selected if results[selected]["holdout"]["roc_auc"]>results["round6"]["holdout"]["roc_auc"] else "round6"
     target=ROOT/"outputs/submissions/final_submission_optimal_v2.csv"
     if target.exists(): raise FileExistsError(target)

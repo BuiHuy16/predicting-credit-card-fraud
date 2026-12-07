@@ -1,4 +1,4 @@
-"""Loading and schema checks for the raw fraud dataset."""
+"""Nạp dữ liệu gian lận gốc và kiểm tra schema."""
 
 from pathlib import Path
 from typing import Final
@@ -111,10 +111,9 @@ def _check_features(frame: pd.DataFrame, name: str) -> None:
 
 
 def validate_train(frame: pd.DataFrame) -> pd.DataFrame:
-    """Validate a train DataFrame and return it unchanged.
+    """Kiểm tra DataFrame train rồi trả về nguyên trạng.
 
-    Feature missing values are allowed because the shared preprocessing pipeline
-    imputes them. The target and ID may not be missing.
+    Cho phép thiếu giá trị đặc trưng vì pipeline tiền xử lý sẽ điền. ID và nhãn không được thiếu.
     """
     _check_columns(frame, TRAIN_COLUMNS, "train")
     _check_features(frame, "train")
@@ -128,20 +127,20 @@ def validate_train(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def validate_test(frame: pd.DataFrame) -> pd.DataFrame:
-    """Validate a test DataFrame and return it unchanged."""
+    """Kiểm tra DataFrame test rồi trả về nguyên trạng."""
     _check_columns(frame, TEST_COLUMNS, "test")
     _check_features(frame, "test")
     return frame
 
 
 def load_train(path: str | Path | None = None) -> pd.DataFrame:
-    """Read and validate the raw training CSV."""
+    """Đọc và kiểm tra CSV train gốc."""
     csv_path = Path(path) if path is not None else RAW_DATA_DIR / "train.csv"
     return validate_train(pd.read_csv(csv_path))
 
 
 def load_test(path: str | Path | None = None) -> pd.DataFrame:
-    """Read and validate the raw test CSV."""
+    """Đọc và kiểm tra CSV test gốc."""
     csv_path = Path(path) if path is not None else RAW_DATA_DIR / "test.csv"
     return validate_test(pd.read_csv(csv_path))
 
@@ -149,7 +148,7 @@ def load_test(path: str | Path | None = None) -> pd.DataFrame:
 def load_train_test(
     data_dir: str | Path = RAW_DATA_DIR,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Read both raw files and confirm their feature schemas and IDs agree."""
+    """Đọc hai CSV gốc, xác nhận schema đặc trưng và ID tương ứng."""
     data_dir = Path(data_dir)
     train = load_train(data_dir / "train.csv")
     test = load_test(data_dir / "test.csv")

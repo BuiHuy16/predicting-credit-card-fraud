@@ -1,4 +1,4 @@
-"""Round 21: focused OOF residual audit of domain signal groups."""
+"""Vòng 21: phân tích phần dư OOF theo các nhóm tín hiệu nghiệp vụ."""
 from __future__ import annotations
 
 import json
@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "experiments" / "deep_optimization" / "optimal_v5"
 
 
+# Xem phần dư để tìm nhóm giao dịch còn sai có hệ thống.
 def main():
     split = load_split(load_train())
     x = split.X_train.reset_index(drop=True)

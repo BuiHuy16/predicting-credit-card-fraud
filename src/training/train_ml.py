@@ -1,4 +1,4 @@
-"""Training script for Machine Learning models on the Credit Card Fraud dataset."""
+"""Script huấn luyện các mô hình Machine Learning trên dữ liệu gian lận thẻ."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
 def load_config(config_path: str | Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
-    """Load configuration from a YAML file."""
+    """Nạp cấu hình từ file YAML."""
     path = Path(config_path)
     if not path.is_file():
         raise FileNotFoundError(f"Configuration file not found: {path}")
@@ -40,13 +40,14 @@ def load_config(config_path: str | Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]
     return config or {}
 
 
+# Fit trên train, dùng validation cho early stopping và đánh giá.
 def train_single_model(
     model_name: str,
     config: dict[str, Any],
     train_df: pd.DataFrame,
     test_df: pd.DataFrame,
 ) -> dict[str, Any]:
-    """Train, evaluate, and save artifacts for a single ML model."""
+    """Huấn luyện, đánh giá và lưu artifact cho một mô hình ML."""
     random_seed = int(config.get("random_seed", 42))
     model_cfg = config.get("models", {}).get(model_name, {})
     if not model_cfg:
@@ -85,12 +86,12 @@ def train_single_model(
     for d in (models_dir, val_preds_dir, test_preds_dir, manifests_dir, results_csv_path.parent):
         d.mkdir(parents=True, exist_ok=True)
 
-    # 1. Load split strictly adhering to validation protocol (80/20 seed 42)
+    # 1. Nạp split đúng giao thức validation 80/20, seed 42
     logger.info("Loading train/val split from artifact %s", val_ids_path)
     split = load_split(train_df, validation_ids_path=val_ids_path)
     split_id = validation_split_id(split.validation_ids, seed=random_seed)
 
-    # 2. Build model pipeline
+    # 2. Tạo pipeline mô hình
     logger.info("Building model pipeline for: %s", model_name)
     pipeline = build_model(
         model_name=model_name,
@@ -100,7 +101,7 @@ def train_single_model(
         random_seed=random_seed,
     )
 
-    # 3. Fit pipeline on train partition only (with validation early-stopping for GBDT)
+    # 3. Chỉ fit trên train; GBDT có thể Early Stopping bằng validation
     logger.info("Starting training for %s...", model_name)
     start_time = time.time()
     pipeline.fit(
@@ -113,7 +114,7 @@ def train_single_model(
     train_duration = time.time() - start_time
     logger.info("Training completed in %.2f seconds.", train_duration)
 
-    # 4. Predict validation probabilities and compute metrics
+    # 4. Dự đoán xác suất validation và tính metrics
     logger.info("Evaluating on validation partition (%d rows)...", len(split.validation_ids))
     val_probs = pipeline.predict_fraud_probability(split.X_validation)
     metrics = compute_metrics(split.y_validation, val_probs, threshold=threshold)
@@ -126,21 +127,21 @@ def train_single_model(
         metrics["f1"],
     )
 
-    # 5. Predict on test partition
+    # 5. Dự đoán trên tập test
     logger.info("Predicting on test partition (%d rows)...", len(test_df))
     test_features = test_df.loc[:, list(FEATURE_COLUMNS)]
     test_probs = pipeline.predict_fraud_probability(test_features)
 
-    # 6. Generate run identifier and save artifacts
+    # 6. Tạo mã lượt chạy và lưu artifacts
     timestamp_str = datetime.now().strftime("%Y%m%d_%H%M%S")
     run_id = f"{timestamp_str}_{model_name}_seed{random_seed}"
 
-    # 6.1 Save model artifact
+    # 6.1. Lưu model artifact
     model_artifact_path = models_dir / f"{run_id}.joblib"
     joblib.dump(pipeline, model_artifact_path)
     logger.info("Model pipeline saved to: %s", model_artifact_path)
 
-    # 6.2 Save validation predictions (id, y_true, is_fraud)
+    # 6.2. Lưu dự đoán validation (id, y_true, is_fraud)
     val_pred_df = pd.DataFrame(
         {
             ID_COLUMN: split.validation_ids,
@@ -152,7 +153,7 @@ def train_single_model(
     val_pred_df.to_csv(val_pred_path, index=False)
     logger.info("Validation predictions saved to: %s", val_pred_path)
 
-    # 6.3 Save test predictions formatted for Kaggle submission (id, is_fraud)
+    # 6.3. Lưu dự đoán test theo định dạng Kaggle (id, is_fraud)
     test_pred_df = pd.DataFrame(
         {
             ID_COLUMN: test_df[ID_COLUMN],
@@ -163,7 +164,7 @@ def train_single_model(
     test_pred_df.to_csv(test_pred_path, index=False)
     logger.info("Test submission saved to: %s", test_pred_path)
 
-    # 6.4 Save run manifest JSON
+    # 6.4. Lưu run manifest JSON
     manifest_data = {
         "run_id": run_id,
         "timestamp": timestamp_str,
@@ -186,7 +187,7 @@ def train_single_model(
         json.dump(manifest_data, f, indent=2)
     logger.info("Run manifest saved to: %s", manifest_path)
 
-    # 6.5 Append summary to results.csv
+    # 6.5. Ghi thêm tóm tắt vào results.csv
     result_row = {
         "run_id": run_id,
         "timestamp": timestamp_str,
@@ -212,11 +213,12 @@ def train_single_model(
     return manifest_data
 
 
+# Chạy các mô hình trên cùng split để so sánh công bằng.
 def run_training(
     models_to_run: list[str],
     config_path: str | Path = DEFAULT_CONFIG_PATH,
 ) -> list[dict[str, Any]]:
-    """Run training workflow for specified models."""
+    """Chạy quy trình huấn luyện cho các mô hình được chỉ định."""
     config = load_config(config_path)
 
     logger.info("Reading raw dataset...")

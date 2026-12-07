@@ -1,4 +1,4 @@
-"""Round 27: resource-bounded EBM refit using frozen V4 features and settings."""
+"""Vòng 27: refit EBM có giới hạn tài nguyên với đặc trưng và cấu hình V4 cố định."""
 from __future__ import annotations
 
 import argparse
@@ -39,6 +39,7 @@ def watch(stop: threading.Event) -> None:
             os._exit(75)
 
 
+# Refit EBM theo năm fold trên full data, giữ nguyên các thành phần V6.
 def fit_fold(fold: int) -> None:
     pred_path = OUT / f"ebm_fold{fold}.npz"
     model_path = OUT / f"ebm_fold{fold}.joblib"

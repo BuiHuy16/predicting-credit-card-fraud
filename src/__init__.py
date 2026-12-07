@@ -1,2 +1,2 @@
-"""Credit card fraud detection source package."""
+"""Package mã nguồn phát hiện gian lận thẻ tín dụng."""
 

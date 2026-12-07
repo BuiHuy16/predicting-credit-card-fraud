@@ -1,4 +1,4 @@
-"""Round 27 fold-local leave-one-out encoding screen on the old validation protocol."""
+"""Vòng 27: sàng lọc leave-one-out encoding theo fold trên giao thức validation cũ."""
 from __future__ import annotations
 
 import argparse
@@ -41,6 +41,7 @@ def watch(stop):
             os._exit(75)
 
 
+# Thử leave-one-out encoding cho các đặc trưng số.
 def encode(train, y, valid):
     train_keys = key_features(train, "numeric_extended")
     valid_keys = key_features(valid, "numeric_extended")
@@ -61,6 +62,7 @@ def encode(train, y, valid):
     return a, b
 
 
+# Lưu prediction theo fold để so với cách mã hóa trước.
 def fit_fold(fold):
     path = OUT / f"loo_numeric_fold{fold}.npz"
     if path.exists():
