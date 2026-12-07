@@ -360,7 +360,7 @@ Không tạo file tài liệu kết quả với số liệu placeholder có vẻ
 
 ## 11. Deadline và checklist công việc
 
-**Cập nhật FIN-02B (06/12/2026):** [Bảng, biểu đồ, phương pháp và giới hạn](../05_FIN02B_EVALUATION.md).
+**Cập nhật FIN-02B (06/12/2026):** [Bảng, biểu đồ, phương pháp và giới hạn](../05_MODEL_EVALUATION.md).
 
 - [x] Precision, recall, F1 và confusion matrix của 5 MLP run từ validation prediction tại threshold 0,50.
 - [x] Learning curves của 5 MLP run xuất từ training logs.

@@ -22,7 +22,7 @@ python -m scripts.rebuild_final_submissions --version v6 --output-dir outputs/re
 python -m scripts.rebuild_final_submissions --version v7 --output-dir outputs/rebuilt_fin03
 ```
 
-Lệnh kiểm tra checksum dependency và CSV dựng lại trước khi ghi, không train hoặc thay submission gốc. [Bản đồ source và dependency chain](docs/06_SOURCE_MAP_FIN03.md) phân biệt pipeline chính với script thực nghiệm.
+Lệnh kiểm tra checksum dependency và CSV dựng lại trước khi ghi, không train hoặc thay submission gốc. [Bản đồ source và dependency chain](docs/06_SOURCE_STRUCTURE.md) phân biệt pipeline chính với script thực nghiệm.
 
 ## Dữ liệu
 

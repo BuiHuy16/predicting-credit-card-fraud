@@ -10,9 +10,9 @@
 | Integration | `src/evaluation/metrics.py`, `src/prediction/ensemble.py`, `src/training/{final_cv_ensemble,collect_final_cv}.py` | Metric, ensemble và prior ML/DL đóng băng. |
 | Optimal V6/V7 | `src/training/optimal_v6.py`, `src/training/optimal_v7.py`, `src/training/optimal_v7_finalize.py` | Lịch sử tạo fold artifacts/final CSV; **không chạy lại training** để tái tạo CSV. |
 | Tái tạo CSV | `scripts/rebuild_final_submissions.py` | Entry point chỉ đọc predictions và manifest, tạo CSV V6/V7 mới ở thư mục riêng. |
-| Đánh giá FIN-02B | `scripts/export_fin02b_evaluation.py`, `experiments/evaluation/fin02b/` | Số liệu/biểu đồ đã công bố; giữ nguyên. |
+| Đánh giá FIN-02B | `scripts/export_model_evaluation.py`, `experiments/evaluation/model_analysis/` | Số liệu/biểu đồ đã công bố; giữ nguyên. |
 
-Các file `src/training/deep_optimal_v1.py`, `optimal_v2.py`, `optimal_v3.py`, `optimal_v4.py`, các biến thể `optimal_v5*`, `optimal_v7_ebm_screen.py`, `optimal_v7_loo.py` và các script verify là **mã thực nghiệm/lịch sử**. Một số còn là dependency của V6/V7: V6 import `digit_target_features` từ V1, `encode`/`params` từ V2 và `encode` từ V3; V7 import `encode` từ V3. Giữ nguyên chúng cùng 27 vòng kết quả; không đổi tên hoặc xóa khi chưa xác định hết cách sử dụng.
+Các file `src/training/optimal_v1.py`, `optimal_v2.py`, `optimal_v3.py`, `optimal_v4.py`, các biến thể `optimal_v5*`, `optimal_v7_ebm_screen.py`, `optimal_v7_loo.py` và các script verify là **mã thực nghiệm/lịch sử**. Một số còn là dependency của V6/V7: V6 import `digit_target_features` từ V1, `encode`/`params` từ V2 và `encode` từ V3; V7 import `encode` từ V3. Giữ nguyên chúng cùng 27 vòng kết quả; không xóa khi chưa xác định hết cách sử dụng. Lệnh cũ trong nhật ký V1 dùng tên module `deep_optimal_v1`; entry point hiện tại là `python -m src.training.optimal_v1 <stage>`.
 
 ## Dependency chain của CSV cuối
 

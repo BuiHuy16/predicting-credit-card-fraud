@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs/reproducibility"
-MANIFEST = ROOT / "experiments/reproducibility/fin04_bundle_manifest.json"
+MANIFEST = ROOT / "experiments/reproducibility/reproducibility_manifest.json"
 SUPPORT = (
     "datasets/raw/sample_submission.csv",
     "experiments/deep_optimization/optimal_v6/final_manifest.json",
@@ -29,7 +29,8 @@ Sau đó chạy:
 
 Entry point chỉ đọc artifact, kiểm tra SHA-256 và ghi CSV vào `reproduced/`.
 Danh sách dung lượng/hash từng file nằm ở
-`experiments/reproducibility/fin04_bundle_manifest.json`.
+`experiments/reproducibility/fin04_bundle_manifest.json` inside the historical
+ZIP layout; the repository copy is `experiments/reproducibility/reproducibility_manifest.json`.
 Đây là tái tạo CSV từ saved predictions, không tái lập training từ đầu.
 """
 
@@ -77,7 +78,7 @@ def main() -> None:
     }
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    archive = OUT / "fin04_v6_v7_handoff.zip"
+    archive = OUT / "v6_v7_artifact_bundle.zip"
     OUT.mkdir(parents=True, exist_ok=True)
     if archive.exists():
         raise FileExistsError(archive)

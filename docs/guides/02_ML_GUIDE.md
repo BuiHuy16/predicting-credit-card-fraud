@@ -280,7 +280,7 @@ Nếu chọn XGBoost, thay đổi dependency chỉ được thực hiện như m
 
 ## 11. Deadline và checklist công việc
 
-**Cập nhật FIN-02B (06/12/2026):** [Bảng, biểu đồ, cách tính và giới hạn](../05_FIN02B_EVALUATION.md).
+**Cập nhật FIN-02B (06/12/2026):** [Bảng, biểu đồ, cách tính và giới hạn](../05_MODEL_EVALUATION.md).
 
 - [x] Train–Validation Gap ROC-AUC/AP cho 7 ML run; train score dùng target encoding ngoài fold tái tạo trên training partition, estimator chỉ chạy suy luận.
 - [x] Feature importance lấy từ model đã lưu, có tên feature sau preprocessing và ghi rõ phương pháp.

@@ -2,7 +2,7 @@
 
 ## Kết quả
 
-**Trạng thái: PASS cho tái tạo submission từ saved predictions.** Bộ bàn giao [`outputs/reproducibility/fin04_v6_v7_handoff.zip`](../outputs/reproducibility/fin04_v6_v7_handoff.zip) đã được giải nén vào workspace độc lập `tmp/fin04_verify_final2/`. Từ source và artifact **chỉ trong ZIP**, lệnh `python -m scripts.rebuild_final_submissions` tạo lại cả hai CSV. SHA-256 trùng manifest gốc:
+**Trạng thái: PASS cho tái tạo submission từ saved predictions.** Bộ bàn giao [`outputs/reproducibility/v6_v7_artifact_bundle.zip`](../outputs/reproducibility/v6_v7_artifact_bundle.zip) đã được giải nén vào workspace độc lập `tmp/fin04_verify_final2/`. Từ source và artifact **chỉ trong ZIP**, lệnh `python -m scripts.rebuild_final_submissions` tạo lại cả hai CSV. SHA-256 trùng manifest gốc:
 
 | CSV dựng lại | SHA-256 |
 |---|---|
@@ -13,7 +13,7 @@ Không chạy training, tuning hoặc sửa submission/artifact gốc. Kết qu�
 
 ## Danh sách bàn giao và checksum
 
-Manifest chi tiết [fin04_bundle_manifest.json](../experiments/reproducibility/fin04_bundle_manifest.json) ghi **đường dẫn tương đối, byte và SHA-256 của từng file**. Danh sách gộp theo hai final manifest, không nhân đôi artifact dùng chung:
+Manifest chi tiết [reproducibility_manifest.json](../experiments/reproducibility/reproducibility_manifest.json) ghi **đường dẫn tương đối, byte và SHA-256 của từng file**. Danh sách gộp theo hai final manifest, không nhân đôi artifact dùng chung:
 
 | Nhóm | Số file |
 |---|---:|
@@ -25,8 +25,9 @@ Manifest chi tiết [fin04_bundle_manifest.json](../experiments/reproducibility/
 
 V6 manifest liệt kê 40 artifact; V7 liệt kê 31, trong đó 20 NPZ XGBoost V6 trùng nhau. Thêm EBM V4 và prior reuse, hợp nhất thành **52 artifact**, **88.182.871 byte**. Cả 52 hiện diện, có dung lượng đọc được và SHA-256 khớp manifest nguồn. ZIP còn chứa `sample_submission.csv`, hai final manifest, `scripts/rebuild_final_submissions.py`, `requirements.txt`, bản manifest hợp nhất và `RESTORE_FIN04.md`: tổng **59 file**. Sau giải nén, 57 mục file trong manifest hợp nhất được kiểm tra lại byte và SHA-256.
 
-- **ZIP:** `outputs/reproducibility/fin04_v6_v7_handoff.zip` — **76.325.114 byte** (khoảng 72,8 MiB).
+- **ZIP:** `outputs/reproducibility/v6_v7_artifact_bundle.zip` — **76.325.114 byte** (khoảng 72,8 MiB).
 - **SHA-256 ZIP:** `66e7b2c0af00b07021e2928d1bcd6d94e578a06a7b5e6921749482f2e88ccc00`.
+- Tên ZIP bên ngoài đã được chuẩn hóa; nội dung và SHA-256 không đổi. Bên trong ZIP vẫn dùng đường dẫn lịch sử `experiments/reproducibility/fin04_bundle_manifest.json` để giữ nguyên bộ bàn giao đã kiểm chứng.
 - Bundle bị Git ignore và phải bàn giao riêng; manifest JSON, source đóng gói và hướng dẫn này được giữ trong repo.
 
 ## Khôi phục
@@ -34,7 +35,7 @@ V6 manifest liệt kê 40 artifact; V7 liệt kê 31, trong đó 20 NPZ XGBoost 
 Giải nén ZIP **vào thư mục trống** và giữ nguyên cây đường dẫn. Từ thư mục đó, dùng Python có `numpy`, `pandas`, `scipy` phù hợp với `requirements.txt`:
 
 ```powershell
-Expand-Archive -LiteralPath outputs/reproducibility/fin04_v6_v7_handoff.zip -DestinationPath D:\repro-v6-v7
+Expand-Archive -LiteralPath outputs/reproducibility/v6_v7_artifact_bundle.zip -DestinationPath D:\repro-v6-v7
 Set-Location D:\repro-v6-v7
 python -m scripts.rebuild_final_submissions --version v6 --output-dir reproduced
 python -m scripts.rebuild_final_submissions --version v7 --output-dir reproduced

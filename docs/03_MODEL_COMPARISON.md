@@ -67,6 +67,6 @@ No Kaggle upload or Kaggle score is claimed.
 
 Structured evidence:
 
-- [`experiments/comparison/int02_model_comparison.csv`](../experiments/comparison/int02_model_comparison.csv)
-- [`experiments/comparison/int02_final_selection.json`](../experiments/comparison/int02_final_selection.json)
+- [`experiments/comparison/ensemble_model_comparison.csv`](../experiments/comparison/ensemble_model_comparison.csv)
+- [`experiments/comparison/ensemble_selection.json`](../experiments/comparison/ensemble_selection.json)
 - [`experiments/ml/results.csv`](../experiments/ml/results.csv)

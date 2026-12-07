@@ -23,7 +23,7 @@ from xgboost import XGBClassifier
 from src.data.loading import (BINARY_FEATURES, CATEGORICAL_FEATURES,
                               NUMERIC_FEATURES, load_test, load_train)
 from src.models.ml import make_tree_preprocessor
-from src.training.deep_optimal_v1 import digit_target_features
+from src.training.optimal_v1 import digit_target_features
 from src.training.optimal_v2 import encode as encode_v2, params as params_v2
 from src.training.optimal_v3 import encode as encode_precision
 

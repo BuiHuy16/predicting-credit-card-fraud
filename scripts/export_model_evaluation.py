@@ -21,7 +21,7 @@ from src.models.ml_features import MLFeatureEngineer
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "experiments" / "evaluation" / "fin02b"
+OUT = ROOT / "experiments" / "evaluation" / "model_analysis"
 SPLIT = "stratified-holdout-v1-seed42-val20-34abc885ee94"
 THRESHOLD = 0.5
 ML_RUNS = [
