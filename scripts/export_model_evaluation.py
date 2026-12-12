@@ -1,4 +1,4 @@
-"""Export FIN-02B evidence from frozen models, predictions, and training logs.
+"""Export model evaluation from saved models, predictions, and training logs.
 
 Read-only with respect to all original experiment artifacts. No model fitting.
 """
@@ -214,13 +214,13 @@ def main() -> None:
     ax.set(xticks=[0, 1], yticks=[0, 1], xticklabels=["Pred 0", "Pred 1"],
            yticklabels=["True 0", "True 1"], title="MLP lr0005: validation confusion matrix, p ≥ 0.50")
     save_chart("dl_confusion_matrix_best_mlp.png")
-    # Transcribed from docs/FINAL_EXPERIMENT_SUMMARY.md (user-supplied score table).
+    # Scores and submission filenames are recorded in docs/06_KAGGLE_RESULTS.md.
     kaggle_rows = [
-        ("MLP", "", 0.94320, 0.93858),
-        ("XGBoost", "", 0.94603, 0.94246),
-        ("ML/DL Ensemble", "", 0.94678, 0.94290),
-        ("Optimized Rank Ensemble", "", 0.94658, 0.94245),
-        ("CV Ensemble", "", 0.94638, 0.94242),
+        ("MLP", "submission_dl_tuned_v2_trial.csv", 0.94320, 0.93858),
+        ("XGBoost", "final_submission_xgboost_20261130.csv", 0.94603, 0.94246),
+        ("ML/DL Ensemble", "final_submission_ml_dl_ensemble.csv", 0.94678, 0.94290),
+        ("Optimized Rank Ensemble", "final_submission_optimized.csv", 0.94658, 0.94245),
+        ("CV Ensemble", "final_submission_cv_ensemble.csv", 0.94638, 0.94242),
         ("Optimal V1", "final_submission_optimal_v1_round6.csv", 0.94951, 0.94619),
         ("Optimal V2", "final_submission_optimal_v2.csv", 0.94970, 0.94702),
         ("Optimal V3", "final_submission_optimal_v3.csv", 0.94957, 0.94710),
@@ -241,7 +241,7 @@ def main() -> None:
         label.set_horizontalalignment("right")
     ax.legend()
     save_chart("kaggle_scores.png")
-    print(f"Exported FIN-02B tables/charts to {OUT}")
+    print(f"Exported model evaluation tables/charts to {OUT}")
     print(ml[["model", "train_roc_auc", "validation_roc_auc", "roc_auc_gap_train_minus_validation"]].to_string(index=False))
     print(dl[["run_id", "precision", "recall", "f1", "tn", "fp", "fn", "tp"]].to_string(index=False))
 

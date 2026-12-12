@@ -18,7 +18,7 @@ SUPPORT = (
     "scripts/rebuild_final_submissions.py",
     "requirements.txt",
 )
-RESTORE = """# Khôi phục FIN-04 V6/V7
+RESTORE = """# Khôi phục submission V6/V7
 
 Giải nén toàn bộ ZIP vào một thư mục trống, giữ nguyên cây đường dẫn trong archive.
 Từ thư mục đó, cài `requirements.txt` trong môi trường Python riêng nếu cần.
