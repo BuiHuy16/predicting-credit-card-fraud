@@ -44,11 +44,17 @@ Fit transformer theo fold ngăn rò rỉ trực tiếp từ validation vào feat
 Gọi $TP$, $FP$, $FN$, $TN$ lần lượt là số dương tính đúng, dương tính sai, âm tính sai và âm tính đúng tại ngưỡng $t$. Các đại lượng của đường ROC và đường precision–recall là:
 
 $$
-\begin{aligned}
-\operatorname{TPR}(t)&=\operatorname{Recall}(t)=\frac{TP}{TP+FN},\\
-\operatorname{FPR}(t)&=\frac{FP}{FP+TN},\\
-\operatorname{Precision}(t)&=\frac{TP}{TP+FP}.
-\end{aligned}
+\mathrm{TPR}(t)=\mathrm{Recall}(t)=\frac{TP}{TP+FN}.
+
+$$
+
+$$
+\mathrm{FPR}(t)=\frac{FP}{FP+TN}.
+
+$$
+
+$$
+\mathrm{Precision}(t)=\frac{TP}{TP+FP}.
 $$
 
 ROC-AUC là diện tích dưới đường TPR theo FPR khi quét ngưỡng; tương đương khả năng xếp một fraud cao hơn một non-fraud ngẫu nhiên, tính nửa trọng số cho cặp bằng điểm. Đây là metric chính của cuộc thi và không cần chọn trước ngưỡng.
@@ -56,7 +62,7 @@ ROC-AUC là diện tích dưới đường TPR theo FPR khi quét ngưỡng; tư
 Vì fraud chỉ khoảng 1,67%, ROC-AUC cao vẫn có thể đi cùng nhiều cảnh báo sai tại một ngưỡng. Chỉ số bổ sung là Average Precision (AP), được dự án gọi là PR-AUC:
 
 $$
-\operatorname{AP}=\sum_{k=1}^{K}(R_{k}-R_{k-1})P_{k}.
+\mathrm{AP}=\sum_{k=1}^{K}(R_{k}-R_{k-1})P_{k}.
 $$
 
 Ở điểm cắt thứ $k$ của danh sách score giảm dần, $R_{k}$ là recall và $P_{k}$ là precision. AP dùng tổng không nội suy của average_precision_score, không phải diện tích hình thang. Precision, recall, F1 và confusion matrix ở ngưỡng 0,50 chỉ mô tả dự đoán xác suất tại mốc báo cáo; chúng không dùng để chấm rank score.
@@ -68,11 +74,13 @@ $$
 Logistic Regression là mốc tuyến tính sau one-hot và chuẩn hóa biến số. Mô hình tính logit và xác suất:
 
 $$
-\begin{aligned}
-z(\boldsymbol{x})&=\beta_{0}+\sum_{j=1}^{d}\beta_{j}x_{j},\\
-\hat p(\boldsymbol{x})&=\sigma\!\left(z(\boldsymbol{x})\right)
+z(\boldsymbol{x})=\beta_{0}+\sum_{j=1}^{d}\beta_{j}x_{j}.
+
+$$
+
+$$
+\hat p(\boldsymbol{x})=\sigma\!\left(z(\boldsymbol{x})\right)
 =\frac{1}{1+\mathrm{e}^{-z(\boldsymbol{x})}}.
-\end{aligned}
 $$
 
 Trong đó $\beta_{0}$ là intercept, $\beta_{j}$ là hệ số đặc trưng thứ $j$, còn $\sigma$ là sigmoid. Hệ số được học bằng binary log loss có regularization L2; C=1 điều khiển nghịch đảo cường độ phạt, solver lbfgs và tối đa 1.000 vòng. Trọng số lớp balanced tăng ảnh hưởng fraud trong loss, không bảo đảm hiệu chuẩn xác suất. One-hot tránh áp đặt thứ tự giả cho category.
@@ -96,10 +104,12 @@ Random Forest đạt holdout ROC-AUC 0,924625, AP 0,357432, thấp hơn Logistic
 Ba thuật toán boosting cộng cây tuần tự để sửa sai của mô hình trước, với binary log loss làm mục tiêu cơ sở:
 
 $$
-\begin{aligned}
-F_{m}(\boldsymbol{x})&=F_{m-1}(\boldsymbol{x})+\eta h_{m}(\boldsymbol{x}),\\
-\ell(y,p)&=-y\log p-(1-y)\log(1-p).
-\end{aligned}
+F_{m}(\boldsymbol{x})=F_{m-1}(\boldsymbol{x})+\eta h_{m}(\boldsymbol{x}).
+
+$$
+
+$$
+\ell(y,p)=-y\log p-(1-y)\log(1-p).
 $$
 
 Ở vòng $m$, $h_{m}$ là cây mới và $\eta$ là learning rate; xác suất được suy từ score/logit $F_{m}$. Các thư viện khác nhau về dựng cây và regularization, tạo cơ sở để thử ensemble.
@@ -121,13 +131,19 @@ Phase 1 tạo `risk_flags_count` từ sáu cờ, `amount_to_balance_ratio`, `tim
 MLP nhận biến số đã scale, categorical one-hot và boolean 0/1 dưới dạng float32. Hai hidden layer có 128 và 64 nút, mỗi tầng gồm Linear, ReLU và dropout 0,20; tầng cuối xuất một logit:
 
 $$
-\begin{aligned}
-\boldsymbol{a}_{0}&=\boldsymbol{x},\\
-\boldsymbol{a}_{\ell}&=\operatorname{Dropout}\!\left[
-\operatorname{ReLU}\!\left(W_{\ell}\boldsymbol{a}_{\ell-1}
-+\boldsymbol{b}_{\ell}\right)\right],\\
-\hat p&=\sigma(z).
-\end{aligned}
+\boldsymbol{a}_{0}=\boldsymbol{x}.
+
+$$
+
+$$
+\boldsymbol{a}_{\ell}=\mathrm{Dropout}\!\left[
+\mathrm{ReLU}\!\left(W_{\ell}\boldsymbol{a}_{\ell-1}
++\boldsymbol{b}_{\ell}\right)\right].
+
+$$
+
+$$
+\hat p=\sigma(z).
 $$
 
 $W_{\ell}$ và $\boldsymbol{b}_{\ell}$ là trọng số và bias tầng $\ell$, $z$ là logit đầu ra. ReLU học tương tác phi tuyến; dropout giảm phụ thuộc vào các nút riêng lẻ nhưng không tự xử lý mất cân bằng nhãn.
@@ -135,12 +151,18 @@ $W_{\ell}$ và $\boldsymbol{b}_{\ell}$ là trọng số và bias tầng $\ell$, 
 Huấn luyện dùng BCEWithLogitsLoss trên logit để ổn định số. Với một hàng, hàm mất mát và bước cập nhật Adam có dạng:
 
 $$
-\begin{aligned}
-L(y,z)&=-y\log\sigma(z)-(1-y)\log\!\left(1-\sigma(z)\right),\\
-g_{t}&=\nabla_{\theta}L_{t},\\
-\theta_{t}&=\theta_{t-1}
+L(y,z)=-y\log\sigma(z)-(1-y)\log\!\left(1-\sigma(z)\right).
+
+$$
+
+$$
+g_{t}=\nabla_{\theta}L_{t}.
+
+$$
+
+$$
+\theta_{t}=\theta_{t-1}
 -\eta\frac{\hat m_{t}}{\sqrt{\hat v_{t}}+\epsilon}.
-\end{aligned}
 $$
 
 $\theta$ gồm tham số mạng, $g_{t}$ là gradient, $\hat m_{t}$ và $\hat v_{t}$ là trung bình động bậc một/hai đã hiệu chỉnh độ lệch ([Kingma và Ba](https://arxiv.org/abs/1412.6980)). Baseline v2 có learning rate 0,001, batch 4.096, tối đa 12 epoch; checkpoint chọn theo validation ROC-AUC, dừng sau 3 epoch không tăng ít nhất 0,0001. Loss cập nhật tham số khác metric chọn checkpoint.
@@ -189,7 +211,7 @@ $p_{m}$ là xác suất của model $m$, $w_{m}$ là trọng số. Lưới bư�
 Rank ensemble đổi mỗi vector dự đoán thành thứ hạng rồi cộng có trọng số:
 
 $$
-r_{m}(i)=\frac{\operatorname{rank}_{m}(i)-1}{n-1},
+r_{m}(i)=\frac{\mathrm{rank}_{m}(i)-1}{n-1},
 \qquad
 s_{i}=\sum_{m=1}^{M}w_{m} r_{m}(i).
 $$
@@ -211,7 +233,7 @@ V1 thử cây nông và giả thuyết mẫu chữ số của `amount_usd`, `vel
 Nguyên lý và triển khai. Phép tạo khóa nhân trị tuyệt đối của biến số với 100, làm tròn thành số nguyên, rồi tạo khóa như hai chữ số đầu và hai chữ số cuối. Với khóa $k$, target encoding làm mượt là
 
 $$
-\operatorname{TE}(k)=\frac{s_{k}+\alpha p}{n_{k}+\alpha},\qquad \alpha=30.
+\mathrm{TE}(k)=\frac{s_{k}+\alpha p}{n_{k}+\alpha},\qquad \alpha=30.
 $$
 
 trong đó $n_{k}$ là số hàng có khóa $k$, $s_{k}$ là số fraud của nhóm đó và $p$ là fraud rate của phần train đang fit mapping. Nhóm nhỏ bị kéo về $p$; khóa chưa thấy cũng nhận $p$. Trong từng outer train, `StratifiedKFold(5, shuffle=True, random_state=42)` mã hóa hàng train bằng mapping từ bốn inner fold còn lại; outer validation/test nhận mapping fit trên toàn outer train. V1 thử ba biến số rồi mở rộng lên sáu biến (`hours_since_last_txn`, `distance_from_home_km`, `account_balance_usd` được thêm). Trong phiên bản đầu, tên khóa `cent` và `last2` cùng lấy `scaled % 100`, nên có sự trùng thông tin; V2 bỏ bản trùng này. Đây là hạn chế triển khai đáng lưu ý khi diễn giải số lượng khóa, không phải hai nguồn tín hiệu độc lập.
@@ -219,10 +241,12 @@ trong đó $n_{k}$ là số hàng có khóa $k$, $s_{k}$ là số fraud của nh
 XGBoost digit dùng cây depth 3, tối đa 1.300 estimators, learning rate 0,044, subsample và colsample 0,85, scale_pos_weight 2,3. V1 sàng lọc 3 fold, xác nhận 5 fold. Phương án cuối ghép hai nhánh digit và prior ML/DL:
 
 $$
-\begin{aligned}
-P&=0{,}30XGB+0{,}30CatBoost+0{,}35LightGBM+0{,}05MLP,\\
-R_{6}&=0{,}50D_{6}+0{,}30D_{3}+0{,}20P.
-\end{aligned}
+P=0{,}30XGB+0{,}30CatBoost+0{,}35LightGBM+0{,}05MLP.
+
+$$
+
+$$
+R_{6}=0{,}50D_{6}+0{,}30D_{3}+0{,}20P.
 $$
 
 $D_{6},D_{3}$ là nhánh digit sáu/ba biến; $P$ là probability blend ML/DL từ CV trước đó. Trọng số MLP hiệu dụng trong $R_{6}$ là 1%. Kết quả xác nhận V1: OOF ROC-AUC/AP 0,948943/0,522384; holdout 0,945997/0,508393, tăng 0,001987 ROC-AUC so optimized rank cơ sở. Public/Private đạt 0,94951/0,94619. Gain không thể quy riêng cho một khóa chữ số.
@@ -260,7 +284,7 @@ $$
 Động cơ. Các biến thể V1–V3 vẫn dựa chủ yếu vào XGBoost; thêm seed hay đổi depth có thể tạo dự đoán tương quan mạnh với V2. V4 thử một mô hình có cấu trúc khác: Explainable Boosting Machine (EBM), cùng Logistic Regression và MLP trên bộ precision digit encoding đã được kiểm soát theo fold. EBM thuộc họ mô hình cộng có tương tác cặp giới hạn ([InterpretML](https://interpret.ml/docs/ebm.html)); với phân loại nhị phân có thể viết
 
 $$
-\operatorname{logit}(\hat p)=\beta_{0}+\sum_{j=1}^{d} f_{j}(x_{j})+\sum_{(j,k)\in I}f_{jk}(x_{j},x_{k}).
+\mathrm{logit}(\hat p)=\beta_{0}+\sum_{j=1}^{d} f_{j}(x_{j})+\sum_{(j,k)\in I}f_{jk}(x_{j},x_{k}).
 $$
 
 trong đó $f_{j}$ là hàm học từ một feature, $f_{jk}$ là hiệu ứng cặp và $I$ là tập tương tác được chọn. Cấu trúc cộng cho phép phi tuyến từng biến mà không cần cây sâu; số tương tác giới hạn làm mô hình khác hướng với boosting cây nhiều nhánh.
@@ -284,12 +308,18 @@ RealMLP đạt ROC-AUC 0,942090 trên một fold screen, thấp hơn V4 cùng h�
 V5 dùng cross-fitted logit stacking trên bốn base stream: V2, EBM V4, Logistic V4 và MLP V4. Với OOF prediction $p_{i,m}$ của hàng $i$ từ model $m$, đầu vào meta và xác suất meta là:
 
 $$
-\begin{aligned}
-\tilde p_{i,m}&=\operatorname{clip}(p_{i,m},10^{-6},1-10^{-6}),\\
-z_{i,m}&=\log\!\left(\frac{\tilde p_{i,m}}{1-\tilde p_{i,m}}\right),\\
-\hat p_{i}&=\sigma\!\left(a+\sum_{m=1}^{4}b_{m}
-\operatorname{std}(z_{i,m})\right).
-\end{aligned}
+\tilde p_{i,m}=\mathrm{clip}(p_{i,m},10^{-6},1-10^{-6}).
+
+$$
+
+$$
+z_{i,m}=\log\!\left(\frac{\tilde p_{i,m}}{1-\tilde p_{i,m}}\right).
+
+$$
+
+$$
+\hat p_{i}=\sigma\!\left(a+\sum_{m=1}^{4}b_{m}
+\mathrm{std}(z_{i,m})\right).
 $$
 
 Hàm clip tránh logit vô hạn; std dùng scaler fit trong meta-train fold, $a,b_{m}$ là hệ số Logistic Regression với C=0,1. Mỗi meta fold fit trên bốn fold còn lại; sau OOF meta, mô hình fit trên toàn bộ base OOF để dự đoán holdout/test.
@@ -305,13 +335,23 @@ V6 refit bốn nhánh XGBoost: `numeric_extended` depth 3, `combined` depth 2, `
 Trong V6, $X_{1},X_{2},X_{3},X_{4}$ lần lượt là trung bình prediction test của XGBoost numeric, combined, digit6 và digit3 qua năm fold. $E_{4}$ là dự đoán EBM V4 dùng lại. Prior ML/DL $P$ và công thức cuối là:
 
 $$
-\begin{aligned}
-P&=0{,}30XGB_{\mathrm{prior}}+0{,}30Cat_{\mathrm{prior}}\\
- &\quad+0{,}35LGBM_{\mathrm{prior}}+0{,}05MLP_{\mathrm{prior}},\\
-R_{6}&=0{,}50X_{3}+0{,}30X_{4}+0{,}20P,\\
-V_{2}^{*}&=0{,}40X_{1}+0{,}40X_{2}+0{,}20R_{6},\\
-S_{6}&=0{,}80\,r(V_{2}^{*})+0{,}20\,r(E_{4}).
-\end{aligned}
+P=0{,}30XGB_{\mathrm{prior}}+0{,}30Cat_{\mathrm{prior}}
++0{,}35LGBM_{\mathrm{prior}}+0{,}05MLP_{\mathrm{prior}}.
+
+$$
+
+$$
+R_{6}=0{,}50X_{3}+0{,}30X_{4}+0{,}20P.
+
+$$
+
+$$
+V_{2}^{\ast}=0{,}40X_{1}+0{,}40X_{2}+0{,}20R_{6}.
+
+$$
+
+$$
+S_{6}=0{,}80\,r(V_{2}^{\ast})+0{,}20\,r(E_{4}).
 $$
 
 Các nhánh $X_{j}$ được refit trên dữ liệu nhãn đầy đủ theo fold; $P$ và $E_{4}$ vẫn là prediction cũ. Đây là partial refit, không phải huấn luyện lại toàn hệ thống.
@@ -319,10 +359,10 @@ Các nhánh $X_{j}$ được refit trên dữ liệu nhãn đầy đủ theo fol
 Ở bước cuối, với vector score $\boldsymbol{q}$ gồm 299.984 hàng test, hàm rank được định nghĩa:
 
 $$
-r(q_{i})=\frac{\left[\operatorname{rankdata}(\boldsymbol{q};\,\mathrm{average})\right]_{i}}{n}.
+r(q_{i})=\frac{\left[\mathrm{rankdata}(\boldsymbol{q};\,\mathrm{average})\right]_{i}}{n}.
 $$
 
-Khác ensemble cơ sở, phép rank này chia cho $n$; $S_{6}$ là score xếp hạng, không phải xác suất hiệu chuẩn. Prior ML/DL chiếm 4% trong tổ hợp xác suất $V_{2}^{*}$ (tích hai trọng số 0,20), không phải “4% xác suất đầu ra” sau rank; EBM V4 chiếm 20% ở tầng rank. Holdout cũ đã tham gia refit XGBoost nên CSV V6 không có OOF/holdout độc lập. Public/Private đạt 0,95017/0,94746.
+Khác ensemble cơ sở, phép rank này chia cho $n$; $S_{6}$ là score xếp hạng, không phải xác suất hiệu chuẩn. Prior ML/DL chiếm 4% trong tổ hợp xác suất $V_{2}^{\ast}$ (tích hai trọng số 0,20), không phải “4% xác suất đầu ra” sau rank; EBM V4 chiếm 20% ở tầng rank. Holdout cũ đã tham gia refit XGBoost nên CSV V6 không có OOF/holdout độc lập. Public/Private đạt 0,95017/0,94746.
 
 ![Hình 4. Kiến trúc ensemble cuối của V6 và V7.](outputs/figures/figure_04_final_ensemble.png)
 
@@ -335,10 +375,10 @@ V6 còn dùng EBM cũ, nên V7 thử refit EBM trên nhiều nhãn hơn. Một t
 Để hoàn tất EBM mà không vượt giới hạn RAM, V7 chỉ giữ ma trận test cần thiết và dùng một worker. Năm fold EBM trên toàn bộ nhãn hoàn tất; mỗi fold fit 559.968 hàng, precision digit encoding theo inner 5 fold, max_bins 128, max_interaction_bins 32, tám tương tác, learning rate 0,03, tối đa 3.000 vòng và early stopping 75. Bộ đặc trưng và trọng số ensemble giữ như V4. Bước tổng hợp dùng 20 prediction fold XGBoost của V6, trung bình năm prediction EBM V7 thành $E_{7}$, và giữ prior ML/DL. Công thức thay đúng nhánh EBM:
 
 $$
-S_{7}=0{,}80\,r(V_{2}^{*})+0{,}20\,r(E_{7}).
+S_{7}=0{,}80\,r(V_{2}^{\ast})+0{,}20\,r(E_{7}).
 $$
 
-$E_{7}$ là dự đoán EBM refit; $V_{2}^{*}$ và $r$ giống V6. V7 vẫn là partial refit của toàn hệ thống vì prior ML/DL chưa refit.
+$E_{7}$ là dự đoán EBM refit; $V_{2}^{\ast}$ và $r$ giống V6. V7 vẫn là partial refit của toàn hệ thống vì prior ML/DL chưa refit.
 
 Thử Leave-One-Out và capacity screen chỉ đánh giá thành phần trên giao thức cũ, không đo chất lượng tổ hợp $S_{7}$ sau refit. Holdout cũ đã xuất hiện trong training fold XGBoost và EBM; không có OOF/holdout độc lập mới cho CSV V7. Điểm Kaggle là Public 0,95024, Private 0,94738. Việc Public cao hơn V6 0,00007 nhưng Private thấp hơn 0,00008 cho thấy không có cơ sở nói V7 nhìn chung tốt hơn V6; thay EBM làm đổi thứ tự một số giao dịch và hai phần test ẩn phản hồi khác nhau với thay đổi nhỏ này.
 
