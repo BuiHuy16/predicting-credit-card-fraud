@@ -1,19 +1,24 @@
-﻿# Dự đoán gian lận giao dịch thẻ tín dụng
+﻿# Predicting Credit Card Fraud
 
-Dự án môn Học máy dự đoán `is_fraud` cho Kaggle Playground Series S6E11. Nhóm triển khai hai giai đoạn: (1) khảo sát dữ liệu, xây dựng và so sánh ML, DL, ensemble cơ sở; (2) thử nghiệm Optimal V1–V7. Metric chính là ROC-AUC. OOF và holdout là đánh giá nội bộ; Public và Private là điểm trên hai phần test ẩn của Kaggle. Cột `is_fraud` trong submission nhận giá trị trong `[0, 1]`: model đơn lẻ thường xuất xác suất dự đoán, còn rank blend xuất *prediction score*. Với ROC-AUC, score chủ yếu cần bảo toàn thứ tự xếp hạng; rank score không mặc nhiên là xác suất đã hiệu chuẩn. Không diễn giải giá trị `0,8` của rank score là rủi ro gian lận 80%.
+Bài tập lớn Học máy dự đoán `is_fraud` trên dữ liệu của [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11). Chỉ số đánh giá chính là ROC-AUC.
 
-Trong 12 submission đã ghi nhận, **Optimal V6 có Private ROC-AUC cao nhất 0,94746** và **Optimal V7 có Public ROC-AUC cao nhất 0,95024**. Hai phiên bản dùng refit full-data nên không có holdout/OOF trung thực mới cho chính CSV cuối. Bảng đầy đủ và ảnh minh chứng nằm tại [kết quả Kaggle](docs/06_KAGGLE_RESULTS.md).
+## Phương pháp tiếp cận
 
-## Tài liệu
+Nhóm thực hiện hai giai đoạn: xây dựng mô hình cơ sở từ EDA, ML, MLP, đánh giá và ensemble; sau đó nghiên cứu các biến thể Optimal V1–V7. Mô hình đơn lẻ xuất xác suất dự đoán, còn rank ensemble xuất score xếp hạng trong `[0, 1]`; score này không mặc nhiên là xác suất đã hiệu chuẩn. OOF và holdout là kết quả nội bộ, tách biệt với điểm Public/Private trên test ẩn của Kaggle.
 
-| Giai đoạn | Tài liệu |
-|---|---|
-| Mô hình cơ sở | [Phân tích dữ liệu](docs/01_DATA_ANALYSIS.md), [giao thức đánh giá](docs/02_VALIDATION_PROTOCOL.md), [triển khai mô hình](docs/03_MODEL_IMPLEMENTATION.md), [đánh giá mô hình](docs/04_MODEL_EVALUATION.md) |
-| Nghiên cứu cải tiến | [Optimal V1–V7](docs/05_MODEL_OPTIMIZATION.md), [điểm Kaggle](docs/06_KAGGLE_RESULTS.md), [tái tạo submission](docs/07_REPRODUCIBILITY.md) |
+## Kết quả thực nghiệm nổi bật
 
-`experiments/` giữ nguyên log, cấu hình, metric, CSV kết quả và manifest theo từng run. Ảnh chụp Kaggle nằm trong `docs/evidences/`.
+| Submission | Public ROC-AUC | Private ROC-AUC |
+|---|---:|---:|
+| MLP | 0.94320 | 0.93858 |
+| XGBoost | 0.94603 | 0.94246 |
+| ML/DL Ensemble | 0.94678 | 0.94290 |
+| Optimal V6 | 0.95017 | **0.94746** |
+| Optimal V7 | **0.95024** | 0.94738 |
 
-## Cấu trúc repository
+V6 có Private cao nhất, V7 có Public cao nhất trong 12 submission được ghi nhận. V6 refit bốn nhánh XGBoost trên toàn bộ dữ liệu, nhưng dùng lại dự đoán EBM V4 và prior ML/DL. V7 refit EBM trên toàn bộ dữ liệu, dùng lại XGBoost V6 và prior ML/DL. Vì phần holdout cũ đã tham gia refit, không có metric OOF/holdout độc lập mới cho hai CSV cuối. Bảng đủ 12 kết quả và ảnh minh chứng nằm tại [kết quả Kaggle](docs/06_KAGGLE_RESULTS.md).
+
+## Cấu trúc dự án
 
 | Thư mục | Nội dung |
 |---|---|
@@ -22,11 +27,12 @@ Trong 12 submission đã ghi nhận, **Optimal V6 có Private ROC-AUC cao nhất
 | `configs/` | Cấu hình ML và các run MLP |
 | `src/data/`, `src/models/` | Đọc dữ liệu, tiền xử lý, feature engineering và model |
 | `src/training/`, `src/prediction/`, `src/evaluation/` | Huấn luyện, suy luận, ensemble và metric |
+| `scripts/` | Kiểm chứng EDA, xuất phân tích và tái tạo submission từ artifact |
 | `experiments/` | Kết quả và nhật ký nghiên cứu |
 | `outputs/` | Model, prediction, submission và artifact bundle sinh ra |
 | `tests/` | Kiểm thử dữ liệu, split, pipeline và prediction |
 
-## Cài đặt
+## Cài đặt môi trường
 
 Môi trường đã được kiểm chứng với **Python 3.12.7** trên Windows. Từ thư mục gốc repository, cài dependency trong `requirements.txt`:
 
@@ -38,7 +44,7 @@ python -m pip install -r requirements.txt
 
 Trên macOS/Linux, kích hoạt bằng `source .venv/bin/activate`. Dữ liệu gốc cần có tại `datasets/raw/`. Model và checkpoint có thể bị Git ignore; lệnh suy luận cần đúng artifact của run tương ứng.
 
-## Chạy quy trình cơ sở
+## Chạy EDA, training, prediction và testing
 
 Chạy notebook EDA bằng Jupyter (đã khai báo trong `requirements.txt`):
 
@@ -67,8 +73,17 @@ Với DL, ba tệp config, checkpoint và preprocessor phải thuộc cùng `run
 Nếu đã có `outputs/reproducibility/v6_v7_artifact_bundle.zip`, giải nén vào thư mục trống, giữ nguyên cây đường dẫn rồi chạy từ gốc thư mục đã giải nén:
 
 ```powershell
-python -m scripts.rebuild_final_submissions --version v6 --output-dir outputs/rebuilt_review
-python -m scripts.rebuild_final_submissions --version v7 --output-dir outputs/rebuilt_review
+python -m scripts.rebuild_final_submissions --version v6 --output-dir outputs/rebuilt
+python -m scripts.rebuild_final_submissions --version v7 --output-dir outputs/rebuilt
 ```
 
 Script kiểm tra checksum của artifact và CSV đầu ra. Đây là cách dựng lại submission từ prediction đã lưu, không huấn luyện lại mô hình. Hướng dẫn bundle và hash kỳ vọng nằm tại [07_REPRODUCIBILITY.md](docs/07_REPRODUCIBILITY.md).
+
+## Tài liệu kỹ thuật
+
+| Giai đoạn | Tài liệu |
+|---|---|
+| Mô hình cơ sở | [Phân tích dữ liệu](docs/01_DATA_ANALYSIS.md), [giao thức đánh giá](docs/02_VALIDATION_PROTOCOL.md), [triển khai mô hình](docs/03_MODEL_IMPLEMENTATION.md), [đánh giá mô hình](docs/04_MODEL_EVALUATION.md) |
+| Nghiên cứu cải tiến | [Optimal V1–V7](docs/05_MODEL_OPTIMIZATION.md), [điểm Kaggle](docs/06_KAGGLE_RESULTS.md), [tái tạo submission](docs/07_REPRODUCIBILITY.md) |
+
+`experiments/` lưu log, cấu hình, metric, CSV kết quả và manifest theo từng run; ảnh chụp Kaggle nằm trong `docs/evidences/`.
