@@ -1,120 +1,89 @@
-# Predicting Credit Card Fraud
+﻿# Predicting Credit Card Fraud
 
-Dự án bài tập lớn môn Học máy xây dựng, đánh giá và so sánh các mô hình Machine
-Learning/Deep Learning cho bài toán dự đoán xác suất `is_fraud` trên Kaggle
-Playground Series S6E11.
+Bài tập lớn Học máy dự đoán `is_fraud` trên dữ liệu của [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11). Chỉ số đánh giá chính là ROC-AUC.
 
-Repository hiện có data audit, notebook EDA, validation protocol, ML/DL training
-và inference pipelines, tests và experiment metadata. So sánh thực tế và quyết
-định model cuối gần nhất được ghi tại
-[`experiments/comparison/summary.md`](experiments/comparison/summary.md);
-baseline tích hợp ML/DL được ghi tại
-[`docs/03_MODEL_COMPARISON.md`](docs/03_MODEL_COMPARISON.md). Model checkpoints,
-serialized ML pipelines và submissions là generated artifacts bị `.gitignore`
-loại khỏi Git; cần có các artifact tương ứng trong workspace để chạy inference.
+## Phương pháp tiếp cận
 
-## Tái tạo submission Optimal V6/V7 từ artifact đã lưu
+Nhóm thực hiện hai giai đoạn: xây dựng mô hình cơ sở từ EDA, ML, MLP, đánh giá và ensemble; sau đó nghiên cứu các biến thể Optimal V1–V7. Mô hình đơn lẻ xuất xác suất dự đoán, còn rank ensemble xuất score xếp hạng trong `[0, 1]`; score này không mặc nhiên là xác suất đã hiệu chuẩn. OOF và holdout là kết quả nội bộ, tách biệt với điểm Public/Private trên test ẩn của Kaggle.
 
-Từ thư mục gốc, dùng entry point chỉ đọc prediction NPZ và manifest; chọn thư mục đầu ra mới, tách khỏi `outputs/submissions/`:
+## Kết quả thực nghiệm nổi bật
 
-```powershell
-python -m scripts.rebuild_final_submissions --version v6 --output-dir outputs/rebuilt_fin03
-python -m scripts.rebuild_final_submissions --version v7 --output-dir outputs/rebuilt_fin03
-```
+| Submission | Public ROC-AUC | Private ROC-AUC |
+|---|---:|---:|
+| MLP | 0.94320 | 0.93858 |
+| XGBoost | 0.94603 | 0.94246 |
+| ML/DL Ensemble | 0.94678 | 0.94290 |
+| Optimal V6 | 0.95017 | **0.94746** |
+| Optimal V7 | **0.95024** | 0.94738 |
 
-Lệnh kiểm tra checksum dependency và CSV dựng lại trước khi ghi, không train hoặc thay submission gốc. [Bản đồ source và dependency chain](docs/06_SOURCE_STRUCTURE.md) phân biệt pipeline chính với script thực nghiệm.
+V6 có Private cao nhất, V7 có Public cao nhất trong 12 submission được ghi nhận. V6 refit bốn nhánh XGBoost trên toàn bộ dữ liệu, nhưng dùng lại dự đoán EBM V4 và prior ML/DL. V7 refit EBM trên toàn bộ dữ liệu, dùng lại XGBoost V6 và prior ML/DL. Vì phần holdout cũ đã tham gia refit, không có metric OOF/holdout độc lập mới cho hai CSV cuối. Bảng đủ 12 kết quả và ảnh minh chứng nằm tại [kết quả Kaggle](docs/06_KAGGLE_RESULTS.md).
 
-## Dữ liệu
+## Cấu trúc dự án
 
-Các tệp dữ liệu hiện có được giữ nguyên tại:
+| Thư mục | Nội dung |
+|---|---|
+| `datasets/raw/` | `train.csv`, `test.csv`, `sample_submission.csv` |
+| `notebooks/` | Notebook EDA |
+| `configs/` | Cấu hình ML và các run MLP |
+| `src/data/`, `src/models/` | Đọc dữ liệu, tiền xử lý, feature engineering và model |
+| `src/training/`, `src/prediction/`, `src/evaluation/` | Huấn luyện, suy luận, ensemble và metric |
+| `scripts/` | Kiểm chứng EDA, xuất phân tích và tái tạo submission từ artifact |
+| `experiments/` | Kết quả và nhật ký nghiên cứu |
+| `outputs/` | Model, prediction, submission và artifact bundle sinh ra |
+| `tests/` | Kiểm thử dữ liệu, split, pipeline và prediction |
 
-- `datasets/raw/train.csv`
-- `datasets/raw/test.csv`
-- `datasets/raw/sample_submission.csv`
+## Cài đặt môi trường
 
-
-## Cấu trúc repository
-
-```text
-.
-├── configs/                  # Cấu hình ML và các run DL
-├── datasets/
-│   ├── raw/                  # Các CSV gốc, chỉ đọc
-│   │   ├── train.csv
-│   │   ├── test.csv
-│   │   └── sample_submission.csv
-│   └── processed/            # Dữ liệu sinh ra sau nếu thực sự cần
-├── docs/                     # Tài liệu dự án
-├── experiments/
-│   ├── ml/                    # Kết quả, manifests ML
-│   ├── dl/                    # Config, metrics và validation predictions DL
-│   └── comparison/            # Bảng so sánh và quyết định INT-02
-├── notebooks/                # Notebook khảo sát và thử nghiệm có kiểm soát
-├── outputs/
-│   ├── models/               # Model và checkpoint sinh tự động
-│   ├── figures/              # Biểu đồ sinh tự động
-│   ├── logs/                 # Log chạy sinh tự động
-│   └── submissions/          # Các submission.csv sinh tự động
-├── src/
-│   ├── __init__.py
-│   ├── data/                 # Đọc dữ liệu, split và preprocessing
-│   ├── models/               # ML feature engineering và MLP
-│   ├── training/             # ML/DL training workflows
-│   ├── evaluation/           # Validation metrics
-│   └── prediction/           # ML/DL inference, ensemble và submission checks
-├── tests/                    # Kiểm thử tự động
-├── .gitignore                # Quy tắc loại trừ tệp cục bộ/sinh tự động
-├── README.md                 # Tổng quan và hướng dẫn sử dụng dự án
-├── requirements.txt          # Dependency nền tảng
-└── roadmap.md                # Kế hoạch dự án, giữ tại thư mục gốc
-```
-
-## Thiết lập môi trường
-
-Khuyến nghị Python 3.10 trở lên. Từ thư mục gốc của repository:
+Môi trường đã được kiểm chứng với **Python 3.12.7** trên Windows. Từ thư mục gốc repository, cài dependency trong `requirements.txt`:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Trên macOS/Linux, kích hoạt môi trường bằng:
+Trên macOS/Linux, kích hoạt bằng `source .venv/bin/activate`. Dữ liệu gốc cần có tại `datasets/raw/`. Model và checkpoint có thể bị Git ignore; lệnh suy luận cần đúng artifact của run tương ứng.
 
-```bash
-source .venv/bin/activate
+## Chạy EDA, training, prediction và testing
+
+Chạy notebook EDA bằng Jupyter (đã khai báo trong `requirements.txt`):
+
+```powershell
+python -m jupyter lab
 ```
 
-Lệnh cài đặt chỉ là hướng dẫn; giai đoạn khởi tạo này không tự động cài bất kỳ
-thư viện nào.
+Trong giao diện, mở `notebooks/01_eda.ipynb`, chọn kernel của `.venv` và chạy các cell theo thứ tự. Notebook tự tìm gốc dự án khi được mở từ `notebooks/`. Giao thức chia dữ liệu cố định được mô tả tại [02_VALIDATION_PROTOCOL.md](docs/02_VALIDATION_PROTOCOL.md).
 
-## Quy trình và kiểm thử
+```powershell
+python -m src.training.train_ml --model all --config configs/ml.yaml
+python -m src.training.train_dl --config configs/dl_v2.yaml
+```
 
-1. Dùng `docs/02_VALIDATION_PROTOCOL.md` và artifact validation IDs làm nguồn sự thật
-   cho split, feature contract và metric.
-2. Chạy ML theo config bằng `python -m src.training.train_ml --model all`.
-   Mỗi lần chạy sinh run IDs mới, model artifacts, validation/test predictions và
-   manifests; không tái sử dụng tên run cũ.
-3. Với submission DL, chỉ dùng checkpoint, preprocessor và config cùng một `run_id`;
-   inference CLI hỗ trợ `--checkpoint`, `--preprocessor`, `--config` và `--output`.
-4. Chạy tests. Nếu môi trường Windows không cho pytest quét temp mặc định, dùng
-   thư mục tạm bị ignore trong workspace:
+Lệnh training tạo run và artifact mới. Các lệnh prediction dưới đây ghi CSV vào `outputs/submissions/`; đường dẫn sau `--output` cần mới hoặc được chọn có chủ ý để tránh ghi đè. Để tạo prediction từ model ML hoặc DL đã lưu:
 
-   ```powershell
-   New-Item -ItemType Directory -Force tmp\pytest | Out-Null
-   python -m pytest -q --basetemp tmp\pytest
-   ```
-5. Đối chiếu validation predictions theo ID, label và `split_id`; xem
-   [`docs/03_MODEL_COMPARISON.md`](docs/03_MODEL_COMPARISON.md) trước khi chọn model.
-6. Inference chỉ tạo CSV riêng tại đường dẫn `--output`; kiểm tra lại với
-   `sample_submission.csv`. Không upload Kaggle tự động.
+```powershell
+python -m src.prediction.predict_ml --config configs/ml.yaml --output outputs/submissions/ml_review.csv
+python -m src.prediction.predict_dl --config experiments/dl/dl_mlp_seed42_baseline_v2/config.yaml --checkpoint outputs/models/dl_mlp_seed42_baseline_v2.pt --preprocessor experiments/dl/dl_mlp_seed42_baseline_v2/preprocessor.joblib --output outputs/submissions/dl_review.csv
+```
 
-## Nguyên tắc làm việc
+Với DL, ba tệp config, checkpoint và preprocessor phải thuộc cùng `run_id`. Có thể chạy kiểm thử bằng `python -m pytest -q`. Trên Windows, nếu pytest không ghi được thư mục tạm mặc định, tạo `tmp/pytest` rồi dùng `python -m pytest -q --basetemp tmp/pytest`.
 
-- Không chỉnh sửa dữ liệu gốc; mọi sản phẩm trung gian phải được tái tạo bằng mã.
-- Không commit dữ liệu lớn, checkpoint, hình vẽ hoặc submission sinh tự động.
-- Không lưu khóa API, token, thông tin đăng nhập hoặc cấu hình bí mật trong Git.
-- Mọi quyết định về thuật toán, validation và metric phải được đưa ra sau bước
-  khảo sát dữ liệu và được ghi nhận trong tài liệu/thực nghiệm.
+## Tái tạo submission V6/V7
 
+Nếu đã có `outputs/reproducibility/v6_v7_artifact_bundle.zip`, giải nén vào thư mục trống, giữ nguyên cây đường dẫn rồi chạy từ gốc thư mục đã giải nén:
+
+```powershell
+python -m scripts.rebuild_final_submissions --version v6 --output-dir outputs/rebuilt
+python -m scripts.rebuild_final_submissions --version v7 --output-dir outputs/rebuilt
+```
+
+Script kiểm tra checksum của artifact và CSV đầu ra. Đây là cách dựng lại submission từ prediction đã lưu, không huấn luyện lại mô hình. Hướng dẫn bundle và hash kỳ vọng nằm tại [07_REPRODUCIBILITY.md](docs/07_REPRODUCIBILITY.md).
+
+## Tài liệu kỹ thuật
+
+| Giai đoạn | Tài liệu |
+|---|---|
+| Mô hình cơ sở | [Phân tích dữ liệu](docs/01_DATA_ANALYSIS.md), [giao thức đánh giá](docs/02_VALIDATION_PROTOCOL.md), [triển khai mô hình](docs/03_MODEL_IMPLEMENTATION.md), [đánh giá mô hình](docs/04_MODEL_EVALUATION.md) |
+| Nghiên cứu cải tiến | [Optimal V1–V7](docs/05_MODEL_OPTIMIZATION.md), [điểm Kaggle](docs/06_KAGGLE_RESULTS.md), [tái tạo submission](docs/07_REPRODUCIBILITY.md) |
+
+`experiments/` lưu log, cấu hình, metric, CSV kết quả và manifest theo từng run; ảnh chụp Kaggle nằm trong `docs/evidences/`.

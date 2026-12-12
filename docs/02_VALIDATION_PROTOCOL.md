@@ -48,7 +48,7 @@ Trước khi chạy mô hình, xác nhận số dòng và số fraud khớp vớ
 
 ### Quy tắc sinh artifact
 
-Artifact được tạo bằng phép xếp hạng băm SHA-256 có seed và nhãn riêng cho từng hàng, sau đó chọn đúng 20% ID trong từng lớp (làm tròn đến số nguyên gần nhất). Danh sách cuối được sắp xếp theo ID. Quy tắc này không phụ thuộc thứ tự lấy mẫu của thư viện ML; CSV đã lưu là nguồn sự thật cho mọi lần chạy.
+Artifact được tạo bằng phép xếp hạng băm SHA-256 có seed và nhãn riêng cho từng hàng, sau đó chọn đúng 20% ID trong từng lớp (làm tròn đến số nguyên gần nhất). Danh sách cuối được sắp xếp theo ID. Quy tắc này không phụ thuộc thứ tự lấy mẫu của thư viện ML; các lần chạy dùng CSV ID đã lưu để xác định cùng một split.
 
 SHA-256 của chuỗi ID validation đã sắp xếp, mỗi ID một dòng và có newline cuối: `34abc885ee94d882d7d8fe2b14eedbb0eb2ff2e7b4c925247369f2b5dc0ad652`.
 
@@ -85,3 +85,11 @@ Code dùng chung nằm trong `src/data/loading.py`, `src/data/splitting.py` và 
 ## 6. Hạn chế và xem xét lại
 
 Đây là một holdout đơn, phù hợp để các thành viên có baseline chung và chạy nhanh; kết quả có thể phụ thuộc cách chia. Sau khi có mô hình ứng viên, có thể kiểm tra độ ổn định bằng cross-validation stratified trong phần training, nhưng validation holdout này vẫn là mốc so sánh chung cho báo cáo. Không thay split giữa chừng; nếu có bằng chứng mới về nhóm/thời gian hoặc feature leakage, tạo phiên bản protocol mới, split ID mới và chạy lại các mô hình cần so sánh.
+
+## Cross validation và OOF trong giai đoạn tối ưu
+
+Các script `src/training/optimal_v1.py` đến `optimal_v7.py` dùng `StratifiedKFold` cho những phép thử có xác nhận theo fold. **Outer fold** tách một phần hàng để đánh giá; model và các transformer học thống kê chỉ fit trên phần còn lại. Với Target Encoding trong `src/models/ml_features.py`, **inner fold** lại chia phần train của outer fold: giá trị mã hóa cho một hàng train được tính từ các hàng khác, còn ánh xạ dùng cho outer validation và test chỉ học từ outer train. Cách lồng fold này tránh cho nhãn của chính hàng đánh giá đi vào feature của nó.
+
+Ghép prediction trên các outer validation fold tạo **OOF**: mỗi hàng được dự đoán bởi model không fit trên hàng đó. Thử nghiệm sơ bộ với 3-fold và xác nhận 5-fold có fold assignment khác nhau nên chỉ đối chiếu có điều kiện; so sánh ứng viên cuối nên dùng cùng hàng và cùng outer fold. Holdout 20% cố định được báo cáo riêng. Stacking ở `src/training/final_cv_ensemble.py` và các vòng V5 fit meta-model trên base OOF; nếu trọng số, kiến trúc hoặc meta-model được chọn nhiều lần trên cùng OOF/holdout, điểm báo cáo có thể lạc quan dù từng base prediction là out-of-fold. V6/V7 refit trên toàn bộ dữ liệu được phép dùng để học; holdout cũ đã nằm trong tập fit nên không còn là tập kiểm tra độc lập cho submission cuối. Public/Private là metric khác trên test ẩn, không thay cho OOF/holdout.
+
+Cross-fitted stacking vòng 19 còn loại hàng meta-validation khỏi lần fit meta-model dự đoán chính hàng đó. Cách này hạn chế leakage trực tiếp ở tầng meta, nhưng **không phải Nested CV của toàn bộ quy trình**: base OOF dùng cùng 5 fold cố định, còn lựa chọn base model, feature, blend và meta-model đã dựa trên các kết quả của quá trình nghiên cứu. Nested CV đúng nghĩa cần một vòng đánh giá ngoài độc lập, trong đó toàn bộ lựa chọn và tuning được làm lại chỉ trên phần train của từng vòng ngoài. Vì vậy OOF stack và holdout đã được xem nhiều lần không đo được đầy đủ sai lệch do chọn mô hình qua nhiều thử nghiệm; cần đọc chúng như bằng chứng nội bộ có giới hạn.

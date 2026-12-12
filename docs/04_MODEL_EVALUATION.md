@@ -1,4 +1,4 @@
-# FIN-02B — Đánh giá bổ sung từ artifact đã có
+# Đánh giá mô hình cơ sở
 
 **Phạm vi:** 7 ML run ngày 30/11, 5 MLP run, và 12 điểm Kaggle đã tổng hợp. Không train/tune lại, không thay logic model, không đánh giá lại V6/V7 trên holdout cũ. Script xuất số liệu/biểu đồ: [`scripts/export_model_evaluation.py`](../scripts/export_model_evaluation.py), chạy bằng `python -m scripts.export_model_evaluation`. Dữ liệu xuất nằm trong [`experiments/evaluation/model_analysis/`](../experiments/evaluation/model_analysis/).
 
@@ -25,7 +25,7 @@ Random Forest và hai LightGBM có gap lớn hơn các run còn lại trên cùn
 
 Ở XGBoost feature mở rộng (`20261130_191040`), ba feature đứng đầu theo gain chuẩn hóa là `cvv_retry_count` **0.1441**, `risk_flags_count` **0.1397**, `ip_country_mismatch` **0.1143**. Chúng mô tả các phép chia cây đóng góp nhiều cho mục tiêu của model, không phải mức tăng ROC-AUC nếu bỏ feature. `risk_flags_count` là biến tổ hợp; các đặc trưng nguồn và thời điểm khả dụng cần được đối chiếu trước khi diễn giải thực tế. [Bảng importance mọi ML run](../experiments/evaluation/model_analysis/ml_feature_importance.csv); [top 15 XGBoost](../experiments/evaluation/model_analysis/ml_feature_importance_top15.png).
 
-**Error analysis** cho chính XGBoost feature mở rộng trên validation tại ngưỡng 0,50: TN **137.402**, FP **252**, FN **1.626**, TP **712**; precision **0.7386**, recall **0.3045**. Model bỏ sót 1.626/2.338 fraud ở ngưỡng này. Trong số FN, 232 có score dưới 0,01; 334 nằm trong [0,25; 0,50). Online có 639 FN, là **số đếm tuyệt đối** trên nhóm lớn nhất, không đủ để kết luận rủi ro tương đối cao hơn các channel khác. [Bảng theo score](../experiments/evaluation/model_analysis/ml_error_score_bands.csv), [theo channel](../experiments/evaluation/model_analysis/ml_error_by_channel.csv), [biểu đồ](../experiments/evaluation/model_analysis/ml_error_score_bands.png). Các phân nhóm này chỉ mô tả lỗi trên validation, không được dùng để tune model/ngưỡng trong FIN-02B.
+**Error analysis** cho chính XGBoost feature mở rộng trên validation tại ngưỡng 0,50: TN **137.402**, FP **252**, FN **1.626**, TP **712**; precision **0.7386**, recall **0.3045**. Model bỏ sót 1.626/2.338 fraud ở ngưỡng này. Trong số FN, 232 có score dưới 0,01; 334 nằm trong [0,25; 0,50). Online có 639 FN, là **số đếm tuyệt đối** trên nhóm lớn nhất, không đủ để kết luận rủi ro tương đối cao hơn các channel khác. [Bảng theo score](../experiments/evaluation/model_analysis/ml_error_score_bands.csv), [theo channel](../experiments/evaluation/model_analysis/ml_error_by_channel.csv), [biểu đồ](../experiments/evaluation/model_analysis/ml_error_score_bands.png). Các phân nhóm này chỉ mô tả lỗi trên validation, không được dùng để điều chỉnh model hoặc ngưỡng trong lần phân tích này.
 
 ## DL: ngưỡng, confusion matrix và learning curves
 
@@ -41,6 +41,15 @@ Tất cả metric theo nhãn dùng ngưỡng **0,50**. Với run LR 0,0005 (ROC-
 
 Learning curves lấy nguyên các cột `epoch`, `train_loss`, `validation_loss`, `validation_roc_auc`, `validation_pr_auc`, `learning_rate`, `epoch_seconds` trong 5 `train_log.csv`; [bảng ghép](../experiments/evaluation/model_analysis/dl_learning_curves.csv) và [biểu đồ](../experiments/evaluation/model_analysis/dl_learning_curves.png). Các run v2 thường dừng sau 11 epoch, run LR 0,0005 sau 12 epoch, pos weight sau 8 epoch. Validation ROC-AUC của LR 0,0005 ở best checkpoint/epoch 11 là **0.940281**; biểu đồ theo epoch cho thấy quá trình hội tụ và mức ổn định, không chứng minh hiệu năng trên test ẩn. BCE loss của run pos weight dùng hàm mất mát có trọng số nên không so trực tiếp độ lớn loss với run không trọng số. Không có train ROC-AUC theo epoch trong log; không suy ra gap ROC-AUC của DL.
 
-## Kaggle
 
-Điểm của 12 submission và giới hạn nguồn được ghi riêng tại [04_KAGGLE_SUBMISSION.md](04_KAGGLE_SUBMISSION.md). [CSV](../experiments/evaluation/model_analysis/kaggle_submissions.csv) và [biểu đồ](../experiments/evaluation/model_analysis/kaggle_scores.png) sao lại các điểm đã được người dùng cung cấp. Public/Private dùng test ẩn và không gắn với threshold 0,50 hoặc gap trên split nội bộ.
+## Ensemble và phạm vi so sánh
+
+So sánh từng model và ensemble ML/DL trên cùng validation ID được lưu tại [`experiments/comparison/model_comparison.csv`](../experiments/comparison/model_comparison.csv) và [`ensemble_model_comparison.csv`](../experiments/comparison/ensemble_model_comparison.csv). Ba mốc dưới đây lấy từ `ensemble_selection.json`, `optimized_submission_manifest.json` và `final_cv_ensemble_seed42/manifest.json`, đều trên holdout 139.992 hàng cùng split ID. OOF của CV ensemble chỉ tính trên 559.968 hàng còn lại, nên để ở cột riêng.
+
+| Ứng viên | Trọng số XGBoost / CatBoost / LightGBM / MLP | OOF ROC-AUC | Holdout ROC-AUC | Holdout AP |
+|---|---|---:|---:|---:|
+| Probability Ensemble cơ sở | 0,40 / 0,30 / 0,25 / 0,05 | — | 0,943525 | 0,494312 |
+| Optimized Rank Ensemble, feature mở rộng | 0,30 / 0,30 / 0,35 / 0,05 | — | 0,944010 | 0,496160 |
+| CV Ensemble, rank average | 0,30 / 0,30 / 0,35 / 0,05 | 0,946629 | 0,943855 | 0,496070 |
+
+Probability Ensemble cộng xác suất; Optimized Rank Ensemble cộng rank chuẩn hóa và chọn trọng số trên lưới bước 0,05 (969 tổ hợp mỗi lượt search). CV Ensemble fit lại bốn base model trong 5 outer fold, dùng cùng trọng số rank; `manifest.json` cũng ghi probability average và logistic stack. Rank average có holdout ROC-AUC cao nhất trong ba ứng viên CV mới, nhưng **thấp hơn** Optimized Rank Ensemble trước đó khoảng 0,000155 trên cùng holdout. Logistic stack đạt holdout 0,943498, nên không được chọn. Đây là bằng chứng không đủ để gọi CV Ensemble là cải thiện so với mốc trước. `experiments/comparison/summary.md` là snapshot lịch sử dùng prediction ML cũ; điểm Public/Private được ghi riêng tại [06_KAGGLE_RESULTS.md](06_KAGGLE_RESULTS.md).

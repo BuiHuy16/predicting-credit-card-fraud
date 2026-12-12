@@ -1,6 +1,6 @@
 # Kết quả 12 submission Kaggle — Playground Series S6E11
 
-**Nguồn:** bảng điểm Public/Private do người dùng cung cấp, đã đối chiếu với ảnh chụp trang Kaggle Submissions lưu trong repo và tổng hợp tại [FINAL_EXPERIMENT_SUMMARY.md](FINAL_EXPERIMENT_SUMMARY.md). Ảnh cho thấy tên file, trạng thái Complete và điểm; URL từng lần nộp và thời điểm nộp chính xác không có trong repo. File và manifest của các vòng Optimal nằm trong `experiments/deep_optimization/`; không thay đổi submission V6/V7.
+Bảng tổng hợp điểm Public/Private của 12 lần nộp đã được đối chiếu với ảnh chụp trang Kaggle Submissions và [CSV lưu trong repository](../experiments/evaluation/model_analysis/kaggle_submissions.csv). Ảnh cho thấy tên file, trạng thái Complete và điểm; repository không lưu URL và thời điểm chính xác của từng lần nộp. Manifest của các phiên bản Optimal nằm trong `experiments/deep_optimization/`.
 
 | Submission | File | Public ROC-AUC | Private ROC-AUC | Minh chứng |
 |---|---|---:|---:|---|
@@ -17,6 +17,6 @@
 | **Optimal V6** | `final_submission_optimal_v6.csv` | 0.95017 | **0.94746** | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v6.png) |
 | **Optimal V7** | `final_submission_optimal_v7.csv` | **0.95024** | 0.94738 | [Ảnh](evidences/kaggle%20screenshot%20submissions/final_submission_optimal_v7.png) |
 
-**Cách đọc:** Public và Private là ROC-AUC trên hai phần test ẩn khác nhau do Kaggle chấm; không có threshold phân lớp. Đây không phải số đo trên split nội bộ `stratified-holdout-v1-seed42-val20-34abc885ee94`. V6 có Private cao nhất trong 12 điểm được cung cấp; V7 có Public cao nhất. So với V6, V7 tăng Public 0.00007 và giảm Private 0.00008. Các chênh lệch nhỏ không xác định nguyên nhân hay độ chắc chắn thống kê. V6/V7 refit full data nên không gán lại holdout/OOF cũ cho artifact cuối.
+**Cách đọc:** Public và Private là ROC-AUC trên hai phần test ẩn khác nhau do Kaggle chấm; không có threshold phân lớp. Đây không phải số đo trên split nội bộ `stratified-holdout-v1-seed42-val20-34abc885ee94`. V6 có Private cao nhất trong 12 kết quả; V7 có Public cao nhất. So với V6, V7 tăng Public 0,00007 và giảm Private 0,00008. Chênh lệch nhỏ không xác định nguyên nhân hay độ chắc chắn thống kê. V6/V7 refit full data nên không gán lại holdout/OOF cũ cho artifact cuối.
 
-**Dữ liệu dùng cho báo cáo và slide:** [bảng CSV](../experiments/evaluation/model_analysis/kaggle_submissions.csv) và [biểu đồ Public/Private](../experiments/evaluation/model_analysis/kaggle_scores.png). Bảng CSV sao lại đúng 12 điểm trên, không phải bản xuất trực tiếp từ Kaggle.
+[Biểu đồ Public/Private](../experiments/evaluation/model_analysis/kaggle_scores.png) được dựng từ CSV tổng hợp; CSV này không phải bản xuất trực tiếp từ Kaggle.
