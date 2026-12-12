@@ -32,7 +32,11 @@ Thumbs.db
 /outputs/models/*
 !/outputs/models/.gitkeep
 /outputs/figures/*
-!/outputs/figures/.gitkeep
+!/outputs/figures/figure_01_label_distribution.jpg
+!/outputs/figures/figure_02_train_validation_gap.jpg
+!/outputs/figures/figure_03_mlp_learning_curves.jpg
+!/outputs/figures/figure_04_final_ensemble.png
+!/outputs/figures/figure_05_kaggle_results.png
 /outputs/logs/*
 !/outputs/logs/.gitkeep
 /outputs/submissions/*
