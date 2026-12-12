@@ -11,7 +11,7 @@ y_{i}\in\{0,1\},\qquad
 \hat p_{i}=\Pr(y_{i}=1\mid \boldsymbol{x}_{i}).
 $$
 
-Ở đây $\boldsymbol{x}_{i}$ là vector đặc trưng, nhãn 1 là gian lận và $\hat p_{i}$ là xác suất ước lượng từ mô hình đơn. Train có nhãn để học và đánh giá; test không có nhãn, yêu cầu nộp hai cột id và is_fraud. Rank ensemble xuất score xếp hạng trong [0,1], không mặc nhiên là xác suất hiệu chuẩn. Kaggle chấm ROC-AUC.
+Ở đây 𝐱ᵢ là vector đặc trưng, nhãn 1 là gian lận và p̂ᵢ là xác suất ước lượng từ mô hình đơn. Train có nhãn để học và đánh giá; test không có nhãn, yêu cầu nộp hai cột id và is_fraud. Rank ensemble xuất score xếp hạng trong [0,1], không mặc nhiên là xác suất hiệu chuẩn. Kaggle chấm ROC-AUC.
 
 Nghiên cứu gồm hai giai đoạn do nhóm tổ chức. Phase 1 xây dựng mốc Logistic Regression, Random Forest, gradient boosting, MLP và ensemble ML/DL. Phase 2 khảo sát chữ số của biến số, tương tác, residual, EBM, stacking và refit V1–V7. Các phiên bản chỉ dùng dữ liệu cuộc thi; tài liệu bên ngoài chỉ gợi ý giả thuyết.
 
@@ -45,12 +45,10 @@ Gọi $TP$, $FP$, $FN$, $TN$ lần lượt là số dương tính đúng, dươn
 
 $$
 \mathrm{TPR}(t)=\mathrm{Recall}(t)=\frac{TP}{TP+FN}.
-
 $$
 
 $$
 \mathrm{FPR}(t)=\frac{FP}{FP+TN}.
-
 $$
 
 $$
@@ -75,7 +73,6 @@ Logistic Regression là mốc tuyến tính sau one-hot và chuẩn hóa biến 
 
 $$
 z(\boldsymbol{x})=\beta_{0}+\sum_{j=1}^{d}\beta_{j}x_{j}.
-
 $$
 
 $$
@@ -105,7 +102,6 @@ Ba thuật toán boosting cộng cây tuần tự để sửa sai của mô hìn
 
 $$
 F_{m}(\boldsymbol{x})=F_{m-1}(\boldsymbol{x})+\eta h_{m}(\boldsymbol{x}).
-
 $$
 
 $$
@@ -132,14 +128,12 @@ MLP nhận biến số đã scale, categorical one-hot và boolean 0/1 dưới d
 
 $$
 \boldsymbol{a}_{0}=\boldsymbol{x}.
-
 $$
 
 $$
 \boldsymbol{a}_{\ell}=\mathrm{Dropout}\!\left[
 \mathrm{ReLU}\!\left(W_{\ell}\boldsymbol{a}_{\ell-1}
 +\boldsymbol{b}_{\ell}\right)\right].
-
 $$
 
 $$
@@ -152,12 +146,10 @@ Huấn luyện dùng BCEWithLogitsLoss trên logit để ổn định số. Vớ
 
 $$
 L(y,z)=-y\log\sigma(z)-(1-y)\log\!\left(1-\sigma(z)\right).
-
 $$
 
 $$
 g_{t}=\nabla_{\theta}L_{t}.
-
 $$
 
 $$
@@ -242,7 +234,6 @@ XGBoost digit dùng cây depth 3, tối đa 1.300 estimators, learning rate 0,04
 
 $$
 P=0{,}30XGB+0{,}30CatBoost+0{,}35LightGBM+0{,}05MLP.
-
 $$
 
 $$
@@ -309,12 +300,10 @@ V5 dùng cross-fitted logit stacking trên bốn base stream: V2, EBM V4, Logist
 
 $$
 \tilde p_{i,m}=\mathrm{clip}(p_{i,m},10^{-6},1-10^{-6}).
-
 $$
 
 $$
 z_{i,m}=\log\!\left(\frac{\tilde p_{i,m}}{1-\tilde p_{i,m}}\right).
-
 $$
 
 $$
@@ -337,17 +326,14 @@ Trong V6, $X_{1},X_{2},X_{3},X_{4}$ lần lượt là trung bình prediction tes
 $$
 P=0{,}30XGB_{\mathrm{prior}}+0{,}30Cat_{\mathrm{prior}}
 +0{,}35LGBM_{\mathrm{prior}}+0{,}05MLP_{\mathrm{prior}}.
-
 $$
 
 $$
 R_{6}=0{,}50X_{3}+0{,}30X_{4}+0{,}20P.
-
 $$
 
 $$
 V_{2}^{\ast}=0{,}40X_{1}+0{,}40X_{2}+0{,}20R_{6}.
-
 $$
 
 $$
