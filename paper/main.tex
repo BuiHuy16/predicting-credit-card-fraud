@@ -1,0 +1,614 @@
+\documentclass[9pt,conference,a4paper,compsocconf]{IEEEtran}
+% Giữ lớp, cỡ chữ, khổ giấy và lề của template giảng viên cung cấp.
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{vietnam}
+\else
+  % XeLaTeX/Tectonic cần font Unicode để hiện đầy đủ dấu tiếng Việt.
+  % TeX Gyre Termes giữ dáng Times theo chỉ dẫn font của template.
+  \usepackage[vietnamese]{babel}
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,
+    ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+\fi
+\usepackage[top=2.7cm,bottom=5.4cm,left=2.72cm,right=2.85cm]{geometry}
+\headsep=0.7cm
+\headheight=1.0cm
+\footskip=1.0cm
+\voffset=-0.74cm
+\usepackage{balance}
+\usepackage{placeins}
+\usepackage{fancyhdr}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{caption}
+\captionsetup{font=footnotesize,justification=centering,singlelinecheck=false}
+\usepackage{url}
+\usepackage{microtype}
+\DeclareGraphicsExtensions{.pdf,.jpeg,.png,.jpg}
+\pagestyle{fancy}
+\renewcommand{\sectionmark}[1]{\markright{\MakeUppercase{#1}}}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\reportheader}{Báo cáo bài tập lớn môn Học máy INT3405E 4 -- Trường Đại học Công nghệ, ĐHQGHN}
+\fancyhead[RE,LO]{\centering{\small{\textit{\reportheader}}}}
+\makeatletter
+\def\ps@IEEEtitlepagestyle{%
+  \def\@oddhead{\hfil\small\textit{\reportheader}\hfil}%
+  \def\@evenhead{\hfil\small\textit{\reportheader}\hfil}%
+  \def\@oddfoot{\scriptsize\thepage\hfil}%
+  \def\@evenfoot{\scriptsize\hfil\thepage}}
+\def\@maketitle{%
+  \newpage\null\begin{center}%
+  {\fontsize{16}{18}\selectfont\bfseries\@title\par}%
+  \vskip 4em%
+  {\fontsize{9}{11}\selectfont\@author\par}%
+  \end{center}\par}
+\renewenvironment{abstract}{\normalfont\@IEEEabskeysecsize\setlength{\parindent}{0pt}\noindent\if@twocolumn\bfseries\textit{\abstractname}: \else\begin{center}\textbf{\abstractname}\end{center}\fi}{\par}
+\renewenvironment{IEEEkeywords}{\normalfont\@IEEEabskeysecsize\vspace{0.3em}\setlength{\parindent}{0pt}\noindent{\bfseries\itshape\IEEEkeywordsname: }\ignorespaces}{\par}
+\def\IEEEbibitemsep{1.5pt plus .5pt}
+\makeatother
+\AtBeginDocument{\renewcommand{\abstractname}{Tóm tắt}}
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
+\begin{document}
+\pagenumbering{gobble}
+\fontsize{9}{10}\selectfont
+\title{Predicting Credit Card Fraud}
+\author{\textbf{Thành viên nhóm}\\[2pt]
+Bùi Công Huy -- 24021512\quad Nguyễn Huy Hoàng -- 24021488\quad Nguyễn Hoàng Thái Dương -- 24021440\\[3pt]
+Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội\\
+Lớp học phần: INT3405E 4\\[3pt]
+\textbf{Giảng viên:} TS. Lê Đức Trọng}
+\maketitle
+\begin{abstract}
+Báo cáo xây dựng mô hình xếp hạng rủi ro gian lận thẻ tín dụng trên bộ dữ liệu Kaggle Playground Series với tỷ lệ giao dịch gian lận khoảng 1,67\%. Ở Phase 1, nhóm so sánh hồi quy logistic, Random Forest, ba phương pháp gradient boosting, mạng nơ ron nhiều lớp (MLP) và các cách kết hợp dự đoán. Từ những hạn chế của mô hình cơ sở, Phase 2 lần lượt thử mã hóa theo chữ số, tương tác đặc trưng, phân tích trường hợp dự đoán sai, Explainable Boosting Machine và stacking qua các phiên bản V1--V7. Việc đánh giá tách biệt dự đoán ngoài fold, holdout và điểm trên hai phần test ẩn. V6 đạt ROC-AUC Private cao nhất là 0,94746; V7 đạt ROC-AUC Public cao nhất là 0,95024 trong 12 phương án đã nộp. Các khác biệt nhỏ giữa hai phiên bản chưa cho phép kết luận mô hình nào tốt hơn trong vận hành thực tế.
+\end{abstract}
+\begin{IEEEkeywords}
+Gian lận thẻ tín dụng; học máy; dữ liệu mất cân bằng; ROC-AUC; target encoding; ensemble learning.
+\end{IEEEkeywords}
+\IEEEpeerreviewmaketitle
+\suppressfloats[t]
+
+
+\section{Giới thiệu bài toán}
+
+Trong dữ liệu giao dịch thẻ tín dụng, giao dịch gian lận chỉ chiếm một phần nhỏ nhưng cần được xếp đủ cao để hệ thống có thể ưu tiên kiểm tra. Bài tập lớn này tập trung vào khả năng xếp hạng rủi ro từ dữ liệu dạng bảng. Việc chọn ngưỡng cảnh báo và quyết định chặn giao dịch theo chi phí vận hành nằm ngoài phạm vi nghiên cứu.
+
+
+Dữ liệu đến từ cuộc thi chính thức Kaggle Playground Series --- Season 6, Episode 11: Predicting Credit Card Fraud~\cite{kaggle}. Với giao dịch thứ $i$, bài toán là dự đoán nhãn gian lận:
+
+
+\begin{equation}
+y_{i}\in\{0,1\},\qquad \hat p_{i}=\Pr(y_{i}=1\mid \boldsymbol{x}_{i}).
+\end{equation}
+
+Ở đây $\boldsymbol{x}_{i}$ là vector đặc trưng của giao dịch, $y_i=1$ biểu thị gian lận và $\hat p_i$ là xác suất do một mô hình ước lượng. Tập train có nhãn để huấn luyện và đánh giá; tập test không có nhãn, yêu cầu tệp nộp gồm hai cột \path{id} và \path{is_fraud}. Điểm do ensemble theo thứ hạng tạo ra nằm trong $[0,1]$ nhưng không mặc nhiên là xác suất đã hiệu chuẩn. Cuộc thi dùng diện tích dưới đường ROC (ROC-AUC) làm thước đo chính.
+
+
+Nhóm tổ chức nghiên cứu thành hai phase. Phase 1 thiết lập các mô hình cơ sở gồm Logistic Regression, Random Forest, gradient boosting và MLP, sau đó đánh giá khả năng kết hợp học máy với học sâu (ML/DL). Phase 2 tiếp tục từ các điểm yếu quan sát được: thử đặc trưng chữ số và tương tác, phân tích giao dịch bị xếp hạng thấp, bổ sung Explainable Boosting Machine (EBM), kiểm tra stacking rồi huấn luyện lại từng thành phần theo cấu hình đã chọn. Bảy phiên bản V1--V7 đều sử dụng dữ liệu cuộc thi; tài liệu tham khảo chỉ hỗ trợ lựa chọn hướng thử nghiệm.
+
+
+\section{Phân tích dữ liệu và phương pháp đánh giá}
+
+\subsection{Dữ liệu, EDA và tiền xử lý}
+
+Tập train có 699.960 giao dịch, trong đó 11.689 giao dịch gian lận (khoảng 1,67\%); tập test có 299.984 giao dịch. Bộ dữ liệu gồm 24 đặc trưng: 13 biến số về tiền, tần suất, thời gian, khoảng cách, tuổi và rủi ro; năm biến phân loại (\path{merchant_category}, \path{card_type}, \path{auth_method}, \path{channel}, \path{device_type}); sáu biến nhị phân về tín hiệu rủi ro. Cột \path{id} chỉ dùng để đối chiếu giao dịch, không đưa vào mô hình. Khảo sát dữ liệu không phát hiện giá trị thiếu, giá trị vô cực ở biến số, hàng hoặc ID trùng, hay ID xuất hiện ở cả train và test.
+
+
+Một số nhóm có tỷ lệ gian lận cao hơn mức chung: \path{Gift Cards} có 690/9.456 giao dịch (7,30\%), \path{Crypto Exchange} có 345/5.285 (6,53\%) và \path{No Authentication} có 4.322/67.060 (6,44\%). Khi \path{ip_country_mismatch=True}, tỷ lệ là 1.866/11.312 (16,50\%). Đây là các thống kê đơn biến, chưa cho thấy đóng góp độc lập của từng đặc trưng. Việc khảo sát phân phối, IQR, tương quan và KS cũng không dẫn tới loại bỏ tự động các giá trị ngoại lệ, vì giao dịch hiếm có thể chứa tín hiệu gian lận.
+
+
+Dữ liệu không có thời điểm giao dịch hoặc mã khách hàng đủ tin cậy để chia tập theo thời gian hay theo nhóm; \path{id} tuần tự cũng không thay thế được mốc thời gian. Nếu triển khai thực tế, cần xác minh \path{merchant_risk_score} và \path{is_ai_generated_scam_attempt} đã có tại thời điểm dự đoán. Trong dữ liệu cuộc thi chưa có bằng chứng hai biến này gây rò rỉ nhãn, nên nhóm vẫn giữ đủ 24 đặc trưng để xây dựng mô hình cơ sở.
+
+
+Mọi bước tiền xử lý được học sau khi chia dữ liệu. Biến số được điền trung vị; Logistic Regression và MLP còn dùng \path{StandardScaler}, trong khi các mô hình cây giữ nguyên thang đo. Biến phân loại được điền giá trị phổ biến nhất rồi one-hot ở nhánh tuyến tính và MLP (\path{handle_unknown="ignore"}); nhánh cây dùng \path{OrdinalEncoder} và mã $-1$ cho giá trị chưa gặp. Vì vậy CatBoost trong thí nghiệm này không dùng cơ chế xử lý biến phân loại nguyên bản. Biến nhị phân được điền giá trị phổ biến nhất và đổi thành 0/1. Phase 1 còn tạo đặc trưng log, tỷ số, tần suất, số cờ rủi ro và trung bình nhãn theo nhóm; các thống kê và phép mã hóa phụ thuộc nhãn chỉ được học trong phần train của từng fold, với năm fold bên trong để mã hóa hàng train.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.90\columnwidth]{figures/figure_01_label_distribution.jpg}
+\caption{Phân phối nhãn trong tập train; giao dịch gian lận chiếm khoảng 1,67\%.}
+\label{fig:1}
+\end{figure}
+
+\subsection{Holdout, Cross Validation, OOF và kiểm soát rò rỉ dữ liệu}\label{sec:validation}
+
+Nhóm cố định holdout phân tầng theo tỷ lệ 80/20, seed 42 và danh sách ID giao dịch. Phần huấn luyện có 559.968 hàng (9.351 gian lận), holdout có 139.992 hàng (2.338 gian lận). Nhờ dùng cùng một cách chia, các mô hình ML, DL và ensemble được so sánh trên cùng giao dịch. ROC-AUC holdout dùng để chọn mô hình cơ sở; với boosting, holdout còn tham gia dừng sớm. Vì vậy điểm này không phải đánh giá độc lập sau mọi quyết định huấn luyện.
+
+
+Ở Phase 2, một số phương án được sàng lọc bằng ba fold phân tầng rồi xác nhận bằng năm fold (seed 42) trên 559.968 hàng huấn luyện. Mỗi hàng nhận dự đoán từ mô hình chỉ học trên các fold còn lại; ghép các dự đoán này tạo thành bộ out-of-fold (OOF). Với target encoding, năm fold bên trong mỗi tập train ngoài bảo đảm nhãn của một hàng không được dùng để mã hóa chính hàng đó. Fold xác thực ngoài và holdout chỉ nhận phép mã hóa học từ tập train ngoài. Hai lần chia ba và năm fold khác cách phân hàng nên không thể coi là hai phép đo theo cùng một giao thức. Trước khi kết hợp mô hình, nhóm đối chiếu ID, nhãn và thứ tự các hàng.
+
+
+Học bộ biến đổi riêng theo fold ngăn rò rỉ trực tiếp từ tập xác thực vào đặc trưng. Dù vậy, OOF và holdout được dùng qua nhiều vòng lựa chọn nên điểm nội bộ có thể lạc quan. Phụ thuộc nhãn gián tiếp trong stacking V5 được phân tích ở Mục~\ref{sec:v5}. Khi tạo V6 và V7, nhóm huấn luyện lại trên cả 699.960 hàng có nhãn, gồm holdout cũ; do đó hai tệp nộp này không có điểm OOF hoặc holdout độc lập mới. Public và Private là hai phần test ẩn khác nhau của Kaggle.
+
+
+\subsection{Chỉ số đánh giá}
+
+Gọi $TP$, $FP$, $FN$, $TN$ lần lượt là số dương tính đúng, dương tính sai, âm tính sai và âm tính đúng tại ngưỡng $t$. Các đại lượng của đường ROC và đường precision--recall là:
+
+
+\begin{equation}
+\mathrm{TPR}(t)=\mathrm{Recall}(t)=\frac{TP}{TP+FN}.
+\end{equation}
+
+\begin{equation}
+\mathrm{FPR}(t)=\frac{FP}{FP+TN}.
+\end{equation}
+
+\begin{equation}
+\mathrm{Precision}(t)=\frac{TP}{TP+FP}.
+\end{equation}
+
+ROC-AUC là diện tích dưới đường TPR theo FPR khi quét các ngưỡng. Chỉ số này cũng có thể hiểu là xác suất xếp một giao dịch gian lận cao hơn một giao dịch hợp lệ chọn ngẫu nhiên, với cặp bằng điểm được tính nửa trọng số. Đây là thước đo chính của cuộc thi và không yêu cầu chọn ngưỡng trước.
+
+
+Với tỷ lệ gian lận khoảng 1,67\%, ROC-AUC cao vẫn có thể đi kèm nhiều cảnh báo sai tại một ngưỡng cụ thể. Nhóm báo cáo thêm Average Precision (AP), còn gọi là PR-AUC trong dự án:
+
+
+\begin{equation}
+\mathrm{AP}=\sum_{k=1}^{K}(R_{k}-R_{k-1})P_{k}.
+\end{equation}
+
+Tại vị trí cắt thứ $k$ trong danh sách điểm giảm dần, $R_k$ là recall và $P_k$ là precision. AP được tính theo tổng không nội suy của \path{average_precision_score}, khác diện tích hình thang. Precision, recall, F1 và ma trận nhầm lẫn ở ngưỡng 0,50 chỉ mô tả dự đoán xác suất tại ngưỡng báo cáo; chúng không dùng để đánh giá điểm xếp hạng của ensemble.
+
+
+\section{Phase 1 --- Xây dựng mô hình cơ sở}
+
+\subsection{Logistic Regression}
+
+Logistic Regression là mốc tuyến tính để kiểm tra xem quan hệ cộng giữa các đặc trưng đã đủ xếp hạng giao dịch hay chưa. Sau one-hot cho biến phân loại và chuẩn hóa biến số, mô hình tính logit và xác suất:
+
+
+\begin{equation}
+z(\boldsymbol{x})=\beta_{0}+\sum_{j=1}^{d}\beta_{j}x_{j}.
+\end{equation}
+
+\begin{equation}
+\hat p(\boldsymbol{x})=\sigma\!\left(z(\boldsymbol{x})\right) =\frac{1}{1+\mathrm{e}^{-z(\boldsymbol{x})}}.
+\end{equation}
+
+Trong đó $\beta_0$ là hệ số chặn, $\beta_j$ là hệ số của đặc trưng thứ $j$ và $\sigma$ là hàm sigmoid. Mô hình tối thiểu hóa binary log loss với phạt L2; $C=1$ là nghịch đảo cường độ phạt, thuật toán tối ưu \path{lbfgs} chạy tối đa 1.000 vòng. Trọng số lớp \path{balanced} giúp giao dịch gian lận có ảnh hưởng lớn hơn trong hàm mất mát, nhưng không bảo đảm xác suất đã hiệu chuẩn. One-hot cũng tránh áp đặt thứ tự không có thật giữa các giá trị phân loại.
+
+
+Logistic Regression đạt ROC-AUC 0,939222 và AP 0,473676 trên holdout. ROC-AUC trên train là 0,943450, cao hơn holdout 0,004228; chênh lệch này nhỏ trong các mô hình ML được khảo sát. Mốc tuyến tính cho thấy dữ liệu có tín hiệu dự đoán rõ, nhưng chưa đạt kết quả holdout cao nhất. Các hệ số one-hot chỉ phản ánh quan hệ dự đoán, không cho phép suy ra tác động nhân quả.
+
+
+\subsection{Random Forest}
+
+Random Forest huấn luyện cây trên các mẫu bootstrap và tập con đặc trưng ngẫu nhiên, rồi lấy trung bình dự đoán:
+
+
+\begin{equation}
+\hat p(\boldsymbol{x})=\frac{1}{B}\sum_{b=1}^{B}T_{b}(\boldsymbol{x}).
+\end{equation}
+
+Với 100 cây, $T_b$ là xác suất lớp dương do cây thứ $b$ dự đoán. Lấy trung bình trên các mẫu bootstrap giúp giảm phương sai so với một cây đơn, còn phép chia theo ngưỡng cho phép học quan hệ phi tuyến. Nhóm giới hạn độ sâu ở 12, yêu cầu ít nhất 10 mẫu để chia và năm mẫu ở mỗi lá. Chế độ \path{balanced_subsample} tính lại trọng số lớp trên từng mẫu bootstrap~\cite{breiman2001}.
+
+
+Random Forest đạt ROC-AUC 0,924625 và AP 0,357432 trên holdout, thấp hơn Logistic Regression và các mô hình boosting. ROC-AUC trên train là 0,965167, cao hơn holdout 0,040543; AP train/holdout lần lượt là 0,539619/0,357432. Dù đã giới hạn độ sâu và kích thước lá, mô hình vẫn khớp dữ liệu train mạnh hơn đáng kể, nên nhóm dùng nó làm đối chứng phi tuyến thay vì thành phần chính của ensemble.
+
+
+\subsection{XGBoost, LightGBM và CatBoost}
+
+Sau mốc tuyến tính và Random Forest, nhóm thử ba thuật toán boosting vì chúng xây cây tuần tự để cải thiện dự đoán còn sai. Dạng chung của mô hình cộng và hàm mất mát nhị phân là:
+
+
+\begin{equation}
+F_{m}(\boldsymbol{x})=F_{m-1}(\boldsymbol{x})+\eta h_{m}(\boldsymbol{x}).
+\end{equation}
+
+\begin{equation}
+\ell(y,p)=-y\log p-(1-y)\log(1-p).
+\end{equation}
+
+Ở vòng $m$, $h_m$ là cây được thêm vào, $\eta$ là tốc độ học và $F_m$ là điểm logit dùng để suy ra xác suất. Ba thư viện khác nhau ở cách dựng cây và kiểm soát độ phức tạp; vì vậy nhóm cũng xem xét kết hợp dự đoán của chúng.
+
+
+XGBoost dùng gradient và đạo hàm bậc hai của hàm mất mát để chọn phép chia, đồng thời phạt cây quá phức tạp~\cite{chen2016}. Cấu hình cơ sở dùng tối đa \path{n_estimators=1000}, \path{learning_rate=0.03}, \path{max_depth=6}, \path{subsample=0.8}, \path{colsample_bytree=0.8} và dừng sớm sau 50 vòng không cải thiện trên tập xác thực. Lấy mẫu hàng và cột làm các cây bớt phụ thuộc vào cùng dữ liệu; dừng sớm xác định số cây thực dùng. Cấu hình này chưa đặt \path{scale_pos_weight}; giá trị 2,3 chỉ được thử sau đó với cây nông ở Phase 2. Trên holdout, XGBoost cơ sở đạt ROC-AUC 0,942850 và AP 0,488621.
+
+
+LightGBM gom giá trị đặc trưng vào histogram và ưu tiên mở rộng lá có lợi ích chia lớn~\cite{ke2017}. Với \path{num_leaves=63}, \path{learning_rate=0.03}, tối đa 1.000 cây và dừng sớm 50 vòng, mô hình cơ sở đạt ROC-AUC 0,942481, AP 0,487108 trên holdout. ROC-AUC train là 0,983049, chênh holdout 0,040569. Khi mở rộng đặc trưng, ROC-AUC holdout tăng lên 0,943060 nhưng chênh lệch train--holdout cũng tăng lên 0,043329. Do đó nhóm chỉ giữ nhánh này trong ensemble nếu nó bổ sung được tín hiệu trên holdout.
+
+
+CatBoost sử dụng cây đối xứng và có cơ chế ordered boosting để giảm sai lệch khi huấn luyện~\cite{prokhorenkova2018}. Tuy nhiên, thí nghiệm này không đặt riêng \path{boosting_type} và các biến phân loại đã qua \path{OrdinalEncoder}, nên không thể quy kết quả cho xử lý phân loại nguyên bản của thư viện. Với 1.000 vòng, độ sâu 6, tốc độ học 0,03 và dừng sớm 50 vòng, CatBoost đạt ROC-AUC/AP 0,942661/0,492784 trên holdout. AP cao nhất trong ba mô hình boosting cơ sở, còn ROC-AUC thấp hơn XGBoost.
+
+
+Nhóm tiếp tục tạo \path{risk_flags_count} từ sáu cờ, tỷ số \path{amount_to_balance_ratio}, các biến chu kỳ \path{time_sin/time_cos}, tần suất nhóm và trung bình nhãn được làm mượt theo fold. XGBoost với bộ đặc trưng mở rộng đạt ROC-AUC/AP 0,943388/0,492438 trên holdout; LightGBM tương ứng đạt 0,943060/0,488550. Mức tăng của XGBoost nhỏ, còn chênh lệch train--holdout của LightGBM tăng. Vì vậy chưa thể gán cải thiện cho mọi đặc trưng mới. Hình~\ref{fig:gap} cho thấy chênh lệch này ở từng mô hình; đó là dấu hiệu cần xem xét, không phải khoảng tin cậy.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/figure_02_train_validation_gap.jpg}
+\caption{Chênh lệch ROC-AUC giữa train và holdout của bảy mô hình Phase 1.}
+\label{fig:gap}
+\end{figure*}
+
+\subsection{Mạng neural MLP}
+
+MLP được thử để xem mạng nơ ron có học được quan hệ bổ sung cho các mô hình cây hay không. Đầu vào gồm biến số đã chuẩn hóa, biến phân loại one-hot và biến nhị phân 0/1 ở dạng \path{float32}. Mạng có hai tầng ẩn 128 và 64 nút, mỗi tầng gồm phép biến đổi tuyến tính, ReLU và dropout 0,20; tầng cuối xuất một logit:
+
+
+\begin{equation}
+\boldsymbol{a}_{0}=\boldsymbol{x}.
+\end{equation}
+
+\begin{equation}
+\boldsymbol{a}_{\ell}=\mathrm{Dropout}\!\left[ \mathrm{ReLU}\!\left(W_{\ell}\boldsymbol{a}_{\ell-1} +\boldsymbol{b}_{\ell}\right)\right].
+\end{equation}
+
+\begin{equation}
+\hat p=\sigma(z).
+\end{equation}
+
+$W_\ell$ và $\boldsymbol{b}_\ell$ là trọng số và độ lệch của tầng $\ell$, còn $z$ là logit đầu ra. ReLU cho phép học quan hệ phi tuyến; dropout giảm phụ thuộc vào từng nút nhưng không trực tiếp giải quyết mất cân bằng nhãn.
+
+
+Nhóm huấn luyện bằng \path{BCEWithLogitsLoss}, tính trực tiếp trên logit để ổn định số. Với một giao dịch, hàm mất mát và bước cập nhật Adam có dạng:
+
+
+\begin{equation}
+L(y,z)=-y\log\sigma(z)-(1-y)\log\!\left(1-\sigma(z)\right).
+\end{equation}
+
+\begin{equation}
+g_{t}=\nabla_{\theta}L_{t}.
+\end{equation}
+
+\begin{equation}
+\theta_{t}=\theta_{t-1} -\eta\frac{\hat m_{t}}{\sqrt{\hat v_{t}}+\epsilon}.
+\end{equation}
+
+$\theta$ gồm các tham số mạng; $g_t$ là gradient, còn $\hat m_t$ và $\hat v_t$ là trung bình động bậc một và bậc hai đã hiệu chỉnh độ lệch~\cite{kingma2015}. MLP v2 dùng tốc độ học 0,001, cỡ batch 4.096 và tối đa 12 epoch. Nhóm chọn checkpoint theo ROC-AUC holdout, dừng khi ba epoch liên tiếp không cải thiện ít nhất 0,0001. Hàm mất mát dùng để cập nhật tham số, còn ROC-AUC dùng để chọn checkpoint.
+
+
+MLP v1 đạt ROC-AUC/AP 0,922535/0,425522 trên holdout; v2 đạt 0,940256/0,478447. Kiến trúc gần như không đổi, nhưng v1 tạm bỏ \path{merchant_risk_score} và \path{is_ai_generated_scam_attempt}, còn v2 đưa chúng trở lại. Do đó không thể quy toàn bộ cải thiện cho kiến trúc mạng. Tăng dropout lên 0,30 cho ROC-AUC 0,940269; giảm tốc độ học xuống 0,0005 cho ROC-AUC 0,940281 và AP 0,479217. Nhóm chọn phương án giảm tốc độ học để đưa vào ensemble. Một thí nghiệm khác gán trọng số lớp dương:
+
+
+\begin{equation}
+w_{+}=\frac{N_{-}}{N_{+}}.
+\end{equation}
+
+$N_-$ và $N_+$ lần lượt là số giao dịch hợp lệ và gian lận trong tập huấn luyện. Phương án này đạt ROC-AUC 0,939942; tại ngưỡng 0,50, recall đạt 0,8550 nhưng có 17.173 cảnh báo sai và precision chỉ 0,1043. Trọng số lớp thay đổi sự đánh đổi tại một ngưỡng cụ thể, song không cải thiện rõ khả năng xếp hạng.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/figure_03_mlp_learning_curves.jpg}
+\caption{Đường học của các cấu hình MLP: nét liền biểu thị holdout, nét đứt biểu thị train. Loss có trọng số không so trực tiếp với loss thông thường; checkpoint được chọn theo ROC-AUC holdout.}
+\label{fig:3}
+\end{figure*}
+
+\subsection{So sánh và đánh giá các mô hình}
+
+\begin{table*}[!t]\centering\caption{So sánh các mô hình Phase 1 trên holdout.}\label{tab:phase1}\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}cc>{\raggedright\arraybackslash}X}\toprule
+Mô hình Phase 1 & Holdout ROC-AUC & Holdout AP & Nhận xét chính\\\midrule
+Logistic Regression & 0,939222 & 0,473676 & Mốc tuyến tính, chênh lệch train--holdout nhỏ\\
+Random Forest & 0,924625 & 0,357432 & Chênh lệch train--holdout lớn\\
+XGBoost cơ sở & 0,942850 & 0,488621 & ROC-AUC cao nhất trong ba boosting cơ sở\\
+LightGBM cơ sở & 0,942481 & 0,487108 & Khớp train mạnh, chênh lệch holdout lớn\\
+CatBoost cơ sở & 0,942661 & 0,492784 & AP cao nhất trong ba boosting cơ sở\\
+XGBoost đặc trưng mở rộng & 0,943388 & 0,492438 & Vượt XGBoost cơ sở trên holdout\\
+LightGBM đặc trưng mở rộng & 0,943060 & 0,488550 & ROC-AUC tăng ít, chênh lệch train--holdout tăng\\
+MLP v2, tốc độ học 0,0005 & 0,940281 & 0,479217 & Được chọn cho ensemble\\
+\bottomrule\end{tabularx}\end{table*}
+
+Các giá trị trong Bảng~\ref{tab:phase1} được đo trên cùng holdout cố định, không phải điểm Kaggle. Tại ngưỡng 0,50, XGBoost với đặc trưng mở rộng có 712 TP, 252 FP, 1.626 FN và 137.402 TN; precision là 0,7386, recall là 0,3045. Dù xếp hạng tương đối tốt, mô hình vẫn bỏ sót 1.626 trong 2.338 giao dịch gian lận nếu dùng ngưỡng này. Ngưỡng vận hành cần được chọn theo chi phí cảnh báo sai và bỏ sót trong một đánh giá riêng.
+
+
+\subsection{Kết hợp ML/DL bằng Ensemble Learning}
+
+Từ kết quả trên, nhóm kiểm tra liệu XGBoost, CatBoost, LightGBM và MLP có bổ sung sai số cho nhau hay không. Cách kết hợp thứ nhất là trung bình xác suất có trọng số:
+
+
+\begin{equation}
+\begin{aligned}
+p_{\mathrm{mix}}(\boldsymbol{x}) =&\sum_{m=1}^{M}w_{m} p_{m}(\boldsymbol{x}),\\ &\qquad w_{m}\geq 0,\quad \sum_{m=1}^{M}w_{m}=1.
+\end{aligned}
+\end{equation}
+
+Trong đó $p_m$ là xác suất của mô hình $m$, $w_m$ là trọng số. Nhóm xét 969 tổ hợp trọng số dương trên lưới bước 0,05. Trọng số XGBoost/CatBoost/LightGBM/MLP được chọn là 0,40/0,30/0,25/0,05, cho ROC-AUC 0,943525 và AP 0,494312 trên holdout. MLP yếu hơn các mô hình cây khi đứng riêng nhưng vẫn đóng góp một phần nhỏ trong tổ hợp này.
+
+
+Cách thứ hai thay giá trị xác suất của từng mô hình bằng thứ hạng trước khi cộng có trọng số:
+
+
+\begin{equation}
+\begin{aligned}
+r_{m}(i)=&\frac{\mathrm{rank}_{m}(i)-1}{n-1},\\ &\qquad s_{i}=\sum_{m=1}^{M}w_{m} r_{m}(i).
+\end{aligned}
+\end{equation}
+
+Với $n$ giao dịch, các điểm bằng nhau nhận thứ hạng trung bình. $s_i$ là điểm xếp hạng, không phải xác suất đã hiệu chuẩn. Tổ hợp thứ hạng với trọng số 0,30/0,30/0,35/0,05 theo thứ tự bốn mô hình trên đạt ROC-AUC/AP 0,944010/0,496160, cao hơn tổ hợp xác suất trên cùng holdout.
+
+
+Để có dự đoán OOF cho bước nghiên cứu tiếp theo, nhóm huấn luyện bốn mô hình cơ sở trên năm fold và so sánh trung bình xác suất, trung bình thứ hạng cùng stacking bằng Logistic Regression. Trung bình thứ hạng đạt ROC-AUC/AP 0,946629/0,508026 trên OOF và 0,943855/0,496070 trên holdout; stacking đạt ROC-AUC holdout 0,943498. Trung bình thứ hạng thấp hơn tổ hợp thứ hạng đã chọn trước đó 0,000155 trên cùng holdout. Nhóm giữ dự đoán OOF của tổ hợp này làm nguồn đầu vào cho Phase 2, không xem nó là phương án tốt hơn trên holdout.
+
+
+\subsection{Hạn chế của mô hình cơ sở và định hướng cải tiến}
+
+Phase 1 cho thấy boosting và ensemble vượt mốc tuyến tính, nhưng một số mô hình cây có chênh lệch train--holdout lớn, còn MLP chưa vượt XGBoost khi đứng riêng. Phase 2 vì vậy chuyển sang cây nông, đặc trưng chữ số và target encoding theo fold để khai thác tín hiệu mới mà vẫn kiểm soát quá khớp. Những mô hình có cách học khác XGBoost chỉ được thêm khi kết quả OOF, holdout và mức ổn định cùng ủng hộ quyết định đó.
+
+
+\section{Phase 2 --- Nghiên cứu và cải tiến mô hình}
+
+\subsection{Optimal V1 --- Digit Target Encoding}\label{sec:v1}
+
+V1 bắt đầu từ giả thuyết rằng mẫu chữ số của \path{amount_usd}, \path{velocity_score} và \path{merchant_risk_score} chứa thông tin mà cây học trực tiếp trên giá trị liên tục chưa khai thác hết. Trong tập train, số tiền kết thúc bằng \path{.00} có tỷ lệ gian lận 2,032\%, còn đuôi \path{.99} là 1,464\%; hai nhóm này không thể gộp thành một quy tắc chung. Các biến đơn giản như phần cent hoặc tỷ số cũng chưa cải thiện một số lần sàng lọc bằng LightGBM cây nông. Vì vậy nhóm thử mã hóa chữ số theo nhóm với cây XGBoost nông.
+
+
+Để tạo khóa, nhóm nhân trị tuyệt đối của biến số với 100, làm tròn thành số nguyên rồi lấy các nhóm chữ số như hai chữ số đầu hoặc hai chữ số cuối. Tỷ lệ gian lận của mỗi khóa được ước lượng bằng target encoding có làm mượt:
+
+
+\begin{equation}
+\mathrm{TE}(k)=\frac{s_{k}+\alpha p}{n_{k}+\alpha},\qquad \alpha=30.
+\label{eq:te}
+\end{equation}
+
+Trong (\ref{eq:te}), $n_k$ là số giao dịch mang khóa $k$, $s_k$ là số giao dịch gian lận trong nhóm và $p$ là tỷ lệ gian lận của phần train dùng để học phép mã hóa. Hệ số $\alpha=30$ kéo ước lượng của nhóm ít mẫu về $p$; khóa chưa gặp cũng nhận $p$. Trong mỗi tập train ngoài, \path{StratifiedKFold(5, shuffle=True, random_state=42)} mã hóa một hàng bằng thống kê từ bốn fold trong còn lại. Tập xác thực ngoài và test nhận phép mã hóa học trên toàn tập train ngoài. V1 ban đầu dùng ba biến số, sau đó thêm \path{hours_since_last_txn}, \path{distance_from_home_km} và \path{account_balance_usd}. Hai khóa tên \path{cent} và \path{last2} ở phiên bản đầu cùng lấy \path{scaled % 100}; V2 bỏ phần trùng này để số lượng khóa phản ánh đúng thông tin thực có.
+
+
+Nhánh XGBoost dùng cây sâu tối đa 3, tối đa 1.300 cây, tốc độ học 0,044, tỷ lệ lấy mẫu hàng và cột 0,85, cùng \path{scale_pos_weight=2,3}. Sau bước sàng lọc ba fold, nhóm xác nhận trên năm fold. Phương án V1 ghép hai nhánh chữ số với tổ hợp ML/DL đã có:
+
+
+\begin{equation}
+\begin{aligned}
+P=&0{,}30\mathrm{XGB}+0{,}30\mathrm{CatBoost}\\ &\quad +0{,}35\mathrm{LightGBM}+0{,}05\mathrm{MLP}.
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+R_{6}=0{,}50D_{6}+0{,}30D_{3}+0{,}20P.
+\end{equation}
+
+$D_6$ và $D_3$ là hai nhánh mã hóa sáu và ba biến; $P$ là tổ hợp xác suất ML/DL từ bước CV trước đó. Trọng số hiệu dụng của MLP trong $R_6$ là 1\%. V1 đạt ROC-AUC/AP 0,948943/0,522384 trên OOF và 0,945997/0,508393 trên holdout, cao hơn tổ hợp thứ hạng cơ sở 0,001987 ROC-AUC trên holdout. Điểm Public/Private là 0,94951/0,94619. Kết quả ủng hộ cả cấu trúc V1, song không tách được phần đóng góp của từng khóa chữ số.
+
+
+\subsection{Optimal V2 --- Mở rộng đặc trưng và tương tác}\label{sec:v2}
+
+V1 vẫn chưa mã hóa một số biến có tín hiệu đơn biến đáng chú ý: AUC trên train lần lượt là 0,749903 với \path{merchant_risk_score}, 0,712591 với \path{velocity_score} và 0,710328 với \path{cvv_retry_count}. V2 mở rộng sang số lần nhập lại CVV, số giao dịch trong 24 giờ, tuổi khách hàng, số tranh chấp trước đó và các cặp chữ số--ngữ cảnh. AUC đơn biến là cơ sở để thử đặc trưng, chưa chứng minh chúng sẽ cải thiện mô hình kết hợp.
+
+
+V2 tạo khóa \path{cent} và \path{leading2} trên sáu biến của V1 cùng bốn biến bổ sung. Nhánh \path{combined} thêm ba khóa ghép: tiền tố \path{merchant_risk_score} $\times$ \path{cvv_retry_count}, tiền tố \path{velocity_score} $\times$ \path{is_new_merchant}, và tiền tố \path{amount_usd} $\times$ \path{merchant_category}. Mỗi khóa được target encode theo (\ref{eq:te}) trong năm fold bên trong. Phép mã hóa này ước lượng tỷ lệ gian lận theo cặp khóa và kéo nhóm ít mẫu về tỷ lệ chung; số nhóm tăng nhanh khiến bước làm mượt và học riêng theo fold trở nên cần thiết. Nhánh \path{numeric_extended} dùng XGBoost sâu 3, còn \path{combined} sâu 2 để hạn chế độ phức tạp sau khi thêm tương tác. Cả hai giữ tốc độ học 0,044 và \path{scale_pos_weight=2.3}. LightGBM với khóa ghép không đóng góp đủ trong bước sàng lọc; CatBoost không được huấn luyện lại ở vòng xác nhận.
+
+
+Trong ba fold sàng lọc, \path{numeric_extended} đạt ROC-AUC 0,949092, \path{combined} sâu 2 đạt 0,948968 và tổ hợp 50/50 đạt 0,949429. Sau khi xác nhận trên cùng năm fold, nhóm chọn:
+
+
+\begin{equation}
+V_{2}=0{,}40N_{3}+0{,}40C_{2}+0{,}20R_{6}.
+\end{equation}
+
+$N_3$ là nhánh XGBoost đặc trưng số sâu 3, $C_2$ là nhánh khóa ghép sâu 2 và $R_6$ là tổ hợp từ V1. V2 đạt ROC-AUC/AP 0,949599/0,525124 trên OOF và 0,946724/0,509922 trên holdout. So với V1, ROC-AUC tăng 0,000656 trên OOF và 0,000727 trên holdout; Public/Private đạt 0,94970/0,94702. Nhóm giữ V2 vì cả OOF và holdout đều tăng, nhưng chưa thể quy cải thiện cho riêng một tương tác.
+
+
+\subsection{Optimal V3 --- Phân tích sai số và Precision Encoding}\label{sec:v3}
+
+V2 cải thiện điểm tổng thể nhưng vẫn xếp thấp một số giao dịch gian lận. Trong 9.351 giao dịch gian lận của phần train, 2.568 giao dịch nằm dưới phân vị 95\% của điểm OOF toàn cục; ROC-AUC riêng nhóm \path{No Authentication} là 0,9350. Từ đó nhóm thử ghép chữ số của mức rủi ro và tốc độ giao dịch với phương thức xác thực. Các thống kê sai số chỉ định hướng tạo đặc trưng; nhóm không huấn luyện riêng trên những hàng dự đoán sai để tránh chọn theo nhiễu.
+
+
+Precision Encoding ở đây là tên của biến thể đặc trưng, không phải chỉ số precision. Nhóm thêm chữ số hàng phần mười, hàng đơn vị và ba chữ số đầu ở độ phân giải 0,1 của \path{merchant_risk_score} và \path{velocity_score}; chữ số hàng đơn vị của phần đô la trong \path{amount_usd}; cùng hai khóa tiền tố ghép với \path{auth_method}. Những khóa này nhằm phân biệt các giao dịch gian lận V2 còn xếp thấp. Chúng đều dùng (\ref{eq:te}) và năm fold bên trong; nhánh XGBoost sâu 3. Làm mượt giảm biến động ở nhóm hiếm nhưng không loại bỏ hoàn toàn nguy cơ quá khớp.
+
+
+Bước sàng lọc ba fold thử XGBoost với Precision Encoding, hai seed XGBoost, CatBoost và LightGBM. Cách chia fold ở bước này khác dự đoán V2 đã lưu, nên kết quả chỉ dùng chọn hướng nghiên cứu. Để chấp nhận phương án ở bước xác nhận năm fold, nhóm yêu cầu ROC-AUC OOF tăng ít nhất 0,0001, ít nhất bốn trong năm fold tăng và điểm holdout vượt V2. Tổ hợp V3 được tính theo thứ hạng:
+
+
+\begin{equation}
+S_{3}=0{,}80\,r(V_{2})+0{,}20\,r(X_{\mathrm{precision}}).
+\end{equation}
+
+Ở đây $r$ đổi dự đoán thành thứ hạng trên tập đang đánh giá, $V_2$ là điểm của V2 và $X_{\mathrm{precision}}$ là dự đoán XGBoost với Precision Encoding. V3 đạt ROC-AUC/AP 0,949737/0,525692 trên OOF và 0,946788/0,510320 trên holdout. Dù cả năm fold đều tăng, mức tăng ROC-AUC holdout so với V2 chỉ 0,000064. Public giảm từ 0,94970 xuống 0,94957, còn Private tăng từ 0,94702 lên 0,94710; kết quả cho thấy cải thiện OOF nhỏ không bảo đảm điểm Public tăng.
+
+
+\subsection{Optimal V4 --- EBM và ensemble theo thứ hạng}\label{sec:v4}
+
+V1--V3 vẫn dựa chủ yếu vào XGBoost; thay seed hoặc độ sâu cây dễ tạo ra các dự đoán tương tự V2. Để tìm nguồn tín hiệu khác, V4 thử Explainable Boosting Machine (EBM), Logistic Regression và MLP trên cùng bộ Precision Encoding được tạo theo fold. EBM là mô hình cộng có số tương tác cặp được giới hạn~\cite{interpretml}. Với phân loại nhị phân, mô hình có dạng:
+
+
+\begin{equation}
+\begin{aligned}
+\operatorname{logit}(\hat p)=&\beta_{0}+\sum_{j=1}^{d} f_{j}(x_{j})\\ &\quad +\sum_{(j,k)\in I}f_{jk}(x_{j},x_{k}).
+\end{aligned}
+\end{equation}
+
+Trong đó $f_j$ là hàm của một đặc trưng, $f_{jk}$ biểu diễn hiệu ứng của một cặp và $I$ là tập tương tác được chọn. Cấu trúc này học quan hệ phi tuyến theo từng biến, đồng thời giới hạn tương tác để dự đoán có thể khác các nhánh XGBoost.
+
+
+V4 dùng \path{ExplainableBoostingClassifier}: biến số và digit target encoding ở dạng liên tục, biến phân loại và nhị phân ở dạng danh nghĩa. Các tham số chính là \path{max_bins=128}, \path{max_interaction_bins=32}, tám tương tác, \path{outer_bags=2}, tốc độ học 0,03, tối đa 3.000 vòng, dừng sớm 75 vòng, \path{validation_size=0,15} và \path{min_samples_leaf=50}. Precision Encoding được chuẩn bị riêng trong từng fold ngoài trước khi EBM học trên tập train và dự đoán tập xác thực, holdout, test. EBM đơn lẻ đạt ROC-AUC/AP 0,950001/0,526761 trên OOF và 0,946944/0,513976 trên holdout. Logistic Regression với đặc trưng chữ số đạt ROC-AUC OOF/holdout 0,946477/0,942321; MLP đạt 0,947169/0,943955. Hai mô hình này không được chọn độc lập vì thấp hơn EBM.
+
+
+Nhóm kết hợp thứ hạng EBM với V2 theo trọng số đã chọn:
+
+
+\begin{equation}
+S_{4}=0{,}80\,r(V_{2})+0{,}20\,r(\mathrm{EBM}).
+\end{equation}
+
+Phép $r$ đổi dự đoán thành thứ hạng trên tập được đánh giá. V4 đạt ROC-AUC/AP 0,949976/0,526992 trên OOF và 0,946940/0,511701 trên holdout. So với V2, ROC-AUC tăng 0,000377 trên OOF và 0,000216 trên holdout, cả năm fold đều tăng. Tuy nhiên ROC-AUC OOF của tổ hợp thấp hơn EBM đơn lẻ khoảng 0,000025. Quyết định giữ V4 dựa trên mức cải thiện so với V2 và tính nhất quán giữa các fold, không phải vì tổ hợp vượt EBM ở mọi chỉ số. Public/Private đạt 0,94978/0,94718.
+
+
+\subsection{Optimal V5 --- Stacking và đánh giá độ ổn định}\label{sec:v5}
+
+Sau V4, lợi ích của một thành phần mới cần lớn hơn dao động do đã chọn nhiều phương án trên cùng holdout. V5 vì vậy thử RealMLP, stacking trên logit, độ nhạy theo cách chia fold của mô hình tầng hai, phân tích sai số, xRFM và LightGBM \path{linear_tree}. Mục tiêu là tìm tín hiệu bổ sung cho V4 và kiểm tra độ tin cậy của mức cải thiện nếu có.
+
+
+RealMLP đạt ROC-AUC 0,942090 trong một fold sàng lọc, thấp hơn V4 trên cùng fold (0,949202); thêm 10\% thứ hạng RealMLP còn làm V4 giảm điểm. xRFM không tạo được dự đoán hợp lệ trong giới hạn tài nguyên, nên nhóm không kết luận về chất lượng mô hình này. LightGBM \path{linear_tree} với đặc trưng gốc đạt 0,942670 ở fold sàng lọc. Khi thêm Precision Encoding, tổ hợp 90\% V4 và 10\% \path{linear_tree} đạt ROC-AUC OOF ba fold 0,950077, so với V4 là 0,949976. Nhưng ở bước xác nhận năm fold, OOF chỉ đạt 0,950033 và holdout 0,946900, thấp hơn V4 trên holdout (0,946940). Vì vậy nhánh cây tuyến tính không được giữ.
+
+
+Phương án còn lại là stacking trên bốn nguồn dự đoán OOF: V2, EBM V4, Logistic Regression V4 và MLP V4. Với $p_{i,m}$ là dự đoán cho giao dịch $i$ của mô hình $m$, nhóm giới hạn giá trị trước khi lấy logit, chuẩn hóa đầu vào rồi học mô hình tầng hai:
+
+
+\begin{equation}
+\tilde p_{i,m}=\mathrm{clip}(p_{i,m},10^{-6},1-10^{-6}).
+\end{equation}
+
+\begin{equation}
+z_{i,m}=\log\!\left(\frac{\tilde p_{i,m}}{1-\tilde p_{i,m}}\right).
+\end{equation}
+
+\begin{equation}
+\hat p_{i}=\sigma\!\left(a+\sum_{m=1}^{4}b_{m} \mathrm{std}(z_{i,m})\right).
+\end{equation}
+
+Phép \(\mathrm{clip}\) tránh logit vô hạn; \(\mathrm{std}\) dùng bộ chuẩn hóa chỉ học trên phần train của fold tầng hai. $a$ và $b_m$ là hệ số Logistic Regression với $C=0,1$. Mỗi fold tầng hai được dự đoán bởi mô hình học trên bốn fold còn lại. Sau khi tạo OOF tầng hai, nhóm học lại trên toàn bộ dự đoán OOF của các mô hình cơ sở để dự đoán holdout và test.
+
+
+Stacking đạt ROC-AUC/AP 0,950294/0,528467 trên OOF và 0,947018/0,513555 trên holdout. Mức tăng ROC-AUC holdout so với V4 chỉ là 0,000079; khoảng tin cậy 95\% từ 120 lần bootstrap phân tầng theo cặp là [$-$0,000134; 0,000369], vẫn chứa 0. Đổi seed chia fold tầng hai cho ROC-AUC OOF 0,950338 nhưng vẫn dùng cùng bộ dự đoán OOF cơ sở. Còn một giới hạn quan trọng: khi fold $k$ là tập xác thực tầng hai, dự đoán OOF của một số hàng train tầng hai có thể đến từ mô hình cơ sở đã học nhãn ở fold $k$. Như vậy nhãn của tập xác thực tầng hai có thể ảnh hưởng gián tiếp đến quá trình học; cách chia này chưa phải đánh giá nested độc lập. V5 được xuất từ các dự đoán stacking đã lưu, không huấn luyện lại. Public/Private đạt 0,94976/0,94723, so với V4 là 0,94978/0,94718. Mức khác biệt chưa đủ xác lập V5 tốt hơn.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/figure_04_final_ensemble.pdf}
+\caption{Cấu trúc V6 và V7: bốn nhánh XGBoost được huấn luyện lại ở V6; EBM V4 được dùng lại ở V6 và huấn luyện lại ở V7. Tổ hợp ML/DL được giữ ở cả hai.}
+\label{fig:4}
+\end{figure*}
+
+\subsection{Optimal V6 --- Huấn luyện lại các nhánh XGBoost}\label{sec:v6}
+
+V1--V5 được xây trên 80\% dữ liệu có nhãn và giữ 20\% làm holdout. Sau khi chọn cấu trúc V4, nhóm thử cho các nhánh XGBoost học từ nhiều giao dịch hơn trước khi tạo dự đoán test. Với năm fold trên toàn bộ 699.960 giao dịch, mỗi mô hình học 559.968 hàng và dự đoán test; năm dự đoán được lấy trung bình. Đây là năm mô hình theo fold, không phải một mô hình học một lần trên toàn bộ dữ liệu. Target encoding vẫn được học trong năm fold bên trong mỗi tập train ngoài.
+
+
+V6 huấn luyện lại bốn nhánh XGBoost: \path{numeric_extended} sâu 3, \path{combined} sâu 2, \path{digit6} sâu 3 và \path{digit3} sâu 3; mỗi nhánh có năm mô hình theo fold. Các tham số chính vẫn là tối đa 1.300 cây, tốc độ học 0,044, tỷ lệ lấy mẫu hàng và cột 0,85 và \path{scale_pos_weight=2,3}. Dự đoán ML/DL từ V1/V2 được giữ lại. Việc huấn luyện lại EBM phải dừng từ fold đầu khi RAM vượt ngưỡng bảo vệ 85\%; không có dự đoán EBM mới nào được sử dụng. V6 dùng lại dự đoán test EBM V4, vốn học theo giao thức train 80\% trước đó. Vì thế V6 chỉ huấn luyện lại một phần hệ thống.
+
+
+Gọi $X_1,X_2,X_3,X_4$ lần lượt là dự đoán test trung bình của bốn nhánh XGBoost theo đúng thứ tự trên, còn $E_4$ là dự đoán EBM V4 được dùng lại. Tổ hợp ML/DL $P$ và điểm V6 được tính như sau:
+
+
+\begin{equation}
+\begin{aligned}
+P=&0{,}30\mathrm{XGB}_{\mathrm{prior}}+0{,}30\mathrm{Cat}_{\mathrm{prior}} \\ &\quad +0{,}35\mathrm{LGBM}_{\mathrm{prior}}+0{,}05\mathrm{MLP}_{\mathrm{prior}}.
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+R_{6}=0{,}50X_{3}+0{,}30X_{4}+0{,}20P.
+\end{equation}
+
+\begin{equation}
+V_{2}^{\ast}=0{,}40X_{1}+0{,}40X_{2}+0{,}20R_{6}.
+\end{equation}
+
+\begin{equation}
+S_{6}=0{,}80\,r(V_{2}^{\ast})+0{,}20\,r(E_{4}).
+\end{equation}
+
+Các nhánh $X_j$ dùng toàn bộ dữ liệu có nhãn theo fold, trong khi $P$ và $E_4$ vẫn là dự đoán đã lưu. Do đó các thành phần của V6 không học trên cùng một lượng dữ liệu.
+
+
+Ở bước cuối, với vector điểm $\boldsymbol{q}$ gồm 299.984 giao dịch test, thứ hạng được chuẩn hóa theo:
+
+
+\begin{equation}
+r(q_{i})=\frac{\left[\operatorname{rankdata}(\boldsymbol{q};\,\mathrm{average})\right]_{i}}{n}.
+\end{equation}
+
+Khác tổ hợp thứ hạng ở Phase 1, công thức này chia cho $n$. $S_6$ là điểm xếp hạng, không phải xác suất đã hiệu chuẩn. Tổ hợp ML/DL có trọng số hiệu dụng 4\% trong $V_2^{\ast}$ trước khi đổi sang thứ hạng, còn EBM V4 chiếm 20\% ở tầng thứ hạng. Holdout cũ đã tham gia huấn luyện XGBoost nên V6 không có điểm holdout độc lập mới. Điểm Public/Private là 0,95017/0,94746.
+
+
+\subsection{Optimal V7 --- Huấn luyện lại EBM}\label{sec:v7}
+
+V6 vẫn dùng dự đoán EBM cũ, nên V7 kiểm tra khả năng huấn luyện lại thành phần này trên nhiều nhãn hơn. Trước đó, biến thể Leave-One-Out target encoding với hệ số làm mượt 30 và nhóm tối thiểu 20 mẫu chỉ đạt ROC-AUC OOF/holdout 0,789398/0,780965 trên năm fold cũ; cách mã hóa chữ số trước đó đạt 0,949210/0,946455 trong cùng phép kiểm tra. Một khả năng là việc loại nhãn của chính hàng train làm phân phối mã hóa ở nhóm ít mẫu khác giữa train và tập xác thực, nhưng dữ liệu hiện có chưa đủ kiểm chứng nguyên nhân. Nhóm loại biến thể Leave-One-Out theo kết quả đo. Ba cấu hình EBM khác chỉ được sàng lọc trên một fold và không vượt cấu hình V4, nên V7 giữ cấu hình này.
+
+
+Để tránh vượt giới hạn RAM, V7 chỉ giữ ma trận test cần thiết và dùng một tiến trình xử lý. Năm fold EBM trên toàn bộ dữ liệu có nhãn hoàn tất, mỗi fold học 559.968 hàng. Precision Encoding vẫn dùng năm fold bên trong; EBM đặt \path{max_bins=128}, \path{max_interaction_bins=32}, tám tương tác, tốc độ học 0,03, tối đa 3.000 vòng và dừng sớm 75 vòng. Bộ đặc trưng và trọng số ensemble giữ như V4. Nhóm dùng lại 20 dự đoán XGBoost theo fold của V6, lấy trung bình năm dự đoán EBM mới thành $E_7$ và giữ tổ hợp ML/DL cũ. Công thức chỉ thay thành phần EBM:
+
+
+\begin{equation}
+S_{7}=0{,}80\,r(V_{2}^{\ast})+0{,}20\,r(E_{7}).
+\end{equation}
+
+$E_7$ là dự đoán từ EBM được huấn luyện lại; $V_2^{\ast}$ và phép $r$ giữ đúng định nghĩa ở V6. Tổ hợp ML/DL chưa được huấn luyện lại nên V7 vẫn là phương án huấn luyện lại từng phần.
+
+
+Các phép sàng lọc Leave-One-Out và cấu hình EBM chỉ đánh giá từng thành phần theo giao thức cũ, không đo trực tiếp chất lượng của $S_7$ sau khi huấn luyện lại. Holdout cũ đã tham gia huấn luyện XGBoost và EBM nên V7 cũng không có điểm holdout độc lập mới. Trên Kaggle, V7 đạt Public 0,95024 và Private 0,94738. So với V6, Public tăng 0,00007 nhưng Private giảm 0,00008. Sự đảo chiều này không ủng hộ kết luận V7 tốt hơn V6 trên mọi tập đánh giá.
+
+
+\subsection{Tổng hợp hiệu quả cải tiến}
+
+Nhìn theo tiến trình, V1 và V2 tạo mức tăng rõ nhất so với mốc Phase 1 nhờ cây nông, mã hóa chữ số theo fold và khóa tương tác. V3 tăng ít hơn; V4 bổ sung EBM nhưng tổ hợp không vượt EBM đơn lẻ ở mọi chỉ số. V5 tăng điểm OOF, song mức tăng holdout chưa ổn định theo bootstrap. Sau khi holdout cũ tham gia huấn luyện lại, V6 và V7 chỉ còn có thể so sánh tệp nộp cuối trên hai phần test ẩn.
+
+
+\section{Tổng hợp kết quả và thảo luận}
+
+\subsection{Kết quả nội bộ trên OOF và holdout}
+
+\begin{table*}[!t]\centering\caption{Kết quả nội bộ: OOF trên phần train và holdout 20\% được báo cáo riêng.}\label{tab:internal}\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.1}\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}cccc>{\raggedright\arraybackslash}X}\toprule
+Phương án & OOF ROC-AUC & OOF AP & Holdout ROC-AUC & Holdout AP & Phạm vi\\\midrule
+XGBoost đặc trưng mở rộng, Phase 1 & --- & --- & 0,943388 & 0,492438 & Mô hình đơn\\
+Ensemble ML/DL theo xác suất & --- & --- & 0,943525 & 0,494312 & Trọng số chọn trên holdout\\
+Ensemble ML/DL theo thứ hạng & --- & --- & 0,944010 & 0,496160 & Trọng số chọn trên holdout\\
+Ensemble CV theo thứ hạng & 0,946629 & 0,508026 & 0,943855 & 0,496070 & OOF trên 559.968 giao dịch\\
+Optimal V1 & 0,948943 & 0,522384 & 0,945997 & 0,508393 & 5 fold Phase 2\\
+Optimal V2 & 0,949599 & 0,525124 & 0,946724 & 0,509922 & 5 fold Phase 2\\
+Optimal V3 & 0,949737 & 0,525692 & 0,946788 & 0,510320 & 5 fold Phase 2\\
+Optimal V4 & 0,949976 & 0,526992 & 0,946940 & 0,511701 & 5 fold Phase 2\\
+Optimal V5 stacking & 0,950294 & 0,528467 & 0,947018 & 0,513555 & Tăng holdout chưa chắc chắn\\
+Optimal V6/V7 & --- & --- & --- & --- & Holdout cũ đã tham gia huấn luyện lại\\
+\bottomrule\end{tabularx}\end{table*}
+
+Bảng~\ref{tab:internal} tách điểm OOF trên phần train khỏi điểm holdout; hai cột này không đánh giá cùng những giao dịch. AP ở tất cả hàng được tính bằng \path{average_precision_score}. Các thay đổi nhỏ ở V3 và V5 cần được xem cùng kết quả theo fold và độ bất định của holdout, thay vì chỉ nhìn giá trị trung bình.
+
+
+\subsection{Kết quả của 12 lần nộp trên Kaggle}\label{sec:kaggle}
+
+\begin{table}[!t]\centering\caption{Kết quả 12 lần nộp trên Kaggle; Public và Private là hai phần test ẩn.}\label{tab:kaggle}\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xcc}\toprule
+Phương án & \shortstack{Public\\ROC-AUC} & \shortstack{Private\\ROC-AUC}\\\midrule
+MLP & 0,94320 & 0,93858\\
+XGBoost & 0,94603 & 0,94246\\
+Ensemble ML/DL & 0,94678 & 0,94290\\
+Ensemble thứ hạng & 0,94658 & 0,94245\\
+Ensemble CV & 0,94638 & 0,94242\\
+V1 & 0,94951 & 0,94619\\
+V2 & 0,94970 & 0,94702\\
+V3 & 0,94957 & 0,94710\\
+V4 & 0,94978 & 0,94718\\
+V5 & 0,94976 & 0,94723\\
+V6 & 0,95017 & 0,94746\\
+V7 & 0,95024 & 0,94738\\
+\bottomrule\end{tabularx}\end{table}
+
+Public và Private trong Bảng~\ref{tab:kaggle} là hai phần test ẩn, không phải hai lần đo trên holdout. So với ensemble ML/DL, V6 tăng Private 0,00456 và V7 tăng Public 0,00346. Thứ tự các phương án không giống hoàn toàn giữa các tập: tổ hợp thứ hạng và CV có holdout tương đối tốt nhưng Public/Private thấp hơn ensemble ML/DL; V3 thấp hơn V2 ở Public, V5 thấp hơn V4 ở Public. Điều này phù hợp với việc mỗi tập chứa giao dịch khác nhau và các phương án đã được chọn qua nhiều vòng quan sát điểm.
+
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/figure_05_kaggle_results.png}
+\captionof{figure}{ROC-AUC Public và Private của 12 lần nộp trên Kaggle; số liệu trùng Bảng~\ref{tab:kaggle}.}
+\label{fig:5}
+\end{minipage}
+\end{center}
+
+V6 dùng EBM V4, còn V7 dùng EBM đã huấn luyện lại; sự thay đổi này có thể đảo thứ tự một số giao dịch. Trong 12 lần nộp, V6 cao nhất trên Private và V7 cao nhất trên Public. Chênh lệch giữa hai phiên bản chỉ là 0,00007 ở Public và 0,00008 ở Private theo hai hướng ngược nhau. Không có nhãn của test ẩn để xác định nguyên nhân; hơn nữa, điểm Public đã được xem trong quá trình nghiên cứu nên không nên dùng riêng nó để chọn phiên bản cuối.
+
+
+\FloatBarrier
+\section{Hạn chế và hướng phát triển}\label{sec:limitations}
+
+Holdout được chia ngẫu nhiên theo giao dịch nên chưa kiểm tra được khả năng tổng quát hóa qua thời gian hoặc giữa các khách hàng; dữ liệu thiếu mốc thời gian và định danh nhóm đáng tin cậy. Khi áp dụng ngoài cuộc thi, cũng cần xác minh \path{merchant_risk_score} và \path{is_ai_generated_scam_attempt} đã có trước thời điểm chấm điểm. Target encoding theo fold ngăn rò rỉ nhãn trực tiếp, nhưng việc chọn nhiều phương án trên cùng OOF và holdout vẫn có thể làm kết quả lạc quan. V5 còn có phụ thuộc nhãn gián tiếp; V6 và V7 không có điểm holdout độc lập sau huấn luyện lại. Cuối cùng, điểm xếp hạng chưa phải xác suất hiệu chuẩn để đặt ngưỡng vận hành. Việc dựng lại tệp nộp từ các dự đoán đã lưu cũng chưa chứng minh toàn bộ quá trình huấn luyện có thể tái lập.
+
+
+Hướng tiếp theo là thu thập thời điểm giao dịch và định danh khách hàng để đánh giá theo thời gian hoặc theo nhóm. Việc chọn mô hình cần một tập kiểm tra cuối chưa từng dùng trong quá trình lựa chọn, hoặc nested CV cho toàn bộ quy trình. Nhóm cũng cần kiểm tra hiệu chuẩn xác suất, chọn ngưỡng theo chi phí cảnh báo sai và bỏ sót, đồng thời loại bỏ từng nhóm đặc trưng chữ số hoặc EBM để đo đóng góp riêng của chúng.
+
+\section{Kết luận}\label{sec:conclusion}
+
+Phase 1 xác lập các mốc so sánh trên cùng holdout: XGBoost với đặc trưng mở rộng đạt ROC-AUC 0,943388; tổ hợp ML/DL theo thứ hạng đạt 0,944010. Kết quả cho thấy boosting khai thác dữ liệu dạng bảng tốt hơn mốc tuyến tính và Random Forest trong giao thức này, còn MLP có ích ở vai trò thành phần bổ sung hơn là mô hình đứng riêng. Đồng thời, ma trận nhầm lẫn ở ngưỡng 0,50 nhắc rằng xếp hạng tốt chưa đồng nghĩa phát hiện đủ giao dịch gian lận khi vận hành.
+
+Phase 2 cho thấy giá trị của cách tạo đặc trưng và giao thức đánh giá: mã hóa chữ số và tương tác đúng fold giúp V1--V2 vượt mốc cơ sở; phân tích sai số định hướng V3; EBM đem lại một nguồn dự đoán khác ở V4. Kết quả V5 cho thấy mức tăng nhỏ cần được kiểm tra theo fold và trên holdout, thay vì chỉ dựa vào một điểm OOF. Sau khi huấn luyện lại từng phần, V6 cao nhất trên Private (0,94746), còn V7 cao nhất trên Public (0,95024); hai phần test không thống nhất thứ tự. Qua hai phase, nhóm nhận thấy phải đánh giá riêng khả năng xếp hạng, độ tin cậy của phép đo và điều kiện cần có trước khi dùng mô hình trong thực tế.
+
+
+\FloatBarrier
+\balance
+\begin{thebibliography}{8}
+\bibitem{kaggle} Kaggle, ``Playground Series - Season 6, Episode 11: Predicting Credit Card Fraud.'' [Online]. Available: \url{https://www.kaggle.com/competitions/playground-series-s6e11}.
+\bibitem{breiman2001} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, pp. 5--32, 2001. [Online]. Available: \url{https://www.cs.utexas.edu/~shivaram/readings/b2hd-Breiman2001.html}.
+\bibitem{chen2016} T. Chen and C. Guestrin, ``XGBoost: A scalable tree boosting system,'' in \emph{Proc. KDD}, 2016. [Online]. Available: \url{https://arxiv.org/abs/1603.02754}.
+\bibitem{ke2017} G. Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Advances in Neural Information Processing Systems}, 2017. [Online]. Available: \url{https://papers.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}.
+\bibitem{prokhorenkova2018} L. Prokhorenkova \emph{et al.}, ``CatBoost: Unbiased boosting with categorical features,'' in \emph{Advances in Neural Information Processing Systems}, 2018. [Online]. Available: \url{https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}.
+\bibitem{kingma2015} D. P. Kingma and J. Ba, ``Adam: A method for stochastic optimization,'' in \emph{Proc. ICLR}, 2015. [Online]. Available: \url{https://arxiv.org/abs/1412.6980}.
+\bibitem{interpretml} InterpretML, ``Explainable Boosting Machine,'' documentation. [Online]. Available: \url{https://interpret.ml/docs/ebm.html}.
+\bibitem{sklearn} scikit-learn, ``Model evaluation and StratifiedKFold,'' documentation. [Online]. Available: \url{https://scikit-learn.org/stable/modules/model_evaluation.html}.
+\end{thebibliography}
+\end{document}
