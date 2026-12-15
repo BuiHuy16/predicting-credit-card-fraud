@@ -607,14 +607,12 @@ V7 & 0,95024 & 0,94738\\
 Public và Private trong Bảng~\ref{tab:kaggle} là hai phần test ẩn, không phải hai lần đo trên holdout. So với ensemble ML/DL, V6 tăng Private 0,00456 và V7 tăng Public 0,00346. Thứ tự các phương án không giống hoàn toàn giữa các tập: tổ hợp thứ hạng và CV có holdout tương đối tốt nhưng Public/Private thấp hơn ensemble ML/DL; V3 thấp hơn V2 ở Public, V5 thấp hơn V4 ở Public. Điều này phù hợp với việc mỗi tập chứa giao dịch khác nhau và các phương án đã được chọn qua nhiều vòng quan sát điểm.
 
 
-\begin{center}
-\begin{minipage}{\columnwidth}
+\begin{figure}[!t]
 \centering
 \includegraphics[width=0.98\columnwidth]{figures/figure_05_kaggle_results.png}
-\captionof{figure}{ROC-AUC Public và Private của 12 lần nộp trên Kaggle; số liệu trùng Bảng~\ref{tab:kaggle}.}
+\caption{ROC-AUC Public và Private của 12 lần nộp trên Kaggle; số liệu trùng Bảng~\ref{tab:kaggle}.}
 \label{fig:5}
-\end{minipage}
-\end{center}
+\end{figure}
 
 V6 dùng EBM V4, còn V7 dùng EBM đã huấn luyện lại; sự thay đổi này có thể đảo thứ tự một số giao dịch. Trong 12 lần nộp, V6 cao nhất trên Private và V7 cao nhất trên Public. Chênh lệch giữa hai phiên bản chỉ là 0,00007 ở Public và 0,00008 ở Private theo hai hướng ngược nhau. Không có nhãn của test ẩn để xác định nguyên nhân; hơn nữa, điểm Public đã được xem trong quá trình nghiên cứu nên không nên dùng riêng nó để chọn phiên bản cuối.
 
