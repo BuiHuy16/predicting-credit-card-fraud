@@ -28,6 +28,8 @@
 \usepackage{caption}
 \captionsetup{font=footnotesize,justification=centering,singlelinecheck=false}
 \usepackage{url}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \DeclareGraphicsExtensions{.pdf,.jpeg,.png,.jpg}
 \pagestyle{fancy}
@@ -90,6 +92,10 @@ y_{i}\in\{0,1\},\qquad \hat p_{i}=\Pr(y_{i}=1\mid \boldsymbol{x}_{i}).
 
 Nhóm tổ chức nghiên cứu thành hai phase. Phase 1 thiết lập các mô hình cơ sở gồm Logistic Regression, Random Forest, gradient boosting và MLP, sau đó đánh giá khả năng kết hợp học máy với học sâu (ML/DL). Phase 2 tiếp tục từ các điểm yếu quan sát được: thử đặc trưng chữ số và tương tác, phân tích giao dịch bị xếp hạng thấp, bổ sung Explainable Boosting Machine (EBM), kiểm tra stacking rồi huấn luyện lại từng thành phần theo cấu hình đã chọn. Bảy phiên bản V1--V7 đều sử dụng dữ liệu cuộc thi; tài liệu tham khảo chỉ hỗ trợ lựa chọn hướng thử nghiệm.
 
+
+{\raggedright
+\noindent Mã nguồn:\par
+\noindent{\footnotesize\url{https://github.com/BuiHuy16/predicting-credit-card-fraud}}\par}
 
 \section{Phân tích dữ liệu và phương pháp đánh giá}
 
