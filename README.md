@@ -22,7 +22,7 @@ V6 có Private cao nhất, V7 có Public cao nhất trong 12 submission được
 
 | Thư mục | Nội dung |
 |---|---|
-| `datasets/raw/` | `train.csv`, `test.csv`, `sample_submission.csv` |
+| `datasets/raw/` | Local Kaggle downloads; not tracked by Git |
 | `notebooks/` | Notebook EDA |
 | `configs/` | Cấu hình ML và các run MLP |
 | `src/data/`, `src/models/` | Đọc dữ liệu, tiền xử lý, feature engineering và model |
@@ -43,6 +43,20 @@ python -m pip install -r requirements.txt
 ```
 
 Trên macOS/Linux, kích hoạt bằng `source .venv/bin/activate`. Dữ liệu gốc cần có tại `datasets/raw/`. Model và checkpoint có thể bị Git ignore; lệnh suy luận cần đúng artifact của run tương ứng.
+
+### Tải dữ liệu Kaggle
+
+Dữ liệu cuộc thi không được theo dõi trong phiên bản hiện tại của Git; các commit lịch sử vẫn được giữ nguyên. Tham gia cuộc thi và chấp nhận điều khoản trên Kaggle, cài Kaggle CLI (`python -m pip install kaggle`) và cấu hình thông tin xác thực ở ngoài repository. Không đưa API token vào workspace.
+
+Trên Windows PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force datasets/raw | Out-Null
+kaggle competitions download -c playground-series-s6e11 -p datasets/raw
+python -m zipfile -e datasets/raw/playground-series-s6e11.zip datasets/raw
+```
+
+Trên macOS/Linux, thay lệnh tạo thư mục bằng `mkdir -p datasets/raw`; các lệnh còn lại giống nhau. Xác nhận `train.csv`, `test.csv` và `sample_submission.csv` đã có trong `datasets/raw/`. Thư mục này bị Git ignore; dữ liệu vẫn có sẵn cục bộ nhưng không được thêm lại vào Git.
 
 ## Chạy EDA, training, prediction và testing
 
@@ -70,7 +84,7 @@ Với DL, ba tệp config, checkpoint và preprocessor phải thuộc cùng `run
 
 ## Tái tạo submission V6/V7
 
-Nếu đã có `outputs/reproducibility/v6_v7_artifact_bundle.zip`, giải nén vào thư mục trống, giữ nguyên cây đường dẫn rồi chạy từ gốc thư mục đã giải nén:
+Nếu đã có `outputs/reproducibility/v6_v7_artifact_bundle.zip`, giải nén vào thư mục trống và giữ nguyên cây đường dẫn. Bundle hiện có chứa `sample_submission.csv`; để dùng bản tự tải từ Kaggle, thay file đó trong thư mục đã giải nén bằng bản của bạn rồi chạy từ gốc thư mục:
 
 ```powershell
 python -m scripts.rebuild_final_submissions --version v6 --output-dir outputs/rebuilt
@@ -78,6 +92,8 @@ python -m scripts.rebuild_final_submissions --version v7 --output-dir outputs/re
 ```
 
 Script kiểm tra checksum của artifact và CSV đầu ra. Đây là cách dựng lại submission từ prediction đã lưu, không huấn luyện lại mô hình. Hướng dẫn bundle và hash kỳ vọng nằm tại [07_REPRODUCIBILITY.md](docs/07_REPRODUCIBILITY.md).
+
+Quyền công bố prediction artifacts và submission CSV chưa được xác minh. Không phát hành bundle hoặc các CSV này công khai nếu chưa được Kaggle xác nhận; hướng dẫn tái tạo không cấp quyền phân phối dữ liệu hay kết quả cuộc thi.
 
 ## Tài liệu kỹ thuật
 

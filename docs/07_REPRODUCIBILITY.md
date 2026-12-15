@@ -2,7 +2,7 @@
 
 ## Kết quả
 
-Việc tái tạo submission từ saved predictions đã được kiểm tra thành công. Bộ bàn giao [`outputs/reproducibility/v6_v7_artifact_bundle.zip`](../outputs/reproducibility/v6_v7_artifact_bundle.zip) đã được giải nén vào workspace độc lập. Từ source và artifact **chỉ trong ZIP**, lệnh `python -m scripts.rebuild_final_submissions` tạo lại cả hai CSV. SHA-256 trùng manifest gốc:
+Việc tái tạo submission từ saved predictions đã được kiểm tra thành công. Bộ bàn giao [`outputs/reproducibility/v6_v7_artifact_bundle.zip`](../outputs/reproducibility/v6_v7_artifact_bundle.zip) được giải nén vào workspace độc lập; `sample_submission.csv` được cung cấp từ bên ngoài ZIP. Cả hai CSV dựng lại có SHA-256 trùng manifest gốc:
 
 | CSV dựng lại | SHA-256 |
 |---|---|
@@ -10,6 +10,19 @@ Việc tái tạo submission từ saved predictions đã được kiểm tra th�
 | Optimal V7 | `2213137e2765ed9cc11b18125e2c41cdadaf4fcf7e240db86f57161f19f1f79e` |
 
 Không chạy training, tuning hoặc sửa submission/artifact gốc. Kết quả này **không chứng minh tái lập toàn bộ quá trình training từ đầu**: bundle dùng saved test predictions; không chứa `train.csv`, `test.csv`, toàn bộ source training, lịch sử 27 vòng hoặc đủ môi trường/tài nguyên để refit. V6 là partial refit dùng EBM V4; V7 dùng XGBoost V6, EBM V7 và prior ML/DL đóng băng.
+
+### Tải dữ liệu cần thiết từ Kaggle
+
+Các file trong `datasets/raw/` không còn được Git theo dõi ở phiên bản hiện tại; lịch sử Git cũ không bị viết lại. Để lấy riêng file ID đầu vào cần cho bước dựng lại, tham gia cuộc thi và chấp nhận điều khoản trên Kaggle, cấu hình Kaggle CLI ngoài repository, rồi chạy từ thư mục gốc của workspace đã giải nén:
+
+```powershell
+New-Item -ItemType Directory -Force datasets/raw | Out-Null
+kaggle competitions download -c playground-series-s6e11 -f sample_submission.csv -p datasets/raw
+```
+
+File phải nằm tại `datasets/raw/sample_submission.csv`. Thay bản có sẵn trong workspace đã giải nén bằng file bạn tự tải. Bản đã dùng để tạo artifact có SHA-256 `13fc6ed8b73de5329884ec490f2a0b750cf29a7cda772b78cfa0cf486f6f35fa`; script còn kiểm tra header, số dòng, thứ tự ID so với prediction artifacts và hash của CSV đầu ra. Nếu ID hoặc thứ tự khác, quá trình sẽ dừng thay vì tạo submission sai.
+
+Để chạy EDA hoặc huấn luyện lại toàn bộ mô hình, tải và giải nén cả bộ dữ liệu cuộc thi theo hướng dẫn tại [README](../README.md). Các lệnh download không đưa dữ liệu vào Git.
 
 ## Danh sách bàn giao và checksum
 
@@ -27,7 +40,9 @@ V6 manifest liệt kê 40 artifact; V7 liệt kê 31, trong đó 20 NPZ XGBoost 
 
 - **ZIP:** `outputs/reproducibility/v6_v7_artifact_bundle.zip` — **76.325.114 byte** (khoảng 72,8 MiB).
 - **SHA-256 ZIP:** `66e7b2c0af00b07021e2928d1bcd6d94e578a06a7b5e6921749482f2e88ccc00`.
-Bundle bị Git ignore và phải bàn giao riêng. Giữ nguyên cây đường dẫn bên trong ZIP để script tìm được artifact và manifest.
+Bundle bị Git ignore và phải bàn giao riêng. Bundle gốc được giữ nguyên; nó vẫn có `sample_submission.csv` bên trong. Giữ nguyên cây đường dẫn khi giải nén để script tìm được artifact và manifest.
+
+**Quyền phân phối chưa được xác minh:** các prediction artifacts chứa test IDs; một số còn chứa train/holdout IDs hoặc nhãn, và submission CSV chứa test IDs. Điều khoản cuộc thi hạn chế chia sẻ Competition Data với người không tham gia. Không công bố bundle, prediction artifacts hoặc submission CSV cho tới khi Kaggle xác nhận rõ quyền phân phối. Tài liệu này chỉ hướng dẫn tái tạo cục bộ.
 
 ## Khôi phục
 
