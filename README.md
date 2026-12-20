@@ -1,6 +1,6 @@
 ﻿# Predicting Credit Card Fraud
 
-> File báo cáo: [REPORT](reports\main.pdf)
+> File báo cáo: [REPORT](reports/main.pdf)
 >
 > Bài tập lớn Học máy dự đoán `is_fraud` trên dữ liệu của [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11). Chỉ số đánh giá chính là ROC-AUC.
 
