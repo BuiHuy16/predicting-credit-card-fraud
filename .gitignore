@@ -27,8 +27,13 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Kaggle competition data; download locally after accepting the competition rules
-/datasets/raw/
+# Kaggle competition data
+/datasets/raw/*
+!/datasets/raw/.gitkeep
+
+# Generated datasets
+/datasets/processed/*
+!/datasets/processed/.gitkeep
 
 # Generated outputs (keep directory placeholders)
 /outputs/models/*

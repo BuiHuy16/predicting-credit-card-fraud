@@ -1,6 +1,8 @@
 ﻿# Predicting Credit Card Fraud
 
-Bài tập lớn Học máy dự đoán `is_fraud` trên dữ liệu của [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11). Chỉ số đánh giá chính là ROC-AUC.
+> File báo cáo: [REPORT](reports\main.pdf)
+>
+> Bài tập lớn Học máy dự đoán `is_fraud` trên dữ liệu của [Kaggle Playground Series S6E11](https://www.kaggle.com/competitions/playground-series-s6e11). Chỉ số đánh giá chính là ROC-AUC.
 
 ## Phương pháp tiếp cận
 
