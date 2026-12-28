@@ -15,7 +15,7 @@ Dự án đã hoàn thành về mặt kỹ thuật. Mục tiêu của bộ tài 
 | 6 · 6h30 | [O1–O7: toàn bộ 27 vòng](06_PHASE2_OPTIMIZATION.md) | Kể đường từ baseline đến V6/V7, phân biệt các nhánh bị loại, vẽ công thức cuối. |
 | 7 · 2h40 | [I1–I3: implementation, contract, tái tạo](07_IMPLEMENTATION_AND_REPRODUCIBILITY.md) | Trace source trong 90 giây và giải thích checksum. |
 | 8 · 3h05 | [C1–C3: kết quả, CI, leakage và phản biện](08_CRITICAL_ANALYSIS.md) | Bảo vệ kết luận theo đúng tập, metric và bằng chứng. |
-| 9 · Theo lịch bên dưới | [Ngân hàng 50 câu](09_DEFENSE_QUESTION_BANK.md) · [Ba phiên mô phỏng](10_MOCK_DEFENSE.md) · [Checklist](11_STUDY_CHECKLIST.md) | Tự trình bày và trả lời câu hỏi đào sâu không xem đáp án. |
+| 9 · Theo lịch bên dưới | [Kịch bản trình bày 5, 7–8 và 10 phút](12_PRESENTATION_SCRIPT.md) · [Ngân hàng 50 câu](09_DEFENSE_QUESTION_BANK.md) · [Ba phiên mô phỏng](10_MOCK_DEFENSE.md) · [Checklist](11_STUDY_CHECKLIST.md) | Tập nói theo bản 7–8 phút, sau đó tự trình bày theo dàn ý và trả lời câu hỏi đào sâu. |
 
 **Tổng 33 bài kỹ thuật**, khoảng **30 giờ 10 phút** nếu học theo thời lượng từng bài. Lịch 3/7 ngày chọn phần bắt buộc và rút gọn bài mở rộng. Lịch 14 ngày bao phủ trọn tuyến và tính thêm nhiều lượt recall, đối chiếu và mô phỏng. P1 là ưu tiên vấn đáp, P2 là mở rộng. Số câu trong lịch tính theo lượt trả lời, gồm các câu làm lại sau khi mắc lỗi.
 
